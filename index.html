@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gotham Globe — All the News That Survives the Night</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Authentic Newspaper & Blackletter Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            newsprint: '#f4f1ea',
+            newsprintDark: '#e9e4d8',
+            ink: '#1a1917',
+            inkMuted: '#4a4741',
+            crimson: '#8b1e1e',
+          },
+          fontFamily: {
+            blackletter: ['"UnifrakturMaguntia"', 'Georgia', 'serif'],
+            banner: ['"Anton"', 'Impact', 'sans-serif'],
+            headline: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"EB Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Classic Newsprint Texture & Broadsheet Rules */
+    body {
+      background-color: #dcd7cb;
+      color: #1a1917;
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    .broadsheet-page {
+      background-color: #f4f1ea;
+      background-image: radial-gradient(rgba(26, 25, 23, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Double hairline newspaper borders */
+    .double-rule-top {
+      border-top: 3px double #1a1917;
+    }
+    .double-rule-bottom {
+      border-bottom: 3px double #1a1917;
+    }
+    .double-rule-y {
+      border-top: 3px double #1a1917;
+      border-bottom: 3px double #1a1917;
+    }
+
+    /* Drop cap for lead broadsheet article */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: 4.1rem;
+      line-height: 0.82;
+      padding-right: 0.55rem;
+      padding-top: 0.2rem;
+      color: #1a1917;
+    }
+
+    /* High-impact Banner Headline scaling */
+    .banner-headline {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: -0.015em;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    /* Custom Scrollbar for Modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e9e4d8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8c867a;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-2 sm:py-6 px-2 sm:px-6">
+
+  <!-- Main Broadsheet Container -->
+  <div class="broadsheet-page max-w-6xl mx-auto border border-[#1a1917]/30 px-4 sm:px-8 py-5 sm:py-7">
+
+    <!-- ===================================================================== -->
+    <!-- MASTHEAD HEADER (Modeled on Panel 1 of Absolute Batman Newspaper)     -->
+    <!-- ===================================================================== -->
+    <header class="mb-4">
+      <!-- Top Row: Left Box | Center Gothic Title | Right Box -->
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 pb-3">
+        
+        <!-- Left Edition Box -->
+        <div class="md:col-span-3 border border-ink p-2 text-center md:text-left bg-newsprintDark/40">
+          <div class="font-sans text-[10px] font-bold tracking-widest uppercase border-b border-ink/40 pb-0.5 mb-1">
+            GOTHAM CITY EDITION
+          </div>
+          <div class="font-body text-xs italic leading-tight text-inkMuted">
+            "All the News That Survives the Night"
+          </div>
+          <div class="font-sans text-[10px] font-semibold uppercase mt-1 flex justify-between">
+            <span>PRICE: 50¢</span>
+            <span id="mastheadIssueBadge">ISSUE #1 ARCHIVE</span>
+          </div>
+        </div>
+
+        <!-- Center Blackletter Masthead -->
+        <div class="md:col-span-6 text-center py-1">
+          <a href="#" onclick="resetFilters(event)" class="inline-block group">
+            <h1 class="font-blackletter text-5xl sm:text-6xl lg:text-7xl text-ink tracking-normal leading-none select-none group-hover:opacity-85 transition">
+              The Gotham Globe
+            </h1>
+          </a>
+        </div>
+
+        <!-- Right Weather / Late Final Box -->
+        <div class="md:col-span-3 border border-ink p-2 text-center md:text-right bg-newsprintDark/40">
+          <div class="font-sans text-[10px] font-bold tracking-widest uppercase border-b border-ink/40 pb-0.5 mb-1">
+            EST. 1888 • LATE FINAL
+          </div>
+          <div class="font-body text-xs leading-tight text-inkMuted">
+            <strong>WEATHER:</strong> Heavy fog, acid rain near Harbor; 44°F.
+          </div>
+          <div class="font-sans text-[10px] font-semibold uppercase mt-1">
+            THEGOTHAMGLOBE.COM
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Condensed Banner Headline (Matches "EXTREMIST BOMBING" cell) -->
+      <div class="border-t-2 border-ink pt-2 pb-1 text-center cursor-pointer group" onclick="openLeadBannerArticle()" title="Click to read full lead story">
+        <h2 id="bannerHeadlineText" class="banner-headline text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] text-ink group-hover:text-crimson transition-colors break-words">
+          VIGILANTE CRUSHES PARTY ANIMALS
+        </h2>
+      </div>
+
+      <!-- Sub-header Dateline & Volume Bar -->
+      <div class="double-rule-y py-1.5 px-1 my-1 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-semibold uppercase tracking-wider text-ink">
+        <div id="datelineVolume">VOL. CXXXVIII ... NO. 48,101</div>
+        <div id="datelineDate" class="text-center">GOTHAM CITY, N.J. — OCTOBER EDITION</div>
+        <div id="datelineStoryCount">SHOWING 5 REPORTS</div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- ISSUE & SECTION FILTER BAR + NEWSROOM PUBLISHER CONTROLS            -->
+      <!-- =================================================================== -->
+      <nav aria-label="Newspaper Editions and Sections" class="pt-2.5 pb-2 border-b border-ink flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        
+        <!-- Issue Tabs -->
+        <div class="flex flex-wrap items-center gap-1" id="issueFilterContainer">
+          <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-inkMuted mr-1">Edition:</span>
+          <!-- Dynamically populated Issue buttons -->
+        </div>
+
+        <!-- Newsroom Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openEditorModal()" class="font-sans text-xs font-bold uppercase tracking-wider bg-ink text-newsprint px-3 py-1.5 rounded hover:bg-crimson transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+            <span>+ Post New Article</span>
+          </button>
+          <button onclick="exportArticlesJSON()" title="Download backup JSON of all articles" class="font-sans text-[11px] font-semibold uppercase tracking-wider border border-ink text-ink px-2.5 py-1.5 rounded hover:bg-newsprintDark transition cursor-pointer">
+            Export JSON
+          </button>
+          <button onclick="openWordPressGuideModal()" title="View setup instructions for hosting on WordPress or static web" class="font-sans text-[11px] font-semibold uppercase tracking-wider border border-ink/50 text-inkMuted px-2.5 py-1.5 rounded hover:bg-newsprintDark hover:text-ink transition cursor-pointer">
+            Publishing Guide
+          </button>
+        </div>
+      </nav>
+
+      <!-- Section Navigation Sub-bar -->
+      <div class="py-1.5 border-b border-ink/30 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="sectionFilterContainer">
+          <!-- Dynamically populated Section pills -->
+        </div>
+        <div class="relative w-full sm:w-56">
+          <input 
+            type="text" 
+            id="searchInput" 
+            oninput="handleSearch(this.value)"
+            placeholder="Search archives..." 
+            class="w-full bg-transparent border-b border-ink/50 focus:border-ink px-1 py-0.5 font-sans text-xs placeholder:text-inkMuted/70 focus:outline-none"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- BROADSHEET MULTI-COLUMN EDITORIAL GRID                                -->
+    <!-- ===================================================================== -->
+    <main id="newspaperGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+      
+      <!-- Left / Center Main Broadsheet Columns (8 cols on lg) -->
+      <div class="lg:col-span-8 lg:border-r lg:border-ink/40 lg:pr-6">
+        
+        <!-- Lead Story Container -->
+        <article id="leadStoryContainer" class="pb-6 mb-6 border-b-2 border-ink">
+          <!-- Populated via JS -->
+        </article>
+
+        <!-- Secondary Stories 2-Column Grid -->
+        <div id="secondaryStoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated via JS -->
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar Column: Opinion, Crime Desk & Police Blotter (4 cols on lg) -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        
+        <!-- Sidebar Featured Stories (Editorials / Investigations) -->
+        <div id="sidebarStoriesContainer" class="flex flex-col gap-5">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Dedicated Police Blotter & Public Notices Box -->
+        <section class="border-2 border-ink bg-newsprintDark/50 p-4 rounded-sm">
+          <div class="border-b-2 border-ink pb-1.5 mb-3 flex items-center justify-between">
+            <h3 class="font-sans text-xs font-extrabold uppercase tracking-widest text-ink">
+              Police Blotter &amp; Public Notices
+            </h3>
+            <span class="font-sans text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink text-newsprint">GCPD WIRE</span>
+          </div>
+          <ul id="blotterList" class="space-y-3 text-sm leading-snug font-body divide-y divide-ink/20">
+            <!-- Populated via JS -->
+          </ul>
+        </section>
+
+        <!-- Tip Line Box -->
+        <section class="border border-ink p-3.5 text-center bg-newsprint">
+          <h4 class="font-sans text-[11px] font-bold uppercase tracking-widest mb-1">
+            Confidential Newsroom Tip Line
+          </h4>
+          <p class="font-body text-xs italic text-inkMuted leading-relaxed">
+            Have shipping manifests, GCPD incident logs, or sightings of the Park Row vigilante? Reach Vicki Vale &amp; Jack Ryder securely.
+          </p>
+          <div class="mt-2 font-sans text-[10px] font-bold uppercase tracking-wider text-crimson">
+            TIPS@THEGOTHAMGLOBE.COM
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-4 double-rule-top flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[11px] text-inkMuted">
+      <div>© 1888–2026 The Gotham Globe Publishing Co. — Fan Chronicle Expanding <em>Absolute Batman</em>.</div>
+      <div class="flex items-center gap-4">
+        <button onclick="resetToDefaultArticles()" class="underline hover:text-ink cursor-pointer">Restore Default Archives</button>
+        <span>Printed in Gotham City</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: FULL ARTICLE READER VIEW                                       -->
+  <!-- ======================================================================= -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6" onclick="closeReaderModal(event)">
+    <div class="broadsheet-page border-2 border-ink max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-9 rounded shadow-2xl relative" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-ink pb-2 mb-4">
+        <div class="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-wider">
+          <span id="readerIssueBadge" class="bg-ink text-newsprint px-2 py-0.5">ISSUE 1</span>
+          <span id="readerSectionBadge" class="text-crimson">FRONT PAGE</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="readerEditBtn" class="font-sans text-xs font-semibold uppercase border border-ink px-2.5 py-1 rounded hover:bg-newsprintDark cursor-pointer">
+            Edit Story
+          </button>
+          <button onclick="closeReaderModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-3 py-1 rounded hover:bg-crimson cursor-pointer">
+            Close [×]
+          </button>
+        </div>
+      </div>
+
+      <h2 id="readerTitle" class="font-headline font-black text-2xl sm:text-4xl leading-tight text-ink mb-3">
+        Headline
+      </h2>
+
+      <div class="font-sans text-xs text-inkMuted uppercase tracking-wider border-y border-ink/30 py-2 mb-5 flex flex-wrap justify-between gap-2">
+        <span id="readerByline">By Vicki Vale</span>
+        <span id="readerDate">October Edition</span>
+      </div>
+
+      <div id="readerBody" class="font-body text-lg leading-relaxed text-ink space-y-4">
+        <!-- Full paragraphs injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: EASY NEWSROOM EDITOR ("+ POST NEW ARTICLE")                    -->
+  <!-- ======================================================================= -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6" onclick="closeEditorModal(event)">
+    <div class="broadsheet-page border-2 border-ink max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 rounded shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-2.5 mb-5">
+        <div>
+          <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-crimson block">GOTHAM GLOBE DESK CMS</span>
+          <h3 id="editorModalHeading" class="font-headline font-black text-2xl text-ink">Publish New Dispatch</h3>
+        </div>
+        <button onclick="closeEditorModal()" class="font-sans text-xs font-bold uppercase border border-ink px-3 py-1 rounded hover:bg-newsprintDark cursor-pointer">
+          Cancel
+        </button>
+      </div>
+
+      <form id="articleForm" onsubmit="saveArticle(event)" class="space-y-4 font-sans text-sm">
+        <input type="hidden" id="editArticleId" value="" />
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Article Headline *</label>
+          <input type="text" id="formTitle" required placeholder="e.g., SUB-ZERO TERROR: UNEXPLAINED FLASH-FREEZE HITS GOTHAM LABS" class="w-full bg-white/80 border border-ink px-3 py-2 rounded font-headline font-bold text-base focus:outline-none focus:ring-1 focus:ring-ink" />
+        </div>
+
+        <!-- Banner Headline Toggle & Text -->
+        <div class="bg-newsprintDark/70 border border-ink/40 p-3 rounded">
+          <label class="flex items-center gap-2 cursor-pointer font-bold text-xs uppercase tracking-wider">
+            <input type="checkbox" id="formIsBanner" class="w-4 h-4 accent-ink" onchange="toggleBannerInput(this.checked)" />
+            <span>Set as Giant Front-Page Banner Headline for this Issue</span>
+          </label>
+          <div id="bannerInputWrapper" class="mt-2 hidden">
+            <label class="block text-[11px] font-semibold uppercase text-inkMuted mb-1">Short Banner Text (2–5 punchy words like "EXTREMIST BOMBING")</label>
+            <input type="text" id="formBannerText" maxlength="42" placeholder="e.g., GOTHAM FROZEN SOLID" class="w-full bg-white border border-ink px-3 py-1.5 rounded font-banner text-xl uppercase tracking-wide" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Comic Issue # *</label>
+            <input type="text" id="formIssue" list="issueSuggestions" required placeholder="Issue 7" class="w-full bg-white/80 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+            <datalist id="issueSuggestions">
+              <option value="Issue 1"></option>
+              <option value="Issue 2"></option>
+              <option value="Issue 3"></option>
+              <option value="Issue 4"></option>
+              <option value="Issue 5"></option>
+              <option value="Issue 6"></option>
+              <option value="Issue 7"></option>
+              <option value="Annual #1"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Newspaper Section *</label>
+            <select id="formSection" class="w-full bg-white/80 border border-ink px-3 py-2 rounded text-xs font-semibold">
+              <option value="Front Page">Front Page</option>
+              <option value="Crime & Courts">Crime &amp; Courts</option>
+              <option value="Metro">Metro</option>
+              <option value="Business & Tech">Business &amp; Tech</option>
+              <option value="Opinion">Opinion</option>
+              <option value="Police Blotter">Police Blotter (Sidebar Notice)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Reporter Byline *</label>
+            <input type="text" id="formAuthor" list="authorSuggestions" required placeholder="Vicki Vale" class="w-full bg-white/80 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+            <datalist id="authorSuggestions">
+              <option value="Vicki Vale | Senior Metro Correspondent"></option>
+              <option value="Jack Ryder | Investigative Crime Desk"></option>
+              <option value="Alexander Knox | Neighborhoods & Community Reporter"></option>
+              <option value="Summer Gleeson | Business & Civic Affairs"></option>
+              <option value="The Gotham Globe Editorial Board"></option>
+              <option value="GCPD Public Information Wire"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Article Copy (Separate paragraphs with a blank line) *</label>
+          <textarea id="formBody" rows="7" required placeholder="GOTHAM CITY — Write your investigative dispatch, eyewitness quotes, and police report details here..." class="w-full bg-white/80 border border-ink p-3 rounded font-body text-base leading-relaxed focus:outline-none focus:ring-1 focus:ring-ink"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-ink/30">
+          <button type="button" id="deleteArticleBtn" onclick="deleteCurrentArticle()" class="hidden text-xs font-bold uppercase text-crimson hover:underline cursor-pointer">
+            Delete Story
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeEditorModal()" class="px-4 py-2 border border-ink rounded text-xs font-bold uppercase hover:bg-newsprintDark cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2 bg-ink text-newsprint rounded text-xs font-bold uppercase tracking-wider hover:bg-crimson transition cursor-pointer">
+              Publish to Broadsheet
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: WORDPRESS & HOSTING GUIDE                                      -->
+  <!-- ======================================================================= -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6" onclick="closeWordPressGuideModal(event)">
+    <div class="broadsheet-page border-2 border-ink max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 rounded shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-2 mb-4">
+        <h3 class="font-headline font-black text-xl text-ink">How to Run &amp; Host The Gotham Globe</h3>
+        <button onclick="closeWordPressGuideModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-2.5 py-1 rounded cursor-pointer">Close [×]</button>
+      </div>
+      <div class="font-body text-base space-y-3 text-ink leading-relaxed">
+        <p>
+          <strong>1. Instant Posting Right Here:</strong> Click <strong>+ Post New Article</strong> in the top bar anytime a new issue of <em>Absolute Batman</em> drops. Your stories save automatically in your browser, and you can click <strong>Export JSON</strong> to save a backup file of your entire archive.
+        </p>
+        <p>
+          <strong>2. Hosting Live on <code>thegothamglobe.com</code> (Free &amp; Fast):</strong> Because this entire broadsheet is self-contained in a single HTML file, you can upload it directly to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong> and point your custom domain (<code>thegothamglobe.com</code>) to it in under 5 minutes with zero server maintenance.
+        </p>
+        <p>
+          <strong>3. If You Prefer WordPress:</strong> If you decide to use WordPress for multi-author logins, look for classic newspaper themes like <strong>Newspaper (tagDiv)</strong>, <strong>ColorMag</strong>, or <strong>Broadsheet</strong>, set the background color to warm newsprint (<code>#f4f1ea</code>), and pair Google Fonts <em>UnifrakturMaguntia</em> (for the masthead) with <em>Anton</em> (for the giant banner headline).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-newsprint font-sans text-xs font-bold uppercase tracking-wider px-4 py-3 rounded shadow-lg border border-newsprint/30">
+    Article Published!
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & PRE-LOADED ISSUES 1–6 ARCHIVE          -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'gotham_globe_articles_v1';
+
+    // Pre-populated canon-inspired articles from Issues 1 through 6
+    const DEFAULT_ARTICLES = [
+      // ===================== ISSUE 1 =====================
+      {
+        id: 'iss1-lead',
+        issue: 'Issue 1',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: 'VIGILANTE CRUSHES PARTY ANIMALS',
+        title: '‘HE WAS BUILT LIKE A BRICK WALL’: MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
+        author: 'Vicki Vale | Senior Metro Correspondent',
+        date: 'Vol. CXXXVIII • No. 48,101',
+        body: `GOTHAM CITY — Chaos erupted outside the Municipal Plaza late Tuesday night after a heavily armed faction of the anarchist street gang known as the Party Animals attempted to storm a high-security black-tie charity gala hosted by Mayor Jim Gordon.
+
+Before GCPD tactical units could breach the perimeter, an unidentified, towering assailant intervened—leaving more than two dozen gang members hospitalized and city officials scrambling for answers.
+
+Eyewitnesses described the figure as "impossibly broad," clad in heavy tactical plating, a cape that appeared to function as segmented whips, and a stark, blocky bat emblem across his chest.
+
+"I thought it was a construction crane falling through the scaffolding," said Marcus Vance, a valet stationed on 4th Street who witnessed the initial impact. "He didn't sneak up on them. He dropped straight through the skylight like a wrecking ball. One guy swung a machete at his chest, and the blade just snapped. Then the guy pulled the literal symbol off his chest—it was a damned axe—and took the barrel right off a shotgun."
+
+According to preliminary GCPD incident reports obtained by The Globe, the suspect utilized non-lethal—albeit brutal—methods, resulting in shattered collarbones, concussions, and severe blunt-force trauma across 26 suspected Party Animals operatives. Notably, a makeshift chemical explosive planted near the plaza’s east wing was neutralized before detonation.
+
+Despite Mayor Gordon's hardline stance condemning masked mercenaries, whispers across the Narrows and Crime Alley have already given the towering figure a name: The Batman.`
+      },
+      {
+        id: 'iss1-crime',
+        issue: 'Issue 1',
+        section: 'Crime & Courts',
+        isBanner: false,
+        bannerText: '',
+        title: 'WHO ARE THE ‘PARTY ANIMALS’? INSIDE THE NIHILISTIC CULT TERRORIZING GOTHAM',
+        author: 'Jack Ryder | Investigative Crime Desk',
+        date: 'Vol. CXXXVIII • No. 48,101',
+        body: `Six months ago, they were a footnote in GCPD gang-intelligence bulletins—a loose collective of disaffected youth tagging subway cars with grinning, neon-splattered animal masks. Today, following Tuesday’s brazen assault on City Hall, the Party Animals have cemented themselves as Gotham’s most volatile domestic threat.
+
+Unlike the traditional crime families of the Falcone or Maroni eras, law enforcement sources tell The Globe that the Party Animals do not operate for profit, territory, or extortion.
+
+"There’s no ledger to follow, no drug pipeline to choke off," said one veteran GCPD detective speaking on the condition of anonymity. "They burn cash. They blow up substations. Their entire manifesto is just accelerating the rot. Somebody is funding their hardware, though—military-grade thermite and automatic weapons don't fall off the back of a truck in Park Row."`
+      },
+      {
+        id: 'iss1-metro',
+        issue: 'Issue 1',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        title: 'BLACKGATE PAROLEE WAYLON JONES OPENS NEW GYM IN CRIME ALLEY',
+        author: 'Alexander Knox | Neighborhoods Reporter',
+        date: 'Vol. CXXXVIII • No. 48,101',
+        body: `PARK ROW — Just three blocks from the scorched remains of last month’s Party Animals riot, the rhythmic thud of heavy bags and the smell of fresh chalk are drawing a different kind of crowd.
+
+Former heavyweight prospect and Crime Alley native Waylon Jones officially opened the doors to Croc’s Boxing & Conditioning on Monday, fulfilling a promise made following his release from Blackgate Penitentiary earlier this year.
+
+Among the gym’s regular sparring partners and volunteer maintenance workers is Bruce Wayne, a 24-year-old civil engineer with the Gotham Department of Public Works who grew up alongside Jones in the neighborhood. "Gotham needs people building things back up right now, not tearing them down," Wayne said briefly while repairing a cracked support beam.`
+      },
+      {
+        id: 'iss1-opinion',
+        issue: 'Issue 1',
+        section: 'Opinion',
+        isBanner: false,
+        bannerText: '',
+        title: 'EDITORIAL: GOTHAM DOESN’T NEED A MONSTER TO FIGHT MONSTERS',
+        author: 'The Gotham Globe Editorial Board',
+        date: 'Vol. CXXXVIII • No. 48,101',
+        body: `It is tempting, in the wake of Tuesday night’s horrifying siege at City Hall, to look at the blurry cell phone footage circulating online and feel a surge of grim satisfaction.
+
+On social media and in corner diners from Burnley to Tricorner, citizens are already calling this vigilante a savior. They are wrong.
+
+Introducing an unaccountable, heavily armed giant who operates entirely outside the law does not restore order—it guarantees escalation. If Gotham trades the rule of law for the mercy of a masked brute, we aren't saving our city. We’re just choosing which monster gets to rule the ruins.`
+      },
+      {
+        id: 'iss1-blotter',
+        issue: 'Issue 1',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        title: 'GCPD $25,000 Vigilante Reward & Missing British National Alert',
+        author: 'GCPD Public Information Wire',
+        date: 'Vol. CXXXVIII • No. 48,101',
+        body: `Authorities are offering a $25,000 reward for information leading to the identification of the Municipal Plaza vigilante. Separately, residents are advised to report sightings of Alfred Pennyworth, a British national last seen near Gotham Docks; considered armed and highly trained.`
+      },
+
+      // ===================== ISSUE 2 =====================
+      {
+        id: 'iss2-lead',
+        issue: 'Issue 2',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: 'AQUARIUM AMBUSH & WAR RIG',
+        title: 'CHAOS AT THE AQUARIUM: BAT-VIGILANTE AMBUSHES PARTY ANIMALS; COLOSSAL ‘WAR RIG’ DESTROYS PIER',
+        author: 'Vicki Vale | Senior Metro Correspondent',
+        date: 'Vol. CXXXVIII • No. 48,108',
+        body: `GOTHAM HARBOR — The masked giant dubbed "The Batman" struck again late last night, turning the historic Gotham Aquarium into a battleground during an after-hours ambush against heavily armed members of the Party Animals.
+
+Harbor patrol officers arriving at the scene reported finding over a dozen gang members bound with industrial cable and suspended from the rafters above the main shark tank.
+
+However, it was the vigilante’s extraction that left city infrastructure officials reeling. Witnesses report that the suspect fled the harbor aboard a monstrous, armored vehicle resembling a heavily modified, four-story industrial dump truck. The vehicle obliterated a reinforced concrete retaining wall before vanishing onto the West Side Highway.
+
+"First City Hall, now the harbor," Commissioner Harvey Bullock snapped at dawn. "This guy isn't a crimefighter—he’s a one-man demolition crew."`
+      },
+      {
+        id: 'iss2-crime',
+        issue: 'Issue 2',
+        section: 'Crime & Courts',
+        isBanner: false,
+        bannerText: '',
+        title: '‘BLACK MASK’ SYNDICATE TIED TO GANG FUNDING; MI6 AGENT SPOTTED NEAR SCENE',
+        author: 'Jack Ryder | Investigative Crime Desk',
+        date: 'Vol. CXXXVIII • No. 48,108',
+        body: `Federal and municipal investigators are now connecting the recent wave of nihilistic terror attacks across Gotham to a shadowy criminal financier operating under the alias "Black Mask."
+
+Even more alarming to local authorities is the confirmed presence of a foreign intelligence operative shadowing the conflict. Surveillance footage pulled from a harbor-side traffic camera captured images of former British MI6 operative Alfred Pennyworth observing the aquarium firefight from an adjacent rooftop before fleeing on a motorcycle.`
+      },
+      {
+        id: 'iss2-metro',
+        issue: 'Issue 2',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        title: 'SOCIAL WORKER MARTHA WAYNE RALLIES COMMUNITY LEADERS AMID CITY HALL CRITICISM',
+        author: 'Alexander Knox | Neighborhoods Reporter',
+        date: 'Vol. CXXXVIII • No. 48,108',
+        body: `DOWNTOWN GOTHAM — Longtime community advocate and social worker Martha Wayne is stepping up efforts to keep Gotham’s youth programs funded.
+
+"Fear is what the Party Animals want," Wayne told a packed auditorium in Burnley. Fifteen years ago, her husband, beloved schoolteacher Thomas Wayne, was fatally shot during a mass shooting at the Gotham Zoo while shielding schoolchildren—a tragedy that continues to shape Park Row.`
+      },
+      {
+        id: 'iss2-blotter',
+        issue: 'Issue 2',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        title: 'Harborview Concrete Wall Impact Measured at "Freight Train" Force',
+        author: 'GCPD Public Information Wire',
+        date: 'Vol. CXXXVIII • No. 48,108',
+        body: `The Gotham Aquarium remains closed following severe damage to its East Wing enclosures. DPW civil engineers estimated the impact force required to breach the Harborview Boulevard retaining wall was equivalent to a fully loaded freight train.`
+      },
+
+      // ===================== ISSUE 3 =====================
+      {
+        id: 'iss3-lead',
+        issue: 'Issue 3',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: '$10 MILLION BOUNTY ON BATMAN',
+        title: '‘BLACK MASK’ HIJACKS AIRWAVES TO PLACE $10 MILLION BOUNTY ON BATMAN; MAYOR GORDON AMBUSHED',
+        author: 'Vicki Vale | Senior Metro Correspondent',
+        date: 'Vol. CXXXVIII • No. 48,115',
+        body: `GOTHAM CITY — Gotham’s simmering shadow war erupted into open terror last night after the elusive criminal mastermind known as Black Mask hijacked citywide emergency broadcast frequencies to issue a chilling ultimatum—just hours before armed gunmen ambushed Mayor Jim Gordon outside the 4th Precinct.
+
+Speaking in a distorted baritone across hijacked television and billboard screens, Black Mask placed a $10 million cash bounty on the head of The Batman.
+
+Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade. Before Gordon’s security detail was overrun, the towering Bat-vigilante dropped from an adjacent overpass—using his weighted, whip-like cape to disarm gunmen and tearing the door off an armored assault vehicle.`
+      },
+      {
+        id: 'iss3-business',
+        issue: 'Issue 3',
+        section: 'Business & Tech',
+        isBanner: false,
+        bannerText: '',
+        title: 'HOW BLACK MASK’S SHELL NETWORK IS BUYING UP GOTHAM’S CONDEMNED INFRASTRUCTURE',
+        author: 'Summer Gleeson | Business & Civic Affairs',
+        date: 'Vol. CXXXVIII • No. 48,115',
+        body: `Property transfer records obtained through municipal filings show that over the past eight months, a web of Delaware-registered LLCs linked to Black Mask’s offshore accounts has acquired more than forty foreclosed warehouses, condemned subway depots, and shuttered industrial plants with subterranean tunnel access across the Narrows and Otisburg.`
+      },
+      {
+        id: 'iss3-metro',
+        issue: 'Issue 3',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        title: 'YOUNG DPW ENGINEER BRUCE WAYNE CREDITED WITH PREVENTING PARK ROW SINKHOLE',
+        author: 'Alexander Knox | Neighborhoods Reporter',
+        date: 'Vol. CXXXVIII • No. 48,115',
+        body: `PARK ROW — Residents along West 12th Street narrowly avoided a catastrophic collapse early Thursday after 24-year-old junior engineer Bruce Wayne flagged structural anomalies in the century-old subterranean grid during a routine overnight inspection, ordering an evacuation twenty minutes before a thirty-foot section of tunnel gave way.`
+      },
+      {
+        id: 'iss3-blotter',
+        issue: 'Issue 3',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        title: '11:00 PM Curfew Advisory & Persons of Interest (E. Nygma, O. Cobblepot)',
+        author: 'GCPD Public Information Wire',
+        date: 'Vol. CXXXVIII • No. 48,115',
+        body: `Mayor Gordon issued a voluntary 11:00 PM curfew in anticipation of out-of-state bounty hunters. Detectives also seek to question tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding municipal transit map breaches.`
+      },
+
+      // ===================== ISSUE 4 =====================
+      {
+        id: 'iss4-lead',
+        issue: 'Issue 4',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: 'THE SHADOW BEFORE THE BAT',
+        title: 'COLD CASE FILES REVEAL PROTOTYPE VIGILANTE HAUNTED PARK ROW MONTHS BEFORE CITY HALL SIEGE',
+        author: 'Jack Ryder | Investigative Crime Desk',
+        date: 'Vol. CXXXVIII • No. 48,122',
+        body: `GOTHAM CITY — Before the reinforced armor, the axe-bladed chest emblem, and the thirty-ton war rig, something else was stalking the rooftops of Crime Alley.
+
+Newly unearthed GCPD incident logs and emergency room records obtained by The Gotham Globe reveal a string of unsolved assaults across Park Row dating back eight months—all involving an unidentified, heavily built assailant wearing a makeshift black leather hood, welded scrap plating, and no cape.
+
+Investigators now believe these early, brutal skirmishes were live-fire field tests—the painful, blood-soaked trial run that forged the towering figure currently terrorizing Black Mask’s syndicate.`
+      },
+      {
+        id: 'iss4-metro',
+        issue: 'Issue 4',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        title: 'FIFTEEN YEARS LATER: REMEMBERING THOMAS WAYNE AND THE GOTHAM ZOO TRAGEDY',
+        author: 'Vicki Vale | Senior Metro Correspondent',
+        date: 'Vol. CXXXVIII • No. 48,122',
+        body: `Fifteen years ago this week, a school field trip to the Gotham Zoo turned into one of the darkest chapters in our city’s modern history. Thirty-four-year-old teacher Thomas Wayne died shielding four students behind a concrete planter while guiding others toward an exit—leaving behind his wife Martha and their young son Bruce.`
+      },
+      {
+        id: 'iss4-opinion',
+        issue: 'Issue 4',
+        section: 'Opinion',
+        isBanner: false,
+        bannerText: '',
+        title: 'EDITORIAL: BEHIND THE ARMOR IS A CITIZEN OF GOTHAM',
+        author: 'The Gotham Globe Editorial Board',
+        date: 'Vol. CXXXVIII • No. 48,122',
+        body: `Today’s reporting offers a sobering new perspective: whoever wears that cowl did not drop from the sky, nor was he sent here by a billionaire’s boardroom. The early sightings in Park Row—a bruised man learning to fight in the dirt with welded scrap—prove the Batman is a product of Gotham’s neglected streets.`
+      },
+      {
+        id: 'iss4-blotter',
+        issue: 'Issue 4',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        title: 'DPW Internal Audit Flags Missing Composite Cables & Barricade Steel',
+        author: 'GCPD Public Information Wire',
+        date: 'Vol. CXXXVIII • No. 48,122',
+        body: `City Comptroller auditors launched a review of the Department of Public Works after logs revealed missing high-tensile cables and steel plating matching materials recovered at the Gotham Aquarium scene.`
+      },
+
+      // ===================== ISSUE 5 =====================
+      {
+        id: 'iss5-lead',
+        issue: 'Issue 5',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: 'BLACK MASK SIEGE ON PARK ROW',
+        title: '‘HE STEPPED INTO THE LIGHT’: BLACK MASK LEADS DAYLIGHT ASSAULT ON PARK ROW; MAYOR GORDON SHOT',
+        author: 'Vicki Vale | Senior Metro Correspondent',
+        date: 'Vol. CXXXVIII • No. 48,129',
+        body: `GOTHAM CITY — In a horrifying escalation that shattered any remaining illusion of safety across the city, the crime lord known as Black Mask—identified by federal authorities as disgraced industrialist Roman Sionis—personally led a heavily armed mercenary assault force through Park Row yesterday afternoon.
+
+"They were handing out duffel bags of cash to anybody who picked up a rifle and promised to hunt the Batman," said bodega owner Luis Delgado.
+
+Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding paramedics outside the Park Row Community Center. Surgeons at Gotham General Hospital list his condition as serious but stable.`
+      },
+      {
+        id: 'iss5-crime',
+        issue: 'Issue 5',
+        section: 'Crime & Courts',
+        isBanner: false,
+        bannerText: '',
+        title: 'WHO IS ROMAN SIONIS? THE DISGRACED CHEMICAL HEIR BEHIND BLACK MASK',
+        author: 'Jack Ryder | Investigative Crime Desk',
+        date: 'Vol. CXXXVIII • No. 48,129',
+        body: `Federal authorities unsealed an indictment naming Roman Sionis, 41, former CEO of Janus Cosmetics, as the mastermind behind Black Mask. FBI profiles suggest Sionis is attempting to prove that everyone in Gotham has a price—and that decency collapses when cash is on the table.`
+      },
+      {
+        id: 'iss5-metro',
+        issue: 'Issue 5',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        title: 'HEROISM IN THE CROSSFIRE: MARTHA WAYNE & WAYLON JONES SAVE SIXTY AT REC CENTER',
+        author: 'Alexander Knox | Neighborhoods Reporter',
+        date: 'Vol. CXXXVIII • No. 48,129',
+        body: `PARK ROW — As gunfire shattered the front windows of the Park Row Community Center, social worker Martha Wayne barricaded the entrance while gym owner Waylon Jones and mechanic Oswald Cobblepot escorted sixty children and seniors through an underground utility corridor to safety.`
+      },
+      {
+        id: 'iss5-blotter',
+        issue: 'Issue 5',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        title: 'State of Emergency Declared; $500,000 Municipal Reward for Roman Sionis',
+        author: 'GCPD Public Information Wire',
+        date: 'Vol. CXXXVIII • No. 48,129',
+        body: `Acting Mayor Hamilton Hill imposed a mandatory 8:00 PM citywide curfew. Harbor police also reported massive battle damage at Pier 22, recovering a shattered battle-axe blade fragment.`
+      },
+
+      // ===================== ISSUE 6 =====================
+      {
+        id: 'iss6-lead',
+        issue: 'Issue 6',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: 'BLACK MASK FALLS IN HARBOR RAID',
+        title: '‘HE BROKE THE KINGPIN’: BATMAN STORMS SIONIS’S FLOATING FORTRESS; BLACK MASK IN CUSTODY',
+        author: 'Vicki Vale | Senior Metro Correspondent',
+        date: 'Vol. CXXXVIII • No. 48,136',
+        body: `GOTHAM HARBOR — Gotham’s long nightmare ended in thunder, saltwater, and twisted steel late last night after The Batman launched a solo assault on Black Mask’s heavily fortified offshore command ship—dismantling the syndicate’s leadership and ending the $10 million bounty war.
+
+Dockworkers across the harbor reported seeing explosions illuminate the fog as the Batman’s armored war rig—retrofitted with amphibious flotation pontoons—rammed straight into the tanker’s hull before the towering vigilante scaled the deck into automatic gunfire.
+
+Federal marshals confirmed at dawn that Roman Sionis was taken into custody on the ship’s bridge alongside encrypted servers containing the banking ledgers for his entire criminal network.`
+      },
+      {
+        id: 'iss6-crime',
+        issue: 'Issue 6',
+        section: 'Crime & Courts',
+        isBanner: false,
+        bannerText: '',
+        title: '‘ARK M’: LEAKED SERVER FILES REVEAL SECRET OFFSHORE BLACK SITE FUNDED BY ‘JOKER’ SYNDICATE',
+        author: 'Jack Ryder | Investigative Crime Desk',
+        date: 'Vol. CXXXVIII • No. 48,136',
+        body: `An explosive 14-terabyte cache leaked from Roman Sionis’s seized server reveals that Black Mask was merely a middleman for a far larger operation known internally as Project Ark M.
+
+Architectural schematics and shipping manifests from Pale Horse Maritime point to a massive, off-the-books detention and biological experimentation complex built in international waters—underwritten by a Bermuda shell trust linked to the name "Jack Grimm" and "The Joker."`
+      },
+      {
+        id: 'iss6-opinion',
+        issue: 'Issue 6',
+        section: 'Opinion',
+        isBanner: false,
+        bannerText: '',
+        title: 'EDITORIAL: THE MONSTER WE NEEDED—AND THE SHADOWS THAT REMAIN',
+        author: 'The Gotham Globe Editorial Board',
+        date: 'Vol. CXXXVIII • No. 48,136',
+        body: `Six weeks ago, this editorial board called the Batman a menace. Today, Roman Sionis sits in a federal cell and Mayor Jim Gordon is alive because that vigilante refused to let this city burn. Yet the leaked Ark M files remind us: the architect behind Gotham’s torment remains in the shadows.`
+      },
+      {
+        id: 'iss6-blotter',
+        issue: 'Issue 6',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        title: 'Curfew Lifted; Roman Sionis Airlifted to Federal Custody on 47 Terror Counts',
+        author: 'GCPD Public Information Wire',
+        date: 'Vol. CXXXVIII • No. 48,136',
+        body: `Acting Mayor Hill lifted the 8:00 PM curfew at 7:00 AM. GCPD units detained 38 fleeing mercenaries at Gotham Airport as power restoration reached 94% across Park Row.`
+      }
+    ];
+
+    // State Management
+    let articles = [];
+    let selectedIssue = 'All';
+    let selectedSection = 'All';
+    let searchQuery = '';
+    let currentLeadArticleId = null;
+
+    // Load articles from localStorage or fallback to defaults
+    function loadArticles() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            articles = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage, using defaults:', e);
+      }
+      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      saveToStorage();
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+      } catch (e) {
+        console.warn('Could not save to localStorage:', e);
+      }
+    }
+
+    // Get unique sorted Issue labels (e.g., Issue 1, Issue 2... Issue 7)
+    function getUniqueIssues() {
+      const set = new Set(articles.map(a => a.issue));
+      return Array.from(set).sort((a, b) => {
+        const numA = parseInt(a.replace(/\D/g, ''), 10);
+        const numB = parseInt(b.replace(/\D/g, ''), 10);
+        if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
+        return a.localeCompare(b);
+      });
+    }
+
+    // Render Issue Tabs and Section Pills
+    function renderFilters() {
+      const issueContainer = document.getElementById('issueFilterContainer');
+      const issues = ['All', ...getUniqueIssues()];
+
+      issueContainer.innerHTML = `<span class="font-sans text-[10px] font-bold uppercase tracking-wider text-inkMuted mr-1">Edition:</span>` +
+        issues.map(iss => {
+          const active = selectedIssue === iss;
+          const label = iss === 'All' ? 'All Issues' : iss;
+          return `
+            <button 
+              onclick="selectIssue('${iss}')" 
+              class="font-sans text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded transition cursor-pointer ${
+                active 
+                  ? 'bg-ink text-newsprint shadow-xs' 
+                  : 'text-ink hover:bg-newsprintDark border border-transparent hover:border-ink/30'
+              }">
+              ${label}
+            </button>
+          `;
+        }).join('');
+
+      const sections = ['All', 'Front Page', 'Crime & Courts', 'Metro', 'Business & Tech', 'Opinion'];
+      const sectionContainer = document.getElementById('sectionFilterContainer');
+      sectionContainer.innerHTML = sections.map(sec => {
+        const active = selectedSection === sec;
+        return `
+          <button 
+            onclick="selectSection('${sec}')" 
+            class="font-sans text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded transition cursor-pointer ${
+              active 
+                ? 'bg-crimson text-newsprint font-bold' 
+                : 'text-inkMuted hover:text-ink hover:bg-newsprintDark'
+            }">
+            ${sec === 'All' ? 'All Sections' : sec}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Main Broadsheet Render Function
+    function renderBroadsheet() {
+      renderFilters();
+
+      // Filter articles based on selectedIssue, selectedSection, and searchQuery
+      const filtered = articles.filter(art => {
+        const matchesIssue = selectedIssue === 'All' || art.issue === selectedIssue;
+        const matchesSection = selectedSection === 'All' || art.section === selectedSection;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || 
+          art.title.toLowerCase().includes(q) || 
+          art.body.toLowerCase().includes(q) || 
+          art.author.toLowerCase().includes(q);
+        return matchesIssue && matchesSection && matchesSearch;
+      });
+
+      // Separate Police Blotter items from main editorial stories
+      const editorialStories = filtered.filter(a => a.section !== 'Police Blotter');
+      const blotterStories = filtered.filter(a => a.section === 'Police Blotter');
+
+      // Update Masthead Edition Badges & Giant Banner Headline
+      const issueBadge = document.getElementById('mastheadIssueBadge');
+      const bannerEl = document.getElementById('bannerHeadlineText');
+      const datelineVol = document.getElementById('datelineVolume');
+      const datelineDate = document.getElementById('datelineDate');
+      const datelineCount = document.getElementById('datelineStoryCount');
+
+      issueBadge.textContent = selectedIssue === 'All' ? 'COMPLETE ARCHIVE' : `${selectedIssue.toUpperCase()} EDITION`;
+      datelineCount.textContent = `${editorialStories.length} REPORT${editorialStories.length === 1 ? '' : 'S'} • ${blotterStories.length} BLOTTER`;
+
+      // Determine which article drives the giant top banner headline
+      let bannerStory = editorialStories.find(a => a.isBanner) || editorialStories[0];
+      if (selectedIssue === 'All' && !searchQuery && selectedSection === 'All') {
+        // Default to latest issue's banner story when viewing All Issues
+        const allBannerStories = articles.filter(a => a.isBanner);
+        if (allBannerStories.length > 0) {
+          bannerStory = allBannerStories[allBannerStories.length - 1];
+        }
+      }
+
+      if (bannerStory) {
+        currentLeadArticleId = bannerStory.id;
+        bannerEl.textContent = bannerStory.bannerText || bannerStory.title.slice(0, 38);
+        datelineVol.textContent = bannerStory.date || 'VOL. CXXXVIII ... NO. 48,101';
+        datelineDate.textContent = `GOTHAM CITY, N.J. — ${bannerStory.issue.toUpperCase()} SPECIAL REPORT`;
+      } else {
+        currentLeadArticleId = null;
+        bannerEl.textContent = 'NO DISPATCHES FOUND';
+      }
+
+      // Render Lead Story (First editorial story)
+      const leadContainer = document.getElementById('leadStoryContainer');
+      const secondaryGrid = document.getElementById('secondaryStoriesGrid');
+      const sidebarContainer = document.getElementById('sidebarStoriesContainer');
+      const blotterList = document.getElementById('blotterList');
+
+      if (editorialStories.length === 0) {
+        leadContainer.innerHTML = `
+          <div class="py-12 text-center">
+            <h3 class="font-headline font-bold text-2xl mb-2">No Dispatches Match Your Filter</h3>
+            <p class="font-body text-inkMuted mb-4">Try clearing your search query or switching to All Issues.</p>
+            <button onclick="resetFilters()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-4 py-2 rounded cursor-pointer">Reset Filters</button>
+          </div>
+        `;
+        secondaryGrid.innerHTML = '';
+        sidebarContainer.innerHTML = '';
+      } else {
+        // Pick the best lead story for the main column
+        const leadStory = (selectedIssue !== 'All' && editorialStories.find(a => a.isBanner)) || editorialStories[0];
+        const remaining = editorialStories.filter(a => a.id !== leadStory.id);
+
+        // Split remaining between 2-col secondary grid and right sidebar
+        const secondaryStories = [];
+        const sidebarStories = [];
+        remaining.forEach((story, idx) => {
+          if (story.section === 'Opinion' || idx % 3 === 2) {
+            sidebarStories.push(story);
+          } else {
+            secondaryStories.push(story);
+          }
+        });
+
+        // Render Lead Story HTML
+        const leadParagraphs = leadStory.body.split(/\n\s*\n/).filter(Boolean);
+        leadContainer.innerHTML = `
+          <div class="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-widest text-crimson mb-1.5">
+            <span class="bg-ink text-newsprint px-1.5 py-0.5 text-[10px]">${leadStory.issue}</span>
+            <span>${leadStory.section}</span>
+          </div>
+          <h3 onclick="openReaderModal('${leadStory.id}')" class="font-headline font-black text-3xl sm:text-4xl leading-[1.08] text-ink hover:text-crimson transition cursor-pointer mb-2.5">
+            ${escapeHTML(leadStory.title)}
+          </h3>
+          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-inkMuted mb-4 flex items-center justify-between border-y border-ink/20 py-1">
+            <span>By ${escapeHTML(leadStory.author)}</span>
+            <button onclick="openEditorModal('${leadStory.id}')" class="text-[10px] underline hover:text-ink cursor-pointer">Edit</button>
+          </div>
+          <div class="font-body text-[17px] leading-[1.62] text-ink space-y-3.5">
+            ${leadParagraphs.slice(0, 3).map((p, idx) => `
+              <p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>
+            `).join('')}
+          </div>
+          <div class="mt-4 pt-2 flex items-center justify-between">
+            <button onclick="openReaderModal('${leadStory.id}')" class="font-sans text-xs font-bold uppercase tracking-wider text-ink border-b-2 border-ink hover:text-crimson hover:border-crimson transition cursor-pointer pb-0.5">
+              Read Complete Dispatch (${leadParagraphs.length} Paragraphs) &rarr;
+            </button>
+          </div>
+        `;
+
+        // Render Secondary 2-Column Stories
+        secondaryGrid.innerHTML = secondaryStories.map(story => {
+          const firstPara = story.body.split(/\n\s*\n/)[0] || '';
+          return `
+            <article class="border-b border-ink/30 pb-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between font-sans text-[10px] font-bold uppercase tracking-widest text-crimson mb-1">
+                  <span>${story.issue} • ${story.section}</span>
+                  <button onclick="openEditorModal('${story.id}')" class="text-inkMuted hover:text-ink underline cursor-pointer">Edit</button>
+                </div>
+                <h4 onclick="openReaderModal('${story.id}')" class="font-headline font-bold text-xl leading-snug text-ink hover:text-crimson transition cursor-pointer mb-1.5">
+                  ${escapeHTML(story.title)}
+                </h4>
+                <div class="font-sans text-[11px] font-medium text-inkMuted mb-2.5">
+                  By ${escapeHTML(story.author)}
+                </div>
+                <p class="font-body text-[15px] leading-relaxed text-ink/90 line-clamp-5">
+                  ${escapeHTML(firstPara)}
+                </p>
+              </div>
+              <div class="mt-3">
+                <button onclick="openReaderModal('${story.id}')" class="font-sans text-[11px] font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
+                  Continue Reading &rarr;
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Render Right Sidebar Stories (Editorials & Deep Dives)
+        sidebarContainer.innerHTML = sidebarStories.map(story => {
+          const isOpinion = story.section === 'Opinion';
+          const firstPara = story.body.split(/\n\s*\n/)[0] || '';
+          return `
+            <article class="${isOpinion ? 'border-y-2 border-ink py-4 bg-newsprintDark/30 px-3' : 'border-b border-ink/30 pb-4'}">
+              <div class="flex items-center justify-between font-sans text-[10px] font-bold uppercase tracking-widest ${isOpinion ? 'text-ink' : 'text-crimson'} mb-1">
+                <span>${story.issue} • ${story.section}</span>
+                <button onclick="openEditorModal('${story.id}')" class="text-inkMuted hover:text-ink underline cursor-pointer">Edit</button>
+              </div>
+              <h4 onclick="openReaderModal('${story.id}')" class="font-headline font-bold text-lg leading-tight text-ink hover:text-crimson transition cursor-pointer mb-1.5 ${isOpinion ? 'italic' : ''}">
+                ${escapeHTML(story.title)}
+              </h4>
+              <div class="font-sans text-[11px] text-inkMuted mb-2">
+                By ${escapeHTML(story.author)}
+              </div>
+              <p class="font-body text-sm leading-relaxed text-ink/90 line-clamp-4">
+                ${escapeHTML(firstPara)}
+              </p>
+              <button onclick="openReaderModal('${story.id}')" class="mt-2 font-sans text-[11px] font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
+                Read Full Column &rarr;
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Render Police Blotter Items
+      if (blotterStories.length === 0) {
+        blotterList.innerHTML = `<li class="italic text-inkMuted text-xs">No active blotter bulletins for this filter.</li>`;
+      } else {
+        blotterList.innerHTML = blotterStories.map(item => `
+          <li class="pt-2.5 first:pt-0">
+            <div class="flex items-center justify-between font-sans text-[10px] font-bold uppercase text-crimson mb-0.5">
+              <span>${item.issue}</span>
+              <button onclick="openEditorModal('${item.id}')" class="text-inkMuted hover:text-ink underline cursor-pointer">Edit</button>
+            </div>
+            <div onclick="openReaderModal('${item.id}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-0.5">
+              ${escapeHTML(item.title)}
+            </div>
+            <p class="text-ink/85 text-[13px] leading-snug">
+              ${escapeHTML(item.body)}
+            </p>
+          </li>
+        `).join('');
+      }
+    }
+
+    // Filter & Search Handlers
+    function selectIssue(iss) {
+      selectedIssue = iss;
+      renderBroadsheet();
+    }
+
+    function selectSection(sec) {
+      selectedSection = sec;
+      renderBroadsheet();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderBroadsheet();
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      selectedIssue = 'All';
+      selectedSection = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderBroadsheet();
+    }
+
+    // Reader Modal Functions
+    function openLeadBannerArticle() {
+      if (currentLeadArticleId) {
+        openReaderModal(currentLeadArticleId);
+      }
+    }
+
+    function openReaderModal(id) {
+      const article = articles.find(a => a.id === id);
+      if (!article) return;
+
+      document.getElementById('readerIssueBadge').textContent = article.issue.toUpperCase();
+      document.getElementById('readerSectionBadge').textContent = article.section.toUpperCase();
+      document.getElementById('readerTitle').textContent = article.title;
+      document.getElementById('readerByline').textContent = `By ${article.author}`;
+      document.getElementById('readerDate').textContent = article.date || 'The Gotham Globe Archive';
+
+      const paragraphs = article.body.split(/\n\s*\n/).filter(Boolean);
+      document.getElementById('readerBody').innerHTML = paragraphs
+        .map((p, i) => `<p class="${i === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`)
+        .join('');
+
+      const editBtn = document.getElementById('readerEditBtn');
+      editBtn.onclick = () => {
+        closeReaderModal();
+        openEditorModal(article.id);
+      };
+
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeReaderModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Editor Modal Functions
+    function toggleBannerInput(checked) {
+      const wrapper = document.getElementById('bannerInputWrapper');
+      if (checked) {
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    function openEditorModal(editId = null) {
+      const form = document.getElementById('articleForm');
+      form.reset();
+      document.getElementById('editArticleId').value = '';
+      toggleBannerInput(false);
+
+      const heading = document.getElementById('editorModalHeading');
+      const deleteBtn = document.getElementById('deleteArticleBtn');
+
+      if (editId) {
+        const art = articles.find(a => a.id === editId);
+        if (art) {
+          heading.textContent = 'Edit Dispatch';
+          document.getElementById('editArticleId').value = art.id;
+          document.getElementById('formTitle').value = art.title;
+          document.getElementById('formIssue').value = art.issue;
+          document.getElementById('formSection').value = art.section;
+          document.getElementById('formAuthor').value = art.author;
+          document.getElementById('formBody').value = art.body;
+          document.getElementById('formIsBanner').checked = !!art.isBanner;
+          document.getElementById('formBannerText').value = art.bannerText || '';
+          toggleBannerInput(!!art.isBanner);
+          deleteBtn.classList.remove('hidden');
+        }
+      } else {
+        heading.textContent = 'Publish New Dispatch';
+        document.getElementById('formIssue').value = selectedIssue !== 'All' ? selectedIssue : 'Issue 7';
+        document.getElementById('formAuthor').value = 'Vicki Vale | Senior Metro Correspondent';
+        deleteBtn.classList.add('hidden');
+      }
+
+      document.getElementById('editorModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeEditorModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('editorModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function saveArticle(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editArticleId').value;
+      const title = document.getElementById('formTitle').value.trim();
+      const issue = document.getElementById('formIssue').value.trim();
+      const section = document.getElementById('formSection').value;
+      const author = document.getElementById('formAuthor').value.trim();
+      const body = document.getElementById('formBody').value.trim();
+      const isBanner = document.getElementById('formIsBanner').checked;
+      const bannerText = document.getElementById('formBannerText').value.trim().toUpperCase();
+
+      // If this story is marked as the Issue's banner headline, unmark others in the same issue
+      if (isBanner) {
+        articles.forEach(a => {
+          if (a.issue.toLowerCase() === issue.toLowerCase()) {
+            a.isBanner = false;
+          }
+        });
+      }
+
+      if (editId) {
+        const index = articles.findIndex(a => a.id === editId);
+        if (index !== -1) {
+          articles[index] = {
+            ...articles[index],
+            title,
+            issue,
+            section,
+            author,
+            body,
+            isBanner,
+            bannerText: isBanner ? (bannerText || title.slice(0, 36).toUpperCase()) : ''
+          };
+        }
+        showToast('Dispatch Updated');
+      } else {
+        const newArticle = {
+          id: 'art-' + Date.now(),
+          issue,
+          section,
+          isBanner,
+          bannerText: isBanner ? (bannerText || title.slice(0, 36).toUpperCase()) : '',
+          title,
+          author,
+          date: `Vol. CXXXVIII • ${issue} Edition`,
+          body
+        };
+        articles.unshift(newArticle);
+        selectedIssue = issue;
+        selectedSection = 'All';
+        showToast(`Published to ${issue}!`);
+      }
+
+      saveToStorage();
+      closeEditorModal();
+      renderBroadsheet();
+    }
+
+    function deleteCurrentArticle() {
+      const editId = document.getElementById('editArticleId').value;
+      if (!editId) return;
+      articles = articles.filter(a => a.id !== editId);
+      saveToStorage();
+      closeEditorModal();
+      renderBroadsheet();
+      showToast('Article Removed');
+    }
+
+    // Export & Restore Utilities
+    function exportArticlesJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(articles, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "the_gotham_globe_archive.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('Archive JSON Exported');
+    }
+
+    function resetToDefaultArticles() {
+      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      saveToStorage();
+      selectedIssue = 'All';
+      selectedSection = 'All';
+      renderBroadsheet();
+      showToast('Issues 1–6 Archives Restored');
+    }
+
+    // WordPress / Hosting Guide Modal
+    function openWordPressGuideModal() {
+      document.getElementById('guideModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeWordPressGuideModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('guideModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Helper: Toast & HTML Escaping
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadArticles();
+      renderBroadsheet();
+    });
+  </script>
+</body>
+</html>
