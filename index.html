@@ -4,31 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Gotham Globe — All the News That Survives the Night</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Authentic Newspaper & Blackletter Typography -->
+
+  <!-- Newspaper Typography: UnifrakturMaguntia, Anton, Oswald, Playfair Display, Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            newsprint: '#f4f1ea',
-            newsprintDark: '#e9e4d8',
-            ink: '#1a1917',
-            inkMuted: '#4a4741',
+            newsprint: '#f4efe6',
+            newsprintDark: '#e6dfd1',
+            ink: '#141414',
+            inkMuted: '#4a463f',
             crimson: '#8b1e1e',
           },
           fontFamily: {
             blackletter: ['"UnifrakturMaguntia"', 'Georgia', 'serif'],
-            banner: ['"Anton"', 'Impact', 'sans-serif'],
+            banner: ['"Anton"', '"Oswald"', 'Impact', 'sans-serif'],
+            oswald: ['"Oswald"', 'sans-serif'],
             headline: ['"Playfair Display"', 'Georgia', 'serif'],
-            body: ['"EB Garamond"', 'Georgia', 'serif'],
+            body: ['"Lora"', 'Georgia', 'serif'],
             sans: ['"Inter"', 'sans-serif'],
           }
         }
@@ -37,221 +38,212 @@
   </script>
 
   <style>
-    /* Classic Newsprint Texture & Broadsheet Rules */
     body {
-      background-color: #dcd7cb;
-      color: #1a1917;
-      font-family: 'EB Garamond', Georgia, serif;
+      background-color: #d5cfc2;
+      color: #141414;
+      font-family: 'Lora', Georgia, serif;
     }
 
-    .broadsheet-page {
-      background-color: #f4f1ea;
-      background-image: radial-gradient(rgba(26, 25, 23, 0.03) 1px, transparent 0);
-      background-size: 20px 20px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    .broadsheet-sheet {
+      background-color: #f4efe6;
+      background-image: radial-gradient(rgba(20, 20, 20, 0.035) 1px, transparent 0);
+      background-size: 18px 18px;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.24);
     }
 
-    /* Double hairline newspaper borders */
-    .double-rule-top {
-      border-top: 3px double #1a1917;
-    }
-    .double-rule-bottom {
-      border-bottom: 3px double #1a1917;
-    }
     .double-rule-y {
-      border-top: 3px double #1a1917;
-      border-bottom: 3px double #1a1917;
+      border-top: 3px double #141414;
+      border-bottom: 3px double #141414;
     }
 
-    /* Drop cap for lead broadsheet article */
+    .double-rule-top {
+      border-top: 3px double #141414;
+    }
+
     .drop-cap::first-letter {
       float: left;
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 900;
-      font-size: 4.1rem;
+      font-size: 4rem;
       line-height: 0.82;
-      padding-right: 0.55rem;
-      padding-top: 0.2rem;
-      color: #1a1917;
+      padding-right: 0.5rem;
+      padding-top: 0.18rem;
+      color: #141414;
     }
 
-    /* High-impact Banner Headline scaling */
     .banner-headline {
-      font-family: 'Anton', Impact, sans-serif;
+      font-family: 'Anton', 'Oswald', Impact, sans-serif;
       letter-spacing: -0.015em;
       line-height: 0.94;
       text-transform: uppercase;
-    }
-
-    /* Custom Scrollbar for Modals */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e9e4d8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #8c867a;
-      border-radius: 3px;
     }
   </style>
 </head>
 <body class="min-h-screen py-2 sm:py-6 px-2 sm:px-6">
 
-  <!-- Main Broadsheet Container -->
-  <div class="broadsheet-page max-w-6xl mx-auto border border-[#1a1917]/30 px-4 sm:px-8 py-5 sm:py-7">
+  <!-- Main Broadsheet Page -->
+  <div class="broadsheet-sheet max-w-6xl mx-auto border border-ink/30 px-4 sm:px-8 py-5 sm:py-7">
 
-    <!-- ===================================================================== -->
-    <!-- MASTHEAD HEADER (Modeled on Panel 1 of Absolute Batman Newspaper)     -->
-    <!-- ===================================================================== -->
-    <header class="mb-4">
-      <!-- Top Row: Left Box | Center Gothic Title | Right Box -->
+    <!-- =================================================================== -->
+    <!-- HIDDEN NEWSROOM ADMIN BAR (Unlocked only via Staff Login)           -->
+    <!-- =================================================================== -->
+    <div id="adminToolbar" class="hidden mb-4 p-3 bg-ink text-newsprint rounded flex-wrap items-center justify-between gap-2 font-sans text-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+        <span id="adminStatusText" class="font-bold uppercase tracking-wider">Newsroom Editor Mode Active</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openEditorModal()" class="bg-crimson hover:bg-red-700 text-white font-bold uppercase tracking-wider px-3 py-1.5 rounded cursor-pointer transition">
+          + Post New Article
+        </button>
+        <button type="button" onclick="pushArticlesToGithub(true)" id="pushGithubBtn" class="bg-newsprint text-ink hover:bg-newsprintDark font-bold uppercase tracking-wider px-3 py-1.5 rounded cursor-pointer transition">
+          Push to GitHub Now
+        </button>
+        <button type="button" onclick="downloadArticlesJSON()" class="border border-newsprint/50 hover:bg-newsprint/10 text-newsprint font-semibold uppercase tracking-wider px-2.5 py-1.5 rounded cursor-pointer transition">
+          Export JSON
+        </button>
+        <button type="button" onclick="lockNewsroom()" class="border border-red-400 text-red-300 hover:bg-red-900/40 font-bold uppercase tracking-wider px-2.5 py-1.5 rounded cursor-pointer transition">
+          Lock / Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MASTHEAD HEADER (Modeled on Absolute Batman Newspaper Panel)        -->
+    <!-- =================================================================== -->
+    <header class="mb-5">
+      <!-- Top Row: Left Ear | Center Blackletter Title | Right Ear -->
       <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 pb-3">
-        
-        <!-- Left Edition Box -->
-        <div class="md:col-span-3 border border-ink p-2 text-center md:text-left bg-newsprintDark/40">
-          <div class="font-sans text-[10px] font-bold tracking-widest uppercase border-b border-ink/40 pb-0.5 mb-1">
-            GOTHAM CITY EDITION
+
+        <!-- Left Boxed Ear -->
+        <div class="md:col-span-3 border-2 border-ink p-2.5 bg-newsprintDark/45 text-center md:text-left">
+          <div class="font-oswald text-[11px] font-bold tracking-widest uppercase border-b border-ink pb-0.5 mb-1 flex justify-between">
+            <span>PRICE: TWO DOLLARS</span>
+            <span id="mastheadIssueTag">ISSUE #1</span>
           </div>
-          <div class="font-body text-xs italic leading-tight text-inkMuted">
-            "All the News That Survives the Night"
+          <div class="font-oswald text-xs font-bold uppercase tracking-wider text-ink">
+            EDITION: GOTHAM METRO
           </div>
-          <div class="font-sans text-[10px] font-semibold uppercase mt-1 flex justify-between">
-            <span>PRICE: 50¢</span>
-            <span id="mastheadIssueBadge">ISSUE #1 ARCHIVE</span>
+          <div class="font-body text-[11px] italic text-inkMuted mt-0.5">
+            Five Boroughs • Final City Wire
           </div>
         </div>
 
-        <!-- Center Blackletter Masthead -->
+        <!-- Center Gothic Masthead -->
         <div class="md:col-span-6 text-center py-1">
-          <a href="#" onclick="resetFilters(event)" class="inline-block group">
-            <h1 class="font-blackletter text-5xl sm:text-6xl lg:text-7xl text-ink tracking-normal leading-none select-none group-hover:opacity-85 transition">
+          <a href="#top" onclick="resetFilters(event)" class="inline-block group">
+            <h1 class="font-blackletter text-5xl sm:text-6xl lg:text-7xl text-ink leading-none select-none group-hover:opacity-85 transition">
               The Gotham Globe
             </h1>
           </a>
+          <p class="font-body italic text-xs sm:text-sm text-inkMuted mt-1">
+            All the News That Survives the Night — Est. 1888
+          </p>
         </div>
 
-        <!-- Right Weather / Late Final Box -->
-        <div class="md:col-span-3 border border-ink p-2 text-center md:text-right bg-newsprintDark/40">
-          <div class="font-sans text-[10px] font-bold tracking-widest uppercase border-b border-ink/40 pb-0.5 mb-1">
-            EST. 1888 • LATE FINAL
+        <!-- Right Boxed Ear -->
+        <div class="md:col-span-3 border-2 border-ink p-2.5 bg-newsprintDark/45 text-center md:text-right">
+          <div class="font-oswald text-[11px] font-bold tracking-widest uppercase border-b border-ink pb-0.5 mb-1">
+            GOTHAM WEATHER
           </div>
-          <div class="font-body text-xs leading-tight text-inkMuted">
-            <strong>WEATHER:</strong> Heavy fog, acid rain near Harbor; 44°F.
+          <div class="font-body text-xs font-semibold leading-tight text-ink">
+            OVERCAST, HEAVY FOG, 44°F
           </div>
-          <div class="font-sans text-[10px] font-semibold uppercase mt-1">
-            THEGOTHAMGLOBE.COM
+          <div id="mastheadRightDate" class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mt-1">
+            OCTOBER 2026 • THEGOTHAMGLOBE.COM
           </div>
         </div>
       </div>
 
-      <!-- Full-Width Condensed Banner Headline (Matches "EXTREMIST BOMBING" cell) -->
-      <div class="border-t-2 border-ink pt-2 pb-1 text-center cursor-pointer group" onclick="openLeadBannerArticle()" title="Click to read full lead story">
-        <h2 id="bannerHeadlineText" class="banner-headline text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] text-ink group-hover:text-crimson transition-colors break-words">
-          VIGILANTE CRUSHES PARTY ANIMALS
+      <!-- Full-Width Condensed Banner Headline -->
+      <div class="border-t-2 border-ink pt-2 pb-1.5 text-center cursor-pointer group" onclick="openCurrentBannerStory()" title="Click to read lead front-page report">
+        <h2 id="bannerHeadlineText" class="banner-headline text-4xl sm:text-6xl md:text-7xl lg:text-[5.1rem] text-ink group-hover:text-crimson transition-colors break-words">
+          MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL
         </h2>
       </div>
 
-      <!-- Sub-header Dateline & Volume Bar -->
-      <div class="double-rule-y py-1.5 px-1 my-1 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-semibold uppercase tracking-wider text-ink">
-        <div id="datelineVolume">VOL. CXXXVIII ... NO. 48,101</div>
-        <div id="datelineDate" class="text-center">GOTHAM CITY, N.J. — OCTOBER EDITION</div>
-        <div id="datelineStoryCount">SHOWING 5 REPORTS</div>
+      <!-- Dateline & Volume Rule -->
+      <div class="double-rule-y py-1.5 px-1 my-1 flex flex-wrap items-center justify-between gap-2 font-oswald text-xs font-bold uppercase tracking-wider text-ink">
+        <span id="datelineVolume">VOL. CXXXVIII ... NO. 48,101</span>
+        <span id="datelineCenter">GOTHAM CITY, N.J. — SPECIAL METRO DISPATCH</span>
+        <span id="datelineCount">SHOWING ALL ARCHIVES</span>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- ISSUE & SECTION FILTER BAR + NEWSROOM PUBLISHER CONTROLS            -->
-      <!-- =================================================================== -->
-      <nav aria-label="Newspaper Editions and Sections" class="pt-2.5 pb-2 border-b border-ink flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        
-        <!-- Issue Tabs -->
-        <div class="flex flex-wrap items-center gap-1" id="issueFilterContainer">
-          <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-inkMuted mr-1">Edition:</span>
-          <!-- Dynamically populated Issue buttons -->
+      <!-- Issue Filter Bar -->
+      <nav aria-label="Comic Issue Editions" class="pt-2.5 pb-2 border-b border-ink flex flex-wrap items-center justify-between gap-2">
+        <div id="issueFilterBar" class="flex flex-wrap items-center gap-1.5">
+          <!-- Populated dynamically -->
         </div>
 
-        <!-- Newsroom Action Buttons -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openEditorModal()" class="font-sans text-xs font-bold uppercase tracking-wider bg-ink text-newsprint px-3 py-1.5 rounded hover:bg-crimson transition cursor-pointer flex items-center gap-1.5 shadow-sm">
-            <span>+ Post New Article</span>
-          </button>
-          <button onclick="exportArticlesJSON()" title="Download backup JSON of all articles" class="font-sans text-[11px] font-semibold uppercase tracking-wider border border-ink text-ink px-2.5 py-1.5 rounded hover:bg-newsprintDark transition cursor-pointer">
-            Export JSON
-          </button>
-          <button onclick="openWordPressGuideModal()" title="View setup instructions for hosting on WordPress or static web" class="font-sans text-[11px] font-semibold uppercase tracking-wider border border-ink/50 text-inkMuted px-2.5 py-1.5 rounded hover:bg-newsprintDark hover:text-ink transition cursor-pointer">
-            Publishing Guide
-          </button>
+        <!-- Search Input -->
+        <div class="w-full sm:w-56">
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Search headlines & reporters..."
+            class="w-full bg-white/60 border border-ink/50 focus:border-ink px-2.5 py-1 rounded-sm font-sans text-xs placeholder:text-inkMuted focus:outline-none"
+          />
         </div>
       </nav>
 
-      <!-- Section Navigation Sub-bar -->
-      <div class="py-1.5 border-b border-ink/30 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5" id="sectionFilterContainer">
-          <!-- Dynamically populated Section pills -->
-        </div>
-        <div class="relative w-full sm:w-56">
-          <input 
-            type="text" 
-            id="searchInput" 
-            oninput="handleSearch(this.value)"
-            placeholder="Search archives..." 
-            class="w-full bg-transparent border-b border-ink/50 focus:border-ink px-1 py-0.5 font-sans text-xs placeholder:text-inkMuted/70 focus:outline-none"
-          />
-        </div>
+      <!-- Section Filter Bar -->
+      <div id="sectionFilterBar" class="py-2 border-b border-ink/40 flex flex-wrap items-center gap-1.5">
+        <!-- Populated dynamically -->
       </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- BROADSHEET MULTI-COLUMN EDITORIAL GRID                                -->
-    <!-- ===================================================================== -->
-    <main id="newspaperGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
-      
-      <!-- Left / Center Main Broadsheet Columns (8 cols on lg) -->
+    <!-- =================================================================== -->
+    <!-- MAIN BROADSHEET EDITORIAL COLUMNS                                   -->
+    <!-- =================================================================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-1">
+
+      <!-- Left / Center 8 Columns: Lead Story + 2-Column Secondary Stories -->
       <div class="lg:col-span-8 lg:border-r lg:border-ink/40 lg:pr-6">
-        
-        <!-- Lead Story Container -->
+
+        <!-- Lead Story -->
         <article id="leadStoryContainer" class="pb-6 mb-6 border-b-2 border-ink">
-          <!-- Populated via JS -->
+          <!-- Rendered via JS -->
         </article>
 
-        <!-- Secondary Stories 2-Column Grid -->
+        <!-- Secondary Stories Grid -->
         <div id="secondaryStoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Populated via JS -->
+          <!-- Rendered via JS -->
         </div>
-
       </div>
 
-      <!-- Right Sidebar Column: Opinion, Crime Desk & Police Blotter (4 cols on lg) -->
+      <!-- Right 4 Columns: Opinion, Investigations & Police Blotter -->
       <aside class="lg:col-span-4 flex flex-col gap-6">
-        
-        <!-- Sidebar Featured Stories (Editorials / Investigations) -->
+
+        <!-- Sidebar Stories -->
         <div id="sidebarStoriesContainer" class="flex flex-col gap-5">
-          <!-- Populated via JS -->
+          <!-- Rendered via JS -->
         </div>
 
-        <!-- Dedicated Police Blotter & Public Notices Box -->
-        <section class="border-2 border-ink bg-newsprintDark/50 p-4 rounded-sm">
+        <!-- Police Blotter Box -->
+        <section class="border-2 border-ink bg-newsprintDark/55 p-4">
           <div class="border-b-2 border-ink pb-1.5 mb-3 flex items-center justify-between">
-            <h3 class="font-sans text-xs font-extrabold uppercase tracking-widest text-ink">
-              Police Blotter &amp; Public Notices
+            <h3 class="font-oswald text-sm font-bold uppercase tracking-widest text-ink">
+              Police Blotter &amp; Wire
             </h3>
-            <span class="font-sans text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink text-newsprint">GCPD WIRE</span>
+            <span class="font-sans text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink text-newsprint">
+              GCPD DISPATCH
+            </span>
           </div>
-          <ul id="blotterList" class="space-y-3 text-sm leading-snug font-body divide-y divide-ink/20">
-            <!-- Populated via JS -->
+          <ul id="blotterList" class="space-y-3 text-sm leading-snug font-body divide-y divide-ink/25">
+            <!-- Rendered via JS -->
           </ul>
         </section>
 
-        <!-- Tip Line Box -->
+        <!-- Confidential Tip Box -->
         <section class="border border-ink p-3.5 text-center bg-newsprint">
-          <h4 class="font-sans text-[11px] font-bold uppercase tracking-widest mb-1">
-            Confidential Newsroom Tip Line
+          <h4 class="font-oswald text-xs font-bold uppercase tracking-widest mb-1">
+            Gotham Globe Tip Line
           </h4>
           <p class="font-body text-xs italic text-inkMuted leading-relaxed">
-            Have shipping manifests, GCPD incident logs, or sightings of the Park Row vigilante? Reach Vicki Vale &amp; Jack Ryder securely.
+            Have shipping manifests, GCPD incident logs, or sightings of the Park Row vigilante? Contact Vicki Vale &amp; Jack Ryder securely.
           </p>
-          <div class="mt-2 font-sans text-[10px] font-bold uppercase tracking-wider text-crimson">
+          <div class="mt-1.5 font-sans text-[10px] font-bold uppercase tracking-wider text-crimson">
             TIPS@THEGOTHAMGLOBE.COM
           </div>
         </section>
@@ -259,92 +251,76 @@
       </aside>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer with Discrete Staff Login -->
     <footer class="mt-10 pt-4 double-rule-top flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[11px] text-inkMuted">
-      <div>© 1888–2026 The Gotham Globe Publishing Co. — Fan Chronicle Expanding <em>Absolute Batman</em>.</div>
+      <div>© 1888–2026 The Gotham Globe Publishing Co. — Expanding the World of <em>Absolute Batman</em>.</div>
       <div class="flex items-center gap-4">
-        <button onclick="resetToDefaultArticles()" class="underline hover:text-ink cursor-pointer">Restore Default Archives</button>
-        <span>Printed in Gotham City</span>
+        <button type="button" id="footerRestoreBtn" onclick="restoreDefaultArchive()" class="hidden underline hover:text-ink cursor-pointer">
+          Restore Default Archives
+        </button>
+        <button type="button" id="footerStaffBtn" onclick="openStaffModal()" class="hidden underline hover:text-ink cursor-pointer">
+          Newsroom Settings
+        </button>
+        <span>Printed in Gotham City, N.J.</span>
       </div>
     </footer>
-
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 1: FULL ARTICLE READER VIEW                                       -->
-  <!-- ======================================================================= -->
-  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6" onclick="closeReaderModal(event)">
-    <div class="broadsheet-page border-2 border-ink max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-9 rounded shadow-2xl relative" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between border-b border-ink pb-2 mb-4">
-        <div class="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-wider">
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FULL ARTICLE READER                                          -->
+  <!-- ===================================================================== -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-3 sm:p-6" onclick="closeReaderModal(event)">
+    <div class="broadsheet-sheet border-2 border-ink max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 rounded shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-5">
+        <div class="flex items-center gap-2 font-oswald text-xs font-bold uppercase tracking-widest text-crimson">
           <span id="readerIssueBadge" class="bg-ink text-newsprint px-2 py-0.5">ISSUE 1</span>
-          <span id="readerSectionBadge" class="text-crimson">FRONT PAGE</span>
+          <span id="readerSectionBadge">FRONT PAGE</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="readerEditBtn" class="font-sans text-xs font-semibold uppercase border border-ink px-2.5 py-1 rounded hover:bg-newsprintDark cursor-pointer">
-            Edit Story
+          <button type="button" id="readerEditBtn" class="hidden font-sans text-xs font-bold uppercase border border-ink px-2.5 py-1 rounded hover:bg-newsprintDark cursor-pointer">
+            Edit Article
           </button>
-          <button onclick="closeReaderModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-3 py-1 rounded hover:bg-crimson cursor-pointer">
+          <button type="button" onclick="closeReaderModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-3 py-1 rounded hover:bg-crimson transition cursor-pointer">
             Close [×]
           </button>
         </div>
       </div>
 
-      <h2 id="readerTitle" class="font-headline font-black text-2xl sm:text-4xl leading-tight text-ink mb-3">
-        Headline
-      </h2>
+      <h2 id="readerTitle" class="font-headline font-black text-3xl sm:text-4xl leading-tight text-ink mb-2"></h2>
+      <p id="readerSubheadline" class="font-body italic text-lg text-inkMuted mb-4"></p>
 
-      <div class="font-sans text-xs text-inkMuted uppercase tracking-wider border-y border-ink/30 py-2 mb-5 flex flex-wrap justify-between gap-2">
-        <span id="readerByline">By Vicki Vale</span>
-        <span id="readerDate">October Edition</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-y border-ink/30 py-2 mb-6 font-sans text-xs text-inkMuted">
+        <span id="readerByline" class="font-bold text-ink"></span>
+        <span id="readerDateline"></span>
       </div>
 
-      <div id="readerBody" class="font-body text-lg leading-relaxed text-ink space-y-4">
-        <!-- Full paragraphs injected here -->
-      </div>
+      <div id="readerBody" class="font-body text-lg leading-relaxed space-y-4 text-ink"></div>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 2: EASY NEWSROOM EDITOR ("+ POST NEW ARTICLE")                    -->
-  <!-- ======================================================================= -->
-  <div id="editorModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6" onclick="closeEditorModal(event)">
-    <div class="broadsheet-page border-2 border-ink max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 rounded shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between border-b-2 border-ink pb-2.5 mb-5">
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ARTICLE PUBLISHER / EDITOR (STAFF ONLY)                      -->
+  <!-- ===================================================================== -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-3 sm:p-6" onclick="closeEditorModal(event)">
+    <div class="broadsheet-sheet border-2 border-ink max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 rounded shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-5">
         <div>
-          <span class="font-sans text-[10px] font-bold uppercase tracking-widest text-crimson block">GOTHAM GLOBE DESK CMS</span>
-          <h3 id="editorModalHeading" class="font-headline font-black text-2xl text-ink">Publish New Dispatch</h3>
+          <span class="font-oswald text-[11px] font-bold uppercase tracking-widest text-crimson block">THE GOTHAM GLOBE NEWSROOM</span>
+          <h3 id="editorModalTitle" class="font-headline font-black text-2xl text-ink">Post New Article</h3>
         </div>
-        <button onclick="closeEditorModal()" class="font-sans text-xs font-bold uppercase border border-ink px-3 py-1 rounded hover:bg-newsprintDark cursor-pointer">
+        <button type="button" onclick="closeEditorModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-3 py-1 rounded hover:bg-crimson cursor-pointer">
           Cancel
         </button>
       </div>
 
-      <form id="articleForm" onsubmit="saveArticle(event)" class="space-y-4 font-sans text-sm">
+      <form id="articleForm" onsubmit="handleSaveArticle(event)" class="space-y-4 font-sans text-sm">
         <input type="hidden" id="editArticleId" value="" />
 
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Article Headline *</label>
-          <input type="text" id="formTitle" required placeholder="e.g., SUB-ZERO TERROR: UNEXPLAINED FLASH-FREEZE HITS GOTHAM LABS" class="w-full bg-white/80 border border-ink px-3 py-2 rounded font-headline font-bold text-base focus:outline-none focus:ring-1 focus:ring-ink" />
-        </div>
-
-        <!-- Banner Headline Toggle & Text -->
-        <div class="bg-newsprintDark/70 border border-ink/40 p-3 rounded">
-          <label class="flex items-center gap-2 cursor-pointer font-bold text-xs uppercase tracking-wider">
-            <input type="checkbox" id="formIsBanner" class="w-4 h-4 accent-ink" onchange="toggleBannerInput(this.checked)" />
-            <span>Set as Giant Front-Page Banner Headline for this Issue</span>
-          </label>
-          <div id="bannerInputWrapper" class="mt-2 hidden">
-            <label class="block text-[11px] font-semibold uppercase text-inkMuted mb-1">Short Banner Text (2–5 punchy words like "EXTREMIST BOMBING")</label>
-            <input type="text" id="formBannerText" maxlength="42" placeholder="e.g., GOTHAM FROZEN SOLID" class="w-full bg-white border border-ink px-3 py-1.5 rounded font-banner text-xl uppercase tracking-wide" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Comic Issue # *</label>
-            <input type="text" id="formIssue" list="issueSuggestions" required placeholder="Issue 7" class="w-full bg-white/80 border border-ink px-3 py-2 rounded text-xs font-semibold" />
-            <datalist id="issueSuggestions">
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Issue Edition *</label>
+            <input type="text" id="formIssue" list="issueList" required placeholder="e.g., Issue 7" class="w-full bg-white/85 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+            <datalist id="issueList">
               <option value="Issue 1"></option>
               <option value="Issue 2"></option>
               <option value="Issue 3"></option>
@@ -352,51 +328,75 @@
               <option value="Issue 5"></option>
               <option value="Issue 6"></option>
               <option value="Issue 7"></option>
-              <option value="Annual #1"></option>
+              <option value="Issue 8"></option>
             </datalist>
           </div>
 
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider mb-1">Newspaper Section *</label>
-            <select id="formSection" class="w-full bg-white/80 border border-ink px-3 py-2 rounded text-xs font-semibold">
+            <select id="formSection" class="w-full bg-white/85 border border-ink px-3 py-2 rounded text-xs font-semibold">
               <option value="Front Page">Front Page</option>
               <option value="Crime & Courts">Crime &amp; Courts</option>
               <option value="Metro">Metro</option>
-              <option value="Business & Tech">Business &amp; Tech</option>
               <option value="Opinion">Opinion</option>
-              <option value="Police Blotter">Police Blotter (Sidebar Notice)</option>
+              <option value="Police Blotter">Police Blotter</option>
             </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Reporter Byline *</label>
-            <input type="text" id="formAuthor" list="authorSuggestions" required placeholder="Vicki Vale" class="w-full bg-white/80 border border-ink px-3 py-2 rounded text-xs font-semibold" />
-            <datalist id="authorSuggestions">
-              <option value="Vicki Vale | Senior Metro Correspondent"></option>
-              <option value="Jack Ryder | Investigative Crime Desk"></option>
-              <option value="Alexander Knox | Neighborhoods & Community Reporter"></option>
-              <option value="Summer Gleeson | Business & Civic Affairs"></option>
-              <option value="The Gotham Globe Editorial Board"></option>
-              <option value="GCPD Public Information Wire"></option>
-            </datalist>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Article Copy (Separate paragraphs with a blank line) *</label>
-          <textarea id="formBody" rows="7" required placeholder="GOTHAM CITY — Write your investigative dispatch, eyewitness quotes, and police report details here..." class="w-full bg-white/80 border border-ink p-3 rounded font-body text-base leading-relaxed focus:outline-none focus:ring-1 focus:ring-ink"></textarea>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Headline *</label>
+          <input type="text" id="formHeadline" required placeholder="e.g., SUB-ZERO PANIC: FLASH FREEZE STRIKES GOTHAM HARBOR" class="w-full bg-white/85 border border-ink px-3 py-2 rounded font-headline font-bold text-base" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Subheadline / Deck</label>
+          <input type="text" id="formSubheadline" placeholder="Optional secondary deck summarizing the scoop..." class="w-full bg-white/85 border border-ink px-3 py-2 rounded font-body italic text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Byline *</label>
+            <input type="text" id="formByline" required placeholder="By Vicki Vale | Senior Metro Correspondent" class="w-full bg-white/85 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Dateline *</label>
+            <input type="text" id="formDateline" required placeholder="GOTHAM CITY — NOVEMBER 2026" class="w-full bg-white/85 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+          </div>
+        </div>
+
+        <!-- Giant Masthead Banner Toggle -->
+        <div class="border border-ink/40 bg-newsprintDark/60 p-3 rounded">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="formIsBanner" onchange="toggleBannerField(this.checked)" class="w-4 h-4 accent-ink" />
+            <span class="text-xs font-bold uppercase tracking-wider">Set as Giant Top Masthead Banner Headline</span>
+          </label>
+          <div id="bannerFieldWrap" class="hidden mt-2">
+            <label class="block text-[11px] font-semibold uppercase text-inkMuted mb-1">Short All-Caps Banner Text</label>
+            <input type="text" id="formBannerText" maxlength="52" placeholder="MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL" class="w-full bg-white/95 border border-ink px-3 py-1.5 rounded font-banner text-lg uppercase tracking-wide" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Summary Excerpt *</label>
+          <textarea id="formSummary" rows="2" required placeholder="2-sentence summary displayed on the front page column..." class="w-full bg-white/85 border border-ink p-2.5 rounded font-body text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Full Article Body (Separate paragraphs with a blank line) *</label>
+          <textarea id="formBody" rows="7" required placeholder="GOTHAM CITY — Write the complete report here..." class="w-full bg-white/85 border border-ink p-3 rounded font-body text-base leading-relaxed"></textarea>
         </div>
 
         <div class="flex items-center justify-between pt-2 border-t border-ink/30">
-          <button type="button" id="deleteArticleBtn" onclick="deleteCurrentArticle()" class="hidden text-xs font-bold uppercase text-crimson hover:underline cursor-pointer">
-            Delete Story
+          <button type="button" id="editorDeleteBtn" onclick="handleDeleteFromEditor()" class="hidden text-xs font-bold uppercase text-crimson hover:underline cursor-pointer">
+            Delete Article
           </button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeEditorModal()" class="px-4 py-2 border border-ink rounded text-xs font-bold uppercase hover:bg-newsprintDark cursor-pointer">
               Cancel
             </button>
             <button type="submit" class="px-5 py-2 bg-ink text-newsprint rounded text-xs font-bold uppercase tracking-wider hover:bg-crimson transition cursor-pointer">
-              Publish to Broadsheet
+              Publish Article
             </button>
           </div>
         </div>
@@ -404,52 +404,99 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 3: WORDPRESS & HOSTING GUIDE                                      -->
-  <!-- ======================================================================= -->
-  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6" onclick="closeWordPressGuideModal(event)">
-    <div class="broadsheet-page border-2 border-ink max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 rounded shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between border-b-2 border-ink pb-2 mb-4">
-        <h3 class="font-headline font-black text-xl text-ink">How to Run &amp; Host The Gotham Globe</h3>
-        <button onclick="closeWordPressGuideModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-2.5 py-1 rounded cursor-pointer">Close [×]</button>
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: STAFF LOGIN & GITHUB PAGES AUTO-PUBLISH SETTINGS             -->
+  <!-- ===================================================================== -->
+  <div id="staffModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-3 sm:p-6" onclick="closeStaffModal(event)">
+    <div class="broadsheet-sheet border-2 border-ink max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 rounded shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-2.5 mb-4">
+        <div>
+          <span class="font-oswald text-[11px] font-bold uppercase tracking-widest text-crimson block">NEWSROOM AUTHENTICATION</span>
+          <h3 class="font-headline font-black text-2xl text-ink">Staff Login &amp; GitHub Auto-Publish</h3>
+        </div>
+        <button type="button" onclick="closeStaffModal()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-3 py-1 rounded hover:bg-crimson cursor-pointer">
+          Close [×]
+        </button>
       </div>
-      <div class="font-body text-base space-y-3 text-ink leading-relaxed">
-        <p>
-          <strong>1. Instant Posting Right Here:</strong> Click <strong>+ Post New Article</strong> in the top bar anytime a new issue of <em>Absolute Batman</em> drops. Your stories save automatically in your browser, and you can click <strong>Export JSON</strong> to save a backup file of your entire archive.
-        </p>
-        <p>
-          <strong>2. Hosting Live on <code>thegothamglobe.com</code> (Free &amp; Fast):</strong> Because this entire broadsheet is self-contained in a single HTML file, you can upload it directly to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong> and point your custom domain (<code>thegothamglobe.com</code>) to it in under 5 minutes with zero server maintenance.
-        </p>
-        <p>
-          <strong>3. If You Prefer WordPress:</strong> If you decide to use WordPress for multi-author logins, look for classic newspaper themes like <strong>Newspaper (tagDiv)</strong>, <strong>ColorMag</strong>, or <strong>Broadsheet</strong>, set the background color to warm newsprint (<code>#f4f1ea</code>), and pair Google Fonts <em>UnifrakturMaguntia</em> (for the masthead) with <em>Anton</em> (for the giant banner headline).
-        </p>
-      </div>
+
+      <p class="font-body text-sm text-inkMuted mb-4 leading-relaxed">
+        Your repository is pre-configured below. Paste your Fine-Grained Personal Access Token (<code>Contents: Read and write</code>) once—it stays strictly inside your own browser's <code>localStorage</code> and enables automatic commits to <code>articles.json</code>.
+      </p>
+
+      <form id="staffLoginForm" onsubmit="verifyAndUnlockNewsroom(event)" class="space-y-3.5 font-sans text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">GitHub Username *</label>
+            <input type="text" id="ghOwnerInput" value="darkabs00111" required class="w-full bg-white/90 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Repository Name *</label>
+            <input type="text" id="ghRepoInput" value="thegothamglobe" required class="w-full bg-white/90 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Branch</label>
+            <input type="text" id="ghBranchInput" value="main" required class="w-full bg-white/90 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Target JSON File</label>
+            <input type="text" value="articles.json" disabled class="w-full bg-newsprintDark/70 border border-ink/40 px-3 py-2 rounded text-xs font-mono text-inkMuted" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Fine-Grained Personal Access Token *</label>
+          <input type="password" id="ghTokenInput" required placeholder="github_pat_..." class="w-full bg-white/90 border border-ink px-3 py-2 rounded text-xs font-mono" />
+        </div>
+
+        <div id="staffAuthFeedback" class="hidden p-2.5 rounded text-xs font-semibold border"></div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-ink/30">
+          <button type="submit" id="verifyUnlockBtn" class="px-4 py-2 bg-ink text-newsprint rounded text-xs font-bold uppercase tracking-wider hover:bg-crimson transition cursor-pointer">
+            Verify &amp; Unlock Newsroom
+          </button>
+          <button type="button" onclick="unlockLocalPreviewMode()" class="px-3.5 py-2 border border-ink bg-white/80 rounded text-xs font-bold uppercase hover:bg-newsprintDark transition cursor-pointer">
+            Unlock Local Preview Mode
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-newsprint font-sans text-xs font-bold uppercase tracking-wider px-4 py-3 rounded shadow-lg border border-newsprint/30">
-    Article Published!
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-newsprint font-sans text-xs font-bold uppercase tracking-wider px-4 py-3 rounded shadow-xl border border-newsprint/30">
+    Notification
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC & PRE-LOADED ISSUES 1–6 ARCHIVE          -->
+  <!-- APPLICATION JAVASCRIPT & BUILT-IN ISSUES 1–6 ARCHIVE                  -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'gotham_globe_articles_v1';
+    const DEFAULT_GITHUB_CONFIG = {
+      owner: 'darkabs00111',
+      repo: 'thegothamglobe',
+      branch: 'main'
+    };
 
-    // Pre-populated canon-inspired articles from Issues 1 through 6
+    const STORAGE_ARTICLES_KEY = 'gotham_globe_articles_v3';
+    const STORAGE_AUTH_KEY = 'gotham_globe_staff_auth_v3';
+
+    // Complete built-in archive of Issues 1–6
     const DEFAULT_ARTICLES = [
-      // ===================== ISSUE 1 =====================
+      // ==================== ISSUE 1 ====================
       {
         id: 'iss1-lead',
         issue: 'Issue 1',
         section: 'Front Page',
         isBanner: true,
-        bannerText: 'VIGILANTE CRUSHES PARTY ANIMALS',
-        title: '‘HE WAS BUILT LIKE A BRICK WALL’: MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
-        author: 'Vicki Vale | Senior Metro Correspondent',
-        date: 'Vol. CXXXVIII • No. 48,101',
+        bannerText: 'MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
+        headline: '‘HE WAS BUILT LIKE A BRICK WALL’: MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
+        subheadline: 'Over two dozen gang operatives hospitalized after towering figure drops through Municipal Plaza skylight wielding axe-bladed chest emblem.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'GOTHAM CITY — OCTOBER 16, 2026',
+        summary: 'Chaos erupted outside Municipal Plaza late Tuesday night after armed Party Animals operatives stormed Mayor Jim Gordon’s gala—only to be dismantled by an impossibly broad, armored vigilante.',
         body: `GOTHAM CITY — Chaos erupted outside the Municipal Plaza late Tuesday night after a heavily armed faction of the anarchist street gang known as the Party Animals attempted to storm a high-security black-tie charity gala hosted by Mayor Jim Gordon.
 
 Before GCPD tactical units could breach the perimeter, an unidentified, towering assailant intervened—leaving more than two dozen gang members hospitalized and city officials scrambling for answers.
@@ -468,9 +515,11 @@ Despite Mayor Gordon's hardline stance condemning masked mercenaries, whispers a
         section: 'Crime & Courts',
         isBanner: false,
         bannerText: '',
-        title: 'WHO ARE THE ‘PARTY ANIMALS’? INSIDE THE NIHILISTIC CULT TERRORIZING GOTHAM',
-        author: 'Jack Ryder | Investigative Crime Desk',
-        date: 'Vol. CXXXVIII • No. 48,101',
+        headline: 'WHO ARE THE ‘PARTY ANIMALS’? INSIDE THE NIHILISTIC CULT TERRORIZING GOTHAM’S INFRASTRUCTURE',
+        subheadline: 'Leaked GCPD intelligence memos point to offshore military funding behind the neon-masked anarchists.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — OCTOBER 16, 2026',
+        summary: 'Unlike the Falcone or Maroni crime families, law enforcement sources say the Party Animals do not operate for profit or turf—they burn cash and blow up power substations.',
         body: `Six months ago, they were a footnote in GCPD gang-intelligence bulletins—a loose collective of disaffected youth tagging subway cars with grinning, neon-splattered animal masks. Today, following Tuesday’s brazen assault on City Hall, the Party Animals have cemented themselves as Gotham’s most volatile domestic threat.
 
 Unlike the traditional crime families of the Falcone or Maroni eras, law enforcement sources tell The Globe that the Party Animals do not operate for profit, territory, or extortion.
@@ -483,9 +532,11 @@ Unlike the traditional crime families of the Falcone or Maroni eras, law enforce
         section: 'Metro',
         isBanner: false,
         bannerText: '',
-        title: 'BLACKGATE PAROLEE WAYLON JONES OPENS NEW GYM IN CRIME ALLEY',
-        author: 'Alexander Knox | Neighborhoods Reporter',
-        date: 'Vol. CXXXVIII • No. 48,101',
+        headline: 'BLACKGATE PAROLEE WAYLON JONES OPENS NEW GYM IN CRIME ALLEY',
+        subheadline: 'Former heavyweight prospect teams with neighborhood volunteers including city engineer Bruce Wayne.',
+        byline: 'By Alexander Knox | Neighborhoods Reporter',
+        dateline: 'PARK ROW — OCTOBER 16, 2026',
+        summary: 'Just three blocks from last month’s Party Animals riot, Waylon Jones opened Croc’s Boxing & Conditioning to keep neighborhood teens off the streets.',
         body: `PARK ROW — Just three blocks from the scorched remains of last month’s Party Animals riot, the rhythmic thud of heavy bags and the smell of fresh chalk are drawing a different kind of crowd.
 
 Former heavyweight prospect and Crime Alley native Waylon Jones officially opened the doors to Croc’s Boxing & Conditioning on Monday, fulfilling a promise made following his release from Blackgate Penitentiary earlier this year.
@@ -498,9 +549,11 @@ Among the gym’s regular sparring partners and volunteer maintenance workers is
         section: 'Opinion',
         isBanner: false,
         bannerText: '',
-        title: 'EDITORIAL: GOTHAM DOESN’T NEED A MONSTER TO FIGHT MONSTERS',
-        author: 'The Gotham Globe Editorial Board',
-        date: 'Vol. CXXXVIII • No. 48,101',
+        headline: 'EDITORIAL: GOTHAM DOESN’T NEED A MONSTER TO FIGHT MONSTERS',
+        subheadline: 'Trading the rule of law for an unaccountable giant in armor guarantees bloody escalation.',
+        byline: 'By The Gotham Globe Editorial Board',
+        dateline: 'GOTHAM CITY — OCTOBER 16, 2026',
+        summary: 'Citizens from Burnley to Tricorner are calling the City Hall vigilante a savior. Our Editorial Board warns that vigilante brutality will only invite deadlier retaliation.',
         body: `It is tempting, in the wake of Tuesday night’s horrifying siege at City Hall, to look at the blurry cell phone footage circulating online and feel a surge of grim satisfaction.
 
 On social media and in corner diners from Burnley to Tricorner, citizens are already calling this vigilante a savior. They are wrong.
@@ -513,22 +566,26 @@ Introducing an unaccountable, heavily armed giant who operates entirely outside 
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
-        title: 'GCPD $25,000 Vigilante Reward & Missing British National Alert',
-        author: 'GCPD Public Information Wire',
-        date: 'Vol. CXXXVIII • No. 48,101',
+        headline: 'GCPD Offers $25,000 Reward; Missing MI6 Operative Reported Near Docks',
+        subheadline: 'Public notices from the 1st Precinct wire.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'GOTHAM HARBOR — OCTOBER 16, 2026',
+        summary: 'Authorities offer $25,000 for information on the Municipal Plaza vigilante and seek British national Alfred Pennyworth.',
         body: `Authorities are offering a $25,000 reward for information leading to the identification of the Municipal Plaza vigilante. Separately, residents are advised to report sightings of Alfred Pennyworth, a British national last seen near Gotham Docks; considered armed and highly trained.`
       },
 
-      // ===================== ISSUE 2 =====================
+      // ==================== ISSUE 2 ====================
       {
         id: 'iss2-lead',
         issue: 'Issue 2',
         section: 'Front Page',
         isBanner: true,
-        bannerText: 'AQUARIUM AMBUSH & WAR RIG',
-        title: 'CHAOS AT THE AQUARIUM: BAT-VIGILANTE AMBUSHES PARTY ANIMALS; COLOSSAL ‘WAR RIG’ DESTROYS PIER',
-        author: 'Vicki Vale | Senior Metro Correspondent',
-        date: 'Vol. CXXXVIII • No. 48,108',
+        bannerText: 'AQUARIUM AMBUSH & 30-TON WAR RIG DESTROYS PIER',
+        headline: 'CHAOS AT THE AQUARIUM: BAT-VIGILANTE AMBUSHES PARTY ANIMALS; COLOSSAL ‘WAR RIG’ DESTROYS PIER',
+        subheadline: 'Suspect flees harbor raid aboard heavily armored four-story industrial dump truck, obliterating concrete seawall.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'GOTHAM HARBOR — OCTOBER 23, 2026',
+        summary: 'The masked giant struck again at the Gotham Aquarium, leaving gang operatives suspended above the shark tank before escaping in a monstrous armored dump truck.',
         body: `GOTHAM HARBOR — The masked giant dubbed "The Batman" struck again late last night, turning the historic Gotham Aquarium into a battleground during an after-hours ambush against heavily armed members of the Party Animals.
 
 Harbor patrol officers arriving at the scene reported finding over a dozen gang members bound with industrial cable and suspended from the rafters above the main shark tank.
@@ -543,9 +600,11 @@ However, it was the vigilante’s extraction that left city infrastructure offic
         section: 'Crime & Courts',
         isBanner: false,
         bannerText: '',
-        title: '‘BLACK MASK’ SYNDICATE TIED TO GANG FUNDING; MI6 AGENT SPOTTED NEAR SCENE',
-        author: 'Jack Ryder | Investigative Crime Desk',
-        date: 'Vol. CXXXVIII • No. 48,108',
+        headline: '‘BLACK MASK’ SYNDICATE TIED TO GANG FUNDING; MI6 AGENT SPOTTED NEAR SCENE',
+        subheadline: 'Harbor traffic cameras capture former British agent Alfred Pennyworth shadowing the firefight.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — OCTOBER 23, 2026',
+        summary: 'Federal investigators trace Party Animals arms shipments to shell companies linked to "Black Mask" while MI6 veteran Alfred Pennyworth surfaces near Pier 14.',
         body: `Federal and municipal investigators are now connecting the recent wave of nihilistic terror attacks across Gotham to a shadowy criminal financier operating under the alias "Black Mask."
 
 Even more alarming to local authorities is the confirmed presence of a foreign intelligence operative shadowing the conflict. Surveillance footage pulled from a harbor-side traffic camera captured images of former British MI6 operative Alfred Pennyworth observing the aquarium firefight from an adjacent rooftop before fleeing on a motorcycle.`
@@ -556,9 +615,11 @@ Even more alarming to local authorities is the confirmed presence of a foreign i
         section: 'Metro',
         isBanner: false,
         bannerText: '',
-        title: 'SOCIAL WORKER MARTHA WAYNE RALLIES COMMUNITY LEADERS AMID CITY HALL CRITICISM',
-        author: 'Alexander Knox | Neighborhoods Reporter',
-        date: 'Vol. CXXXVIII • No. 48,108',
+        headline: 'SOCIAL WORKER MARTHA WAYNE RALLIES COMMUNITY LEADERS AMID CITY HALL CRITICISM',
+        subheadline: 'Fifteen years after the Gotham Zoo shooting, Martha Wayne urges Burnley residents not to surrender to fear.',
+        byline: 'By Alexander Knox | Neighborhoods Reporter',
+        dateline: 'BURNLEY — OCTOBER 23, 2026',
+        summary: 'Advocate Martha Wayne calls for continued funding of youth recreation centers while honoring the memory of her late husband, schoolteacher Thomas Wayne.',
         body: `DOWNTOWN GOTHAM — Longtime community advocate and social worker Martha Wayne is stepping up efforts to keep Gotham’s youth programs funded.
 
 "Fear is what the Party Animals want," Wayne told a packed auditorium in Burnley. Fifteen years ago, her husband, beloved schoolteacher Thomas Wayne, was fatally shot during a mass shooting at the Gotham Zoo while shielding schoolchildren—a tragedy that continues to shape Park Row.`
@@ -569,22 +630,26 @@ Even more alarming to local authorities is the confirmed presence of a foreign i
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
-        title: 'Harborview Concrete Wall Impact Measured at "Freight Train" Force',
-        author: 'GCPD Public Information Wire',
-        date: 'Vol. CXXXVIII • No. 48,108',
+        headline: 'Harborview Concrete Wall Impact Measured at "Freight Train" Force',
+        subheadline: 'DPW structural engineering assessment.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'GOTHAM HARBOR — OCTOBER 23, 2026',
+        summary: 'Gotham Aquarium closed indefinitely; engineers calculate seawall breach force matched a fully loaded freight train.',
         body: `The Gotham Aquarium remains closed following severe damage to its East Wing enclosures. DPW civil engineers estimated the impact force required to breach the Harborview Boulevard retaining wall was equivalent to a fully loaded freight train.`
       },
 
-      // ===================== ISSUE 3 =====================
+      // ==================== ISSUE 3 ====================
       {
         id: 'iss3-lead',
         issue: 'Issue 3',
         section: 'Front Page',
         isBanner: true,
-        bannerText: '$10 MILLION BOUNTY ON BATMAN',
-        title: '‘BLACK MASK’ HIJACKS AIRWAVES TO PLACE $10 MILLION BOUNTY ON BATMAN; MAYOR GORDON AMBUSHED',
-        author: 'Vicki Vale | Senior Metro Correspondent',
-        date: 'Vol. CXXXVIII • No. 48,115',
+        bannerText: '$10 MILLION BOUNTY ON BATMAN; MAYOR AMBUSHED',
+        headline: '‘BLACK MASK’ HIJACKS AIRWAVES TO PLACE $10 MILLION BOUNTY ON BATMAN; MAYOR GORDON AMBUSHED',
+        subheadline: 'Syndicate kingpin broadcasts citywide ultimatum hours before armored Bat-vigilante saves Mayor outside 4th Precinct.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'GOTHAM CITY — OCTOBER 30, 2026',
+        summary: 'Black Mask commandeered municipal emergency broadcasts to put a $10M price on the Batman’s head just before gunmen ambushed Mayor Gordon’s motorcade.',
         body: `GOTHAM CITY — Gotham’s simmering shadow war erupted into open terror last night after the elusive criminal mastermind known as Black Mask hijacked citywide emergency broadcast frequencies to issue a chilling ultimatum—just hours before armed gunmen ambushed Mayor Jim Gordon outside the 4th Precinct.
 
 Speaking in a distorted baritone across hijacked television and billboard screens, Black Mask placed a $10 million cash bounty on the head of The Batman.
@@ -592,14 +657,16 @@ Speaking in a distorted baritone across hijacked television and billboard screen
 Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade. Before Gordon’s security detail was overrun, the towering Bat-vigilante dropped from an adjacent overpass—using his weighted, whip-like cape to disarm gunmen and tearing the door off an armored assault vehicle.`
       },
       {
-        id: 'iss3-business',
+        id: 'iss3-crime',
         issue: 'Issue 3',
-        section: 'Business & Tech',
+        section: 'Crime & Courts',
         isBanner: false,
         bannerText: '',
-        title: 'HOW BLACK MASK’S SHELL NETWORK IS BUYING UP GOTHAM’S CONDEMNED INFRASTRUCTURE',
-        author: 'Summer Gleeson | Business & Civic Affairs',
-        date: 'Vol. CXXXVIII • No. 48,115',
+        headline: '‘GHOST IN THE SYSTEM’: HOW BLACK MASK’S SHELL NETWORK IS BUYING UP CONDEMNED GOTHAM',
+        subheadline: 'Delaware LLCs have quietly acquired 40+ abandoned transit tunnels and utility vaults.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — OCTOBER 30, 2026',
+        summary: 'Municipal property records reveal offshore trusts tied to Black Mask are purchasing shuttered subway depots and subterranean vaults across the Narrows.',
         body: `Property transfer records obtained through municipal filings show that over the past eight months, a web of Delaware-registered LLCs linked to Black Mask’s offshore accounts has acquired more than forty foreclosed warehouses, condemned subway depots, and shuttered industrial plants with subterranean tunnel access across the Narrows and Otisburg.`
       },
       {
@@ -608,9 +675,11 @@ Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade.
         section: 'Metro',
         isBanner: false,
         bannerText: '',
-        title: 'YOUNG DPW ENGINEER BRUCE WAYNE CREDITED WITH PREVENTING PARK ROW SINKHOLE',
-        author: 'Alexander Knox | Neighborhoods Reporter',
-        date: 'Vol. CXXXVIII • No. 48,115',
+        headline: 'YOUNG DPW ENGINEER BRUCE WAYNE CREDITED WITH PREVENTING PARK ROW SINKHOLE',
+        subheadline: 'Overnight tunnel inspection averts catastrophic collapse beneath West 12th Street.',
+        byline: 'By Alexander Knox | Neighborhoods Reporter',
+        dateline: 'PARK ROW — OCTOBER 30, 2026',
+        summary: '24-year-old civil engineer Bruce Wayne ordered an emergency evacuation twenty minutes before a thirty-foot sewer main section caved in.',
         body: `PARK ROW — Residents along West 12th Street narrowly avoided a catastrophic collapse early Thursday after 24-year-old junior engineer Bruce Wayne flagged structural anomalies in the century-old subterranean grid during a routine overnight inspection, ordering an evacuation twenty minutes before a thirty-foot section of tunnel gave way.`
       },
       {
@@ -619,22 +688,26 @@ Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade.
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
-        title: '11:00 PM Curfew Advisory & Persons of Interest (E. Nygma, O. Cobblepot)',
-        author: 'GCPD Public Information Wire',
-        date: 'Vol. CXXXVIII • No. 48,115',
+        headline: '11:00 PM Curfew Advisory & Persons of Interest (E. Nygma, O. Cobblepot)',
+        subheadline: 'Mayor issues weekend curfew as out-of-state bounty hunters arrive.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'DOWNTOWN GOTHAM — OCTOBER 30, 2026',
+        summary: 'Detectives seek tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding transit map breaches.',
         body: `Mayor Gordon issued a voluntary 11:00 PM curfew in anticipation of out-of-state bounty hunters. Detectives also seek to question tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding municipal transit map breaches.`
       },
 
-      // ===================== ISSUE 4 =====================
+      // ==================== ISSUE 4 ====================
       {
         id: 'iss4-lead',
         issue: 'Issue 4',
         section: 'Front Page',
         isBanner: true,
-        bannerText: 'THE SHADOW BEFORE THE BAT',
-        title: 'COLD CASE FILES REVEAL PROTOTYPE VIGILANTE HAUNTED PARK ROW MONTHS BEFORE CITY HALL SIEGE',
-        author: 'Jack Ryder | Investigative Crime Desk',
-        date: 'Vol. CXXXVIII • No. 48,122',
+        bannerText: 'THE SHADOW BEFORE THE BAT: PROTOTYPE FILES',
+        headline: 'COLD CASE FILES REVEAL PROTOTYPE VIGILANTE HAUNTED PARK ROW MONTHS BEFORE CITY HALL SIEGE',
+        subheadline: 'Unearthed GCPD logs document an un-caped, scrap-armored fighter testing himself in Crime Alley.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — NOVEMBER 6, 2026',
+        summary: 'Before the reinforced armor and 30-ton war rig, a bruised vigilante in a makeshift black hood and welded scrap metal stalked Park Row gunrunners.',
         body: `GOTHAM CITY — Before the reinforced armor, the axe-bladed chest emblem, and the thirty-ton war rig, something else was stalking the rooftops of Crime Alley.
 
 Newly unearthed GCPD incident logs and emergency room records obtained by The Gotham Globe reveal a string of unsolved assaults across Park Row dating back eight months—all involving an unidentified, heavily built assailant wearing a makeshift black leather hood, welded scrap plating, and no cape.
@@ -647,9 +720,11 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         section: 'Metro',
         isBanner: false,
         bannerText: '',
-        title: 'FIFTEEN YEARS LATER: REMEMBERING THOMAS WAYNE AND THE GOTHAM ZOO TRAGEDY',
-        author: 'Vicki Vale | Senior Metro Correspondent',
-        date: 'Vol. CXXXVIII • No. 48,122',
+        headline: 'FIFTEEN YEARS LATER: REMEMBERING THOMAS WAYNE AND THE GOTHAM ZOO TRAGEDY',
+        subheadline: 'Park Row gathers to honor the schoolteacher who gave his life shielding fourth-graders.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'PARK ROW — NOVEMBER 6, 2026',
+        summary: 'Fifteen years after the primate house shooting, Martha Wayne reflects on her late husband Thomas and the resilient neighborhood kids he inspired.',
         body: `Fifteen years ago this week, a school field trip to the Gotham Zoo turned into one of the darkest chapters in our city’s modern history. Thirty-four-year-old teacher Thomas Wayne died shielding four students behind a concrete planter while guiding others toward an exit—leaving behind his wife Martha and their young son Bruce.`
       },
       {
@@ -658,9 +733,11 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         section: 'Opinion',
         isBanner: false,
         bannerText: '',
-        title: 'EDITORIAL: BEHIND THE ARMOR IS A CITIZEN OF GOTHAM',
-        author: 'The Gotham Globe Editorial Board',
-        date: 'Vol. CXXXVIII • No. 48,122',
+        headline: 'EDITORIAL: BEHIND THE ARMOR IS A CITIZEN OF GOTHAM',
+        subheadline: 'He did not drop from a billionaire’s boardroom—he was forged in Park Row’s neglected streets.',
+        byline: 'By The Gotham Globe Editorial Board',
+        dateline: 'GOTHAM CITY — NOVEMBER 6, 2026',
+        summary: 'Early sightings of a bruised fighter in welded scrap prove the Batman is a working-class product of Gotham itself.',
         body: `Today’s reporting offers a sobering new perspective: whoever wears that cowl did not drop from the sky, nor was he sent here by a billionaire’s boardroom. The early sightings in Park Row—a bruised man learning to fight in the dirt with welded scrap—prove the Batman is a product of Gotham’s neglected streets.`
       },
       {
@@ -669,22 +746,26 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
-        title: 'DPW Internal Audit Flags Missing Composite Cables & Barricade Steel',
-        author: 'GCPD Public Information Wire',
-        date: 'Vol. CXXXVIII • No. 48,122',
+        headline: 'DPW Internal Audit Flags Missing Composite Cables & Barricade Steel',
+        subheadline: 'Comptroller reviews South Gotham storage yards.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'GOTHAM CITY — NOVEMBER 6, 2026',
+        summary: 'Missing Department of Public Works cables and steel plating match materials recovered at the Gotham Aquarium.',
         body: `City Comptroller auditors launched a review of the Department of Public Works after logs revealed missing high-tensile cables and steel plating matching materials recovered at the Gotham Aquarium scene.`
       },
 
-      // ===================== ISSUE 5 =====================
+      // ==================== ISSUE 5 ====================
       {
         id: 'iss5-lead',
         issue: 'Issue 5',
         section: 'Front Page',
         isBanner: true,
-        bannerText: 'BLACK MASK SIEGE ON PARK ROW',
-        title: '‘HE STEPPED INTO THE LIGHT’: BLACK MASK LEADS DAYLIGHT ASSAULT ON PARK ROW; MAYOR GORDON SHOT',
-        author: 'Vicki Vale | Senior Metro Correspondent',
-        date: 'Vol. CXXXVIII • No. 48,129',
+        bannerText: 'BLACK MASK LEADS DAYLIGHT SIEGE ON PARK ROW',
+        headline: '‘HE STEPPED INTO THE LIGHT’: BLACK MASK LEADS DAYLIGHT ASSAULT ON PARK ROW; MAYOR GORDON SHOT',
+        subheadline: 'Disgraced industrialist Roman Sionis hands out duffel bags of bounty cash in open street battle; Gordon in ICU.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'GOTHAM CITY — NOVEMBER 13, 2026',
+        summary: 'Roman Sionis personally led heavily armed mercenaries down 8th Street yesterday afternoon, leaving Mayor Jim Gordon critically wounded while shielding paramedics.',
         body: `GOTHAM CITY — In a horrifying escalation that shattered any remaining illusion of safety across the city, the crime lord known as Black Mask—identified by federal authorities as disgraced industrialist Roman Sionis—personally led a heavily armed mercenary assault force through Park Row yesterday afternoon.
 
 "They were handing out duffel bags of cash to anybody who picked up a rifle and promised to hunt the Batman," said bodega owner Luis Delgado.
@@ -697,9 +778,11 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         section: 'Crime & Courts',
         isBanner: false,
         bannerText: '',
-        title: 'WHO IS ROMAN SIONIS? THE DISGRACED CHEMICAL HEIR BEHIND BLACK MASK',
-        author: 'Jack Ryder | Investigative Crime Desk',
-        date: 'Vol. CXXXVIII • No. 48,129',
+        headline: 'WHO IS ROMAN SIONIS? THE DISGRACED CHEMICAL HEIR BEHIND BLACK MASK',
+        subheadline: 'Unsealed federal indictment exposes former Janus Cosmetics CEO’s nihilistic war on Gotham.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — NOVEMBER 13, 2026',
+        summary: 'Three years after vanishing amid a toxic dumping scandal, Roman Sionis has returned to prove every Gothamite has a price.',
         body: `Federal authorities unsealed an indictment naming Roman Sionis, 41, former CEO of Janus Cosmetics, as the mastermind behind Black Mask. FBI profiles suggest Sionis is attempting to prove that everyone in Gotham has a price—and that decency collapses when cash is on the table.`
       },
       {
@@ -708,9 +791,11 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         section: 'Metro',
         isBanner: false,
         bannerText: '',
-        title: 'HEROISM IN THE CROSSFIRE: MARTHA WAYNE & WAYLON JONES SAVE SIXTY AT REC CENTER',
-        author: 'Alexander Knox | Neighborhoods Reporter',
-        date: 'Vol. CXXXVIII • No. 48,129',
+        headline: 'HEROISM IN THE CROSSFIRE: MARTHA WAYNE & WAYLON JONES SAVE SIXTY AT REC CENTER',
+        subheadline: 'Community volunteers barricade doors and guide families through subway tunnels during mercenary gunfire.',
+        byline: 'By Alexander Knox | Neighborhoods Reporter',
+        dateline: 'PARK ROW — NOVEMBER 13, 2026',
+        summary: 'Martha Wayne, Waylon Jones, and Oswald Cobblepot evacuated sixty children and seniors safely before the Batman drew Sionis’s forces toward the waterfront.',
         body: `PARK ROW — As gunfire shattered the front windows of the Park Row Community Center, social worker Martha Wayne barricaded the entrance while gym owner Waylon Jones and mechanic Oswald Cobblepot escorted sixty children and seniors through an underground utility corridor to safety.`
       },
       {
@@ -719,22 +804,26 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
-        title: 'State of Emergency Declared; $500,000 Municipal Reward for Roman Sionis',
-        author: 'GCPD Public Information Wire',
-        date: 'Vol. CXXXVIII • No. 48,129',
+        headline: 'State of Emergency Declared; $500,000 Municipal Reward for Roman Sionis',
+        subheadline: '8:00 PM citywide curfew imposed by Acting Mayor Hamilton Hill.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'GOTHAM CITY — NOVEMBER 13, 2026',
+        summary: 'Harbor police also recover shattered battle-axe blade fragment at Pier 22 following late-night clash.',
         body: `Acting Mayor Hamilton Hill imposed a mandatory 8:00 PM citywide curfew. Harbor police also reported massive battle damage at Pier 22, recovering a shattered battle-axe blade fragment.`
       },
 
-      // ===================== ISSUE 6 =====================
+      // ==================== ISSUE 6 ====================
       {
         id: 'iss6-lead',
         issue: 'Issue 6',
         section: 'Front Page',
         isBanner: true,
-        bannerText: 'BLACK MASK FALLS IN HARBOR RAID',
-        title: '‘HE BROKE THE KINGPIN’: BATMAN STORMS SIONIS’S FLOATING FORTRESS; BLACK MASK IN CUSTODY',
-        author: 'Vicki Vale | Senior Metro Correspondent',
-        date: 'Vol. CXXXVIII • No. 48,136',
+        bannerText: 'BLACK MASK FALLS IN HARBOR FORTRESS RAID',
+        headline: '‘HE BROKE THE KINGPIN’: BATMAN STORMS SIONIS’S FLOATING FORTRESS; BLACK MASK IN CUSTODY',
+        subheadline: 'Amphibious war rig breaches Janus Sovereign tanker off Tricorner Island, ending the $10 million bounty war.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'GOTHAM HARBOR — NOVEMBER 20, 2026',
+        summary: 'In a midnight amphibious assault, the Batman dismantled Roman Sionis’s offshore command ship and left the syndicate leader bound for federal marshals.',
         body: `GOTHAM HARBOR — Gotham’s long nightmare ended in thunder, saltwater, and twisted steel late last night after The Batman launched a solo assault on Black Mask’s heavily fortified offshore command ship—dismantling the syndicate’s leadership and ending the $10 million bounty war.
 
 Dockworkers across the harbor reported seeing explosions illuminate the fog as the Batman’s armored war rig—retrofitted with amphibious flotation pontoons—rammed straight into the tanker’s hull before the towering vigilante scaled the deck into automatic gunfire.
@@ -747,9 +836,11 @@ Federal marshals confirmed at dawn that Roman Sionis was taken into custody on t
         section: 'Crime & Courts',
         isBanner: false,
         bannerText: '',
-        title: '‘ARK M’: LEAKED SERVER FILES REVEAL SECRET OFFSHORE BLACK SITE FUNDED BY ‘JOKER’ SYNDICATE',
-        author: 'Jack Ryder | Investigative Crime Desk',
-        date: 'Vol. CXXXVIII • No. 48,136',
+        headline: '‘ARK M’: LEAKED SERVER FILES REVEAL SECRET OFFSHORE BLACK SITE FUNDED BY ‘JOKER’ SYNDICATE',
+        subheadline: '14-terabyte cache from Janus Sovereign exposes Project Ark M and offshore parent trust J.K. Holdings.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — NOVEMBER 20, 2026',
+        summary: 'Blueprints and Pale Horse Maritime manifests point to an off-the-books biological detention complex funded by a shadow entity linked to "The Joker."',
         body: `An explosive 14-terabyte cache leaked from Roman Sionis’s seized server reveals that Black Mask was merely a middleman for a far larger operation known internally as Project Ark M.
 
 Architectural schematics and shipping manifests from Pale Horse Maritime point to a massive, off-the-books detention and biological experimentation complex built in international waters—underwritten by a Bermuda shell trust linked to the name "Jack Grimm" and "The Joker."`
@@ -760,9 +851,11 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
         section: 'Opinion',
         isBanner: false,
         bannerText: '',
-        title: 'EDITORIAL: THE MONSTER WE NEEDED—AND THE SHADOWS THAT REMAIN',
-        author: 'The Gotham Globe Editorial Board',
-        date: 'Vol. CXXXVIII • No. 48,136',
+        headline: 'EDITORIAL: THE MONSTER WE NEEDED—AND THE SHADOWS THAT REMAIN',
+        subheadline: 'Gotham owes the Batman a debt of gratitude, even as Project Ark M looms on the horizon.',
+        byline: 'By The Gotham Globe Editorial Board',
+        dateline: 'GOTHAM CITY — NOVEMBER 20, 2026',
+        summary: 'Six weeks ago we called him a menace. Today Roman Sionis is in federal custody and Mayor Gordon is alive because one relentless citizen refused to let Gotham burn.',
         body: `Six weeks ago, this editorial board called the Batman a menace. Today, Roman Sionis sits in a federal cell and Mayor Jim Gordon is alive because that vigilante refused to let this city burn. Yet the leaked Ark M files remind us: the architect behind Gotham’s torment remains in the shadows.`
       },
       {
@@ -771,334 +864,587 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
-        title: 'Curfew Lifted; Roman Sionis Airlifted to Federal Custody on 47 Terror Counts',
-        author: 'GCPD Public Information Wire',
-        date: 'Vol. CXXXVIII • No. 48,136',
+        headline: 'Curfew Lifted; Roman Sionis Airlifted to Federal Custody on 47 Terror Counts',
+        subheadline: '38 fleeing mercenaries detained at Gotham International Airport.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'GOTHAM CITY — NOVEMBER 20, 2026',
+        summary: 'Acting Mayor Hill lifts 8:00 PM curfew as Park Row electrical grid reaches 94% restoration.',
         body: `Acting Mayor Hill lifted the 8:00 PM curfew at 7:00 AM. GCPD units detained 38 fleeing mercenaries at Gotham Airport as power restoration reached 94% across Park Row.`
       }
     ];
 
-    // State Management
+    // Application State
     let articles = [];
-    let selectedIssue = 'All';
-    let selectedSection = 'All';
-    let searchQuery = '';
-    let currentLeadArticleId = null;
+    let activeIssue = 'All Editions';
+    let activeSection = 'All Sections';
+    let searchTerm = '';
+    let activeBannerArticleId = null;
 
-    // Load articles from localStorage or fallback to defaults
-    function loadArticles() {
+    // =========================================================================
+    // DATA LOADING & LIVE GITHUB PAGES SYNC
+    // =========================================================================
+    async function initializeArticles() {
+      let loadedFromStorage = false;
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
+        const raw = localStorage.getItem(STORAGE_ARTICLES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
             articles = parsed;
-            return;
+            loadedFromStorage = true;
           }
         }
-      } catch (e) {
-        console.warn('Could not read localStorage, using defaults:', e);
+      } catch (err) {
+        console.warn('Local storage unavailable:', err);
       }
-      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-      saveToStorage();
+
+      if (!loadedFromStorage) {
+        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      }
+
+      // Fetch live articles.json (relative path first, then raw.githubusercontent.com fallback)
+      const session = getAuthSession() || DEFAULT_GITHUB_CONFIG;
+      const owner = session.owner || DEFAULT_GITHUB_CONFIG.owner;
+      const repo = session.repo || DEFAULT_GITHUB_CONFIG.repo;
+      const branch = session.branch || DEFAULT_GITHUB_CONFIG.branch;
+
+      const candidateUrls = [
+        `./articles.json?t=${Date.now()}`,
+        `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/articles.json?t=${Date.now()}`
+      ];
+
+      for (const url of candidateUrls) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) {
+            const liveJson = await res.json();
+            if (Array.isArray(liveJson) && liveJson.length > 0) {
+              articles = liveJson;
+              saveArticlesToLocal();
+              renderAll();
+              break;
+            }
+          }
+        } catch (err) {
+          // Continue to next source or retain built-in seed data
+        }
+      }
     }
 
-    function saveToStorage() {
+    function saveArticlesToLocal() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
-      } catch (e) {
-        console.warn('Could not save to localStorage:', e);
+        localStorage.setItem(STORAGE_ARTICLES_KEY, JSON.stringify(articles));
+      } catch (err) {
+        console.warn('Local storage write skipped:', err);
       }
     }
 
-    // Get unique sorted Issue labels (e.g., Issue 1, Issue 2... Issue 7)
-    function getUniqueIssues() {
-      const set = new Set(articles.map(a => a.issue));
-      return Array.from(set).sort((a, b) => {
-        const numA = parseInt(a.replace(/\D/g, ''), 10);
-        const numB = parseInt(b.replace(/\D/g, ''), 10);
+    // =========================================================================
+    // STAFF AUTHENTICATION & GITHUB API AUTO-PUBLISH
+    // =========================================================================
+    function getAuthSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function isNewsroomUnlocked() {
+      const session = getAuthSession();
+      return !!(session && (session.unlocked === true || (session.owner && session.repo && session.token)));
+    }
+
+    function hasGithubCredentials() {
+      const session = getAuthSession();
+      return !!(session && session.owner && session.repo && session.token);
+    }
+
+    function syncAdminUIState() {
+      const unlocked = isNewsroomUnlocked();
+      const session = getAuthSession();
+
+      const adminToolbar = document.getElementById('adminToolbar');
+      const adminStatusText = document.getElementById('adminStatusText');
+      const pushGithubBtn = document.getElementById('pushGithubBtn');
+      const footerRestoreBtn = document.getElementById('footerRestoreBtn');
+      const footerStaffBtn = document.getElementById('footerStaffBtn');
+
+      if (unlocked) {
+        adminToolbar.classList.remove('hidden');
+        adminToolbar.classList.add('flex');
+        footerRestoreBtn.classList.remove('hidden');
+        footerStaffBtn.classList.remove('hidden');
+        footerStaffBtn.textContent = 'Newsroom Settings';
+
+        if (hasGithubCredentials()) {
+          adminStatusText.textContent = `Connected: ${session.owner}/${session.repo} (${session.branch || 'main'})`;
+          pushGithubBtn.classList.remove('hidden');
+        } else {
+          adminStatusText.textContent = 'Newsroom Unlocked (Local Preview Mode)';
+          pushGithubBtn.classList.add('hidden');
+        }
+      } else {
+        adminToolbar.classList.add('hidden');
+        adminToolbar.classList.remove('flex');
+        footerRestoreBtn.classList.add('hidden');
+        footerStaffBtn.classList.add('hidden');
+      }
+    }
+
+    function openStaffModal() {
+      const session = getAuthSession();
+      document.getElementById('ghOwnerInput').value = (session && session.owner) ? session.owner : DEFAULT_GITHUB_CONFIG.owner;
+      document.getElementById('ghRepoInput').value = (session && session.repo) ? session.repo : DEFAULT_GITHUB_CONFIG.repo;
+      document.getElementById('ghBranchInput').value = (session && session.branch) ? session.branch : DEFAULT_GITHUB_CONFIG.branch;
+      document.getElementById('ghTokenInput').value = (session && session.token) ? session.token : '';
+
+      const feedback = document.getElementById('staffAuthFeedback');
+      feedback.classList.add('hidden');
+      document.getElementById('staffModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeStaffModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('staffModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    async function verifyAndUnlockNewsroom(e) {
+      e.preventDefault();
+      const owner = document.getElementById('ghOwnerInput').value.trim() || DEFAULT_GITHUB_CONFIG.owner;
+      const repo = document.getElementById('ghRepoInput').value.trim() || DEFAULT_GITHUB_CONFIG.repo;
+      const branch = document.getElementById('ghBranchInput').value.trim() || DEFAULT_GITHUB_CONFIG.branch;
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const feedback = document.getElementById('staffAuthFeedback');
+      const btn = document.getElementById('verifyUnlockBtn');
+
+      feedback.className = 'p-2.5 rounded text-xs font-semibold border border-ink/40 bg-newsprintDark text-ink block';
+      feedback.textContent = 'Verifying repository write access with GitHub API...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          feedback.className = 'p-2.5 rounded text-xs font-semibold border border-crimson bg-red-100 text-crimson block';
+          feedback.textContent = `Authentication failed (${res.status}): ${errData.message || 'Check username, repo, and token.'}`;
+          btn.disabled = false;
+          return;
+        }
+
+        const repoData = await res.json();
+        if (!repoData.permissions || repoData.permissions.push !== true) {
+          feedback.className = 'p-2.5 rounded text-xs font-semibold border border-crimson bg-red-100 text-crimson block';
+          feedback.textContent = 'Token verified, but lacks Contents: Read & Write permission on this repository.';
+          btn.disabled = false;
+          return;
+        }
+
+        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({
+          unlocked: true,
+          owner,
+          repo,
+          branch,
+          token
+        }));
+
+        btn.disabled = false;
+        syncAdminUIState();
+        renderAll();
+        closeStaffModal();
+        showToast('GitHub Verified — Newsroom Unlocked!');
+      } catch (err) {
+        feedback.className = 'p-2.5 rounded text-xs font-semibold border border-crimson bg-red-100 text-crimson block';
+        feedback.textContent = 'Network error reaching GitHub API. You can use "Unlock Local Preview Mode" to test offline.';
+        btn.disabled = false;
+      }
+    }
+
+    function unlockLocalPreviewMode() {
+      const existing = getAuthSession() || {};
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({
+        owner: existing.owner || DEFAULT_GITHUB_CONFIG.owner,
+        repo: existing.repo || DEFAULT_GITHUB_CONFIG.repo,
+        branch: existing.branch || DEFAULT_GITHUB_CONFIG.branch,
+        token: existing.token || '',
+        unlocked: true
+      }));
+      syncAdminUIState();
+      renderAll();
+      closeStaffModal();
+      showToast('Local Preview Editor Mode Unlocked');
+    }
+
+    function lockNewsroom() {
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      document.getElementById('ghOwnerInput').value = DEFAULT_GITHUB_CONFIG.owner;
+      document.getElementById('ghRepoInput').value = DEFAULT_GITHUB_CONFIG.repo;
+      document.getElementById('ghBranchInput').value = DEFAULT_GITHUB_CONFIG.branch;
+      document.getElementById('ghTokenInput').value = '';
+      syncAdminUIState();
+      renderAll();
+      showToast('Newsroom Locked — Public Reader View');
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    async function pushArticlesToGithub(manualTrigger = false) {
+      const session = getAuthSession();
+      if (!session || !session.owner || !session.repo || !session.token) {
+        if (manualTrigger) {
+          showToast('Add GitHub token in Newsroom Settings first');
+        }
+        return;
+      }
+
+      const branch = session.branch || DEFAULT_GITHUB_CONFIG.branch;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(session.repo)}/contents/articles.json`;
+
+      if (manualTrigger) showToast('Pushing articles.json to GitHub...');
+
+      try {
+        let existingSha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: {
+            'Authorization': `Bearer ${session.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (getRes.ok) {
+          const fileInfo = await getRes.json();
+          existingSha = fileInfo.sha;
+        }
+
+        const payload = {
+          message: `Update The Gotham Globe articles (${new Date().toLocaleDateString()})`,
+          content: utf8ToBase64(JSON.stringify(articles, null, 2)),
+          branch: branch
+        };
+        if (existingSha) {
+          payload.sha = existingSha;
+        }
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${session.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (putRes.ok) {
+          showToast('Live Site Updated on GitHub Pages!');
+        } else {
+          const err = await putRes.json().catch(() => ({}));
+          showToast(`GitHub Sync Error (${putRes.status}): ${err.message || 'Failed'}`);
+        }
+      } catch (err) {
+        showToast('Network error pushing articles.json to GitHub');
+      }
+    }
+
+    // =========================================================================
+    // BROADSHEET RENDERING ENGINE
+    // =========================================================================
+    function getDistinctIssues() {
+      const seen = new Set();
+      articles.forEach(a => {
+        if (a.issue) seen.add(a.issue);
+      });
+      const sorted = Array.from(seen).sort((a, b) => {
+        const numA = parseInt(a.replace(/\D+/g, ''), 10);
+        const numB = parseInt(b.replace(/\D+/g, ''), 10);
         if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
         return a.localeCompare(b);
       });
+      return ['All Editions', ...sorted];
     }
 
-    // Render Issue Tabs and Section Pills
-    function renderFilters() {
-      const issueContainer = document.getElementById('issueFilterContainer');
-      const issues = ['All', ...getUniqueIssues()];
-
-      issueContainer.innerHTML = `<span class="font-sans text-[10px] font-bold uppercase tracking-wider text-inkMuted mr-1">Edition:</span>` +
+    function renderFilterBars() {
+      const issues = getDistinctIssues();
+      const issueBar = document.getElementById('issueFilterBar');
+      issueBar.innerHTML = `<span class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mr-1">Editions:</span>` +
         issues.map(iss => {
-          const active = selectedIssue === iss;
-          const label = iss === 'All' ? 'All Issues' : iss;
-          return `
-            <button 
-              onclick="selectIssue('${iss}')" 
-              class="font-sans text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded transition cursor-pointer ${
-                active 
-                  ? 'bg-ink text-newsprint shadow-xs' 
-                  : 'text-ink hover:bg-newsprintDark border border-transparent hover:border-ink/30'
-              }">
-              ${label}
-            </button>
-          `;
+          const isActive = activeIssue === iss;
+          return `<button type="button" onclick="setIssueFilter('${escapeAttr(iss)}')" class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm cursor-pointer transition ${isActive ? 'bg-ink text-newsprint' : 'bg-newsprintDark/60 text-ink hover:bg-ink/15'}">${escapeHTML(iss)}</button>`;
         }).join('');
 
-      const sections = ['All', 'Front Page', 'Crime & Courts', 'Metro', 'Business & Tech', 'Opinion'];
-      const sectionContainer = document.getElementById('sectionFilterContainer');
-      sectionContainer.innerHTML = sections.map(sec => {
-        const active = selectedSection === sec;
-        return `
-          <button 
-            onclick="selectSection('${sec}')" 
-            class="font-sans text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded transition cursor-pointer ${
-              active 
-                ? 'bg-crimson text-newsprint font-bold' 
-                : 'text-inkMuted hover:text-ink hover:bg-newsprintDark'
-            }">
-            ${sec === 'All' ? 'All Sections' : sec}
-          </button>
-        `;
-      }).join('');
+      const sections = ['All Sections', 'Front Page', 'Crime & Courts', 'Metro', 'Opinion', 'Police Blotter'];
+      const sectionBar = document.getElementById('sectionFilterBar');
+      sectionBar.innerHTML = `<span class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mr-1">Sections:</span>` +
+        sections.map(sec => {
+          const isActive = activeSection === sec;
+          return `<button type="button" onclick="setSectionFilter('${escapeAttr(sec)}')" class="font-sans text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full cursor-pointer transition ${isActive ? 'bg-crimson text-white' : 'text-inkMuted hover:text-ink hover:bg-newsprintDark'}">${escapeHTML(sec)}</button>`;
+        }).join('');
     }
 
-    // Main Broadsheet Render Function
-    function renderBroadsheet() {
-      renderFilters();
+    function renderAll() {
+      renderFilterBars();
 
-      // Filter articles based on selectedIssue, selectedSection, and searchQuery
       const filtered = articles.filter(art => {
-        const matchesIssue = selectedIssue === 'All' || art.issue === selectedIssue;
-        const matchesSection = selectedSection === 'All' || art.section === selectedSection;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch = !q || 
-          art.title.toLowerCase().includes(q) || 
-          art.body.toLowerCase().includes(q) || 
-          art.author.toLowerCase().includes(q);
-        return matchesIssue && matchesSection && matchesSearch;
+        const matchIssue = activeIssue === 'All Editions' || art.issue === activeIssue;
+        const matchSection = activeSection === 'All Sections' || art.section === activeSection;
+        const q = searchTerm.trim().toLowerCase();
+        const matchQuery = !q ||
+          (art.headline && art.headline.toLowerCase().includes(q)) ||
+          (art.subheadline && art.subheadline.toLowerCase().includes(q)) ||
+          (art.byline && art.byline.toLowerCase().includes(q)) ||
+          (art.body && art.body.toLowerCase().includes(q));
+        return matchIssue && matchSection && matchQuery;
       });
 
-      // Separate Police Blotter items from main editorial stories
-      const editorialStories = filtered.filter(a => a.section !== 'Police Blotter');
-      const blotterStories = filtered.filter(a => a.section === 'Police Blotter');
+      const bannerCandidate =
+        filtered.find(a => a.isBanner) ||
+        articles.find(a => (activeIssue === 'All Editions' || a.issue === activeIssue) && a.isBanner) ||
+        filtered[0] ||
+        articles[0];
 
-      // Update Masthead Edition Badges & Giant Banner Headline
-      const issueBadge = document.getElementById('mastheadIssueBadge');
       const bannerEl = document.getElementById('bannerHeadlineText');
-      const datelineVol = document.getElementById('datelineVolume');
-      const datelineDate = document.getElementById('datelineDate');
-      const datelineCount = document.getElementById('datelineStoryCount');
-
-      issueBadge.textContent = selectedIssue === 'All' ? 'COMPLETE ARCHIVE' : `${selectedIssue.toUpperCase()} EDITION`;
-      datelineCount.textContent = `${editorialStories.length} REPORT${editorialStories.length === 1 ? '' : 'S'} • ${blotterStories.length} BLOTTER`;
-
-      // Determine which article drives the giant top banner headline
-      let bannerStory = editorialStories.find(a => a.isBanner) || editorialStories[0];
-      if (selectedIssue === 'All' && !searchQuery && selectedSection === 'All') {
-        // Default to latest issue's banner story when viewing All Issues
-        const allBannerStories = articles.filter(a => a.isBanner);
-        if (allBannerStories.length > 0) {
-          bannerStory = allBannerStories[allBannerStories.length - 1];
-        }
-      }
-
-      if (bannerStory) {
-        currentLeadArticleId = bannerStory.id;
-        bannerEl.textContent = bannerStory.bannerText || bannerStory.title.slice(0, 38);
-        datelineVol.textContent = bannerStory.date || 'VOL. CXXXVIII ... NO. 48,101';
-        datelineDate.textContent = `GOTHAM CITY, N.J. — ${bannerStory.issue.toUpperCase()} SPECIAL REPORT`;
+      if (bannerCandidate) {
+        activeBannerArticleId = bannerCandidate.id;
+        bannerEl.textContent = bannerCandidate.bannerText || bannerCandidate.headline;
       } else {
-        currentLeadArticleId = null;
-        bannerEl.textContent = 'NO DISPATCHES FOUND';
+        activeBannerArticleId = null;
+        bannerEl.textContent = 'THE GOTHAM GLOBE ARCHIVE';
       }
 
-      // Render Lead Story (First editorial story)
+      document.getElementById('mastheadIssueTag').textContent =
+        activeIssue === 'All Editions' ? 'ALL ISSUES' : activeIssue.toUpperCase();
+      document.getElementById('datelineCount').textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'REPORT' : 'REPORTS'} IN EDITION`;
+      if (bannerCandidate && bannerCandidate.dateline) {
+        document.getElementById('datelineCenter').textContent = bannerCandidate.dateline;
+      }
+
+      const blotterItems = filtered.filter(a => a.section === 'Police Blotter');
+      const editorialItems = filtered.filter(a => a.section !== 'Police Blotter');
+      const canEdit = isNewsroomUnlocked();
+
       const leadContainer = document.getElementById('leadStoryContainer');
       const secondaryGrid = document.getElementById('secondaryStoriesGrid');
       const sidebarContainer = document.getElementById('sidebarStoriesContainer');
       const blotterList = document.getElementById('blotterList');
 
-      if (editorialStories.length === 0) {
-        leadContainer.innerHTML = `
-          <div class="py-12 text-center">
-            <h3 class="font-headline font-bold text-2xl mb-2">No Dispatches Match Your Filter</h3>
-            <p class="font-body text-inkMuted mb-4">Try clearing your search query or switching to All Issues.</p>
-            <button onclick="resetFilters()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-4 py-2 rounded cursor-pointer">Reset Filters</button>
-          </div>
-        `;
+      if (editorialItems.length === 0) {
+        leadContainer.innerHTML = `<div class="py-10 text-center font-body italic text-inkMuted">No articles match your selected edition or search filter.</div>`;
         secondaryGrid.innerHTML = '';
         sidebarContainer.innerHTML = '';
       } else {
-        // Pick the best lead story for the main column
-        const leadStory = (selectedIssue !== 'All' && editorialStories.find(a => a.isBanner)) || editorialStories[0];
-        const remaining = editorialStories.filter(a => a.id !== leadStory.id);
+        const leadStory = editorialItems.find(a => a.id === activeBannerArticleId) || editorialItems[0];
+        const remaining = editorialItems.filter(a => a.id !== leadStory.id);
 
-        // Split remaining between 2-col secondary grid and right sidebar
-        const secondaryStories = [];
         const sidebarStories = [];
-        remaining.forEach((story, idx) => {
-          if (story.section === 'Opinion' || idx % 3 === 2) {
-            sidebarStories.push(story);
+        const secondaryStories = [];
+        remaining.forEach(item => {
+          if ((item.section === 'Opinion' || item.section === 'Crime & Courts') && sidebarStories.length < 3) {
+            sidebarStories.push(item);
           } else {
-            secondaryStories.push(story);
+            secondaryStories.push(item);
           }
         });
 
-        // Render Lead Story HTML
-        const leadParagraphs = leadStory.body.split(/\n\s*\n/).filter(Boolean);
+        const leadParas = (leadStory.body || '').split(/\n\s*\n/).filter(Boolean);
         leadContainer.innerHTML = `
-          <div class="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-widest text-crimson mb-1.5">
-            <span class="bg-ink text-newsprint px-1.5 py-0.5 text-[10px]">${leadStory.issue}</span>
-            <span>${leadStory.section}</span>
+          <div class="flex items-center justify-between gap-2 font-oswald text-xs font-bold uppercase tracking-widest text-crimson mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="bg-ink text-newsprint px-2 py-0.5 text-[11px]">${escapeHTML(leadStory.issue)}</span>
+              <span>${escapeHTML(leadStory.section)}</span>
+            </div>
+            ${canEdit ? `
+              <div class="flex items-center gap-2 font-sans text-[11px]">
+                <button type="button" onclick="openEditorModal('${escapeAttr(leadStory.id)}')" class="underline text-ink hover:text-crimson cursor-pointer">Edit</button>
+                <button type="button" onclick="deleteArticleById('${escapeAttr(leadStory.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
+              </div>
+            ` : ''}
           </div>
-          <h3 onclick="openReaderModal('${leadStory.id}')" class="font-headline font-black text-3xl sm:text-4xl leading-[1.08] text-ink hover:text-crimson transition cursor-pointer mb-2.5">
-            ${escapeHTML(leadStory.title)}
+          <h3 onclick="openReaderModal('${escapeAttr(leadStory.id)}')" class="font-headline font-black text-3xl sm:text-4xl leading-[1.08] text-ink hover:text-crimson transition cursor-pointer mb-2">
+            ${escapeHTML(leadStory.headline)}
           </h3>
-          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-inkMuted mb-4 flex items-center justify-between border-y border-ink/20 py-1">
-            <span>By ${escapeHTML(leadStory.author)}</span>
-            <button onclick="openEditorModal('${leadStory.id}')" class="text-[10px] underline hover:text-ink cursor-pointer">Edit</button>
+          ${leadStory.subheadline ? `<p class="font-body italic text-base sm:text-lg text-inkMuted mb-3 leading-snug">${escapeHTML(leadStory.subheadline)}</p>` : ''}
+          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-inkMuted mb-4 flex flex-wrap items-center justify-between gap-2 border-y border-ink/25 py-1.5">
+            <span class="text-ink">${escapeHTML(leadStory.byline)}</span>
+            <span>${escapeHTML(leadStory.dateline || '')}</span>
           </div>
-          <div class="font-body text-[17px] leading-[1.62] text-ink space-y-3.5">
-            ${leadParagraphs.slice(0, 3).map((p, idx) => `
-              <p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>
-            `).join('')}
+          <div class="font-body text-[17px] leading-[1.65] text-ink space-y-3.5">
+            ${leadParas.slice(0, 3).map((p, idx) => `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`).join('')}
           </div>
-          <div class="mt-4 pt-2 flex items-center justify-between">
-            <button onclick="openReaderModal('${leadStory.id}')" class="font-sans text-xs font-bold uppercase tracking-wider text-ink border-b-2 border-ink hover:text-crimson hover:border-crimson transition cursor-pointer pb-0.5">
-              Read Complete Dispatch (${leadParagraphs.length} Paragraphs) &rarr;
+          <div class="mt-4 pt-2">
+            <button type="button" onclick="openReaderModal('${escapeAttr(leadStory.id)}')" class="font-oswald text-xs font-bold uppercase tracking-wider text-ink border-b-2 border-ink hover:text-crimson hover:border-crimson transition cursor-pointer pb-0.5">
+              Read Full Story &rarr;
             </button>
           </div>
         `;
 
-        // Render Secondary 2-Column Stories
-        secondaryGrid.innerHTML = secondaryStories.map(story => {
-          const firstPara = story.body.split(/\n\s*\n/)[0] || '';
-          return `
-            <article class="border-b border-ink/30 pb-5 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between font-sans text-[10px] font-bold uppercase tracking-widest text-crimson mb-1">
-                  <span>${story.issue} • ${story.section}</span>
-                  <button onclick="openEditorModal('${story.id}')" class="text-inkMuted hover:text-ink underline cursor-pointer">Edit</button>
-                </div>
-                <h4 onclick="openReaderModal('${story.id}')" class="font-headline font-bold text-xl leading-snug text-ink hover:text-crimson transition cursor-pointer mb-1.5">
-                  ${escapeHTML(story.title)}
-                </h4>
-                <div class="font-sans text-[11px] font-medium text-inkMuted mb-2.5">
-                  By ${escapeHTML(story.author)}
-                </div>
-                <p class="font-body text-[15px] leading-relaxed text-ink/90 line-clamp-5">
-                  ${escapeHTML(firstPara)}
-                </p>
+        secondaryGrid.innerHTML = secondaryStories.map(story => `
+          <article class="border-b border-ink/35 pb-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-oswald text-[11px] font-bold uppercase tracking-widest text-crimson mb-1">
+                <span>${escapeHTML(story.issue)} • ${escapeHTML(story.section)}</span>
+                ${canEdit ? `
+                  <span class="font-sans text-[10px] space-x-2">
+                    <button type="button" onclick="openEditorModal('${escapeAttr(story.id)}')" class="underline text-ink hover:text-crimson cursor-pointer">Edit</button>
+                    <button type="button" onclick="deleteArticleById('${escapeAttr(story.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
+                  </span>
+                ` : ''}
               </div>
-              <div class="mt-3">
-                <button onclick="openReaderModal('${story.id}')" class="font-sans text-[11px] font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
-                  Continue Reading &rarr;
-                </button>
+              <h4 onclick="openReaderModal('${escapeAttr(story.id)}')" class="font-headline font-bold text-xl leading-snug text-ink hover:text-crimson transition cursor-pointer mb-1.5">
+                ${escapeHTML(story.headline)}
+              </h4>
+              <div class="font-sans text-[11px] font-semibold text-inkMuted mb-2">
+                ${escapeHTML(story.byline)}
               </div>
-            </article>
-          `;
-        }).join('');
+              <p class="font-body text-[15px] leading-relaxed text-ink/90">
+                ${escapeHTML(story.summary || (story.body || '').split(/\n\s*\n/)[0] || '')}
+              </p>
+            </div>
+            <div class="mt-3">
+              <button type="button" onclick="openReaderModal('${escapeAttr(story.id)}')" class="font-oswald text-xs font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
+                Read Full Story &rarr;
+              </button>
+            </div>
+          </article>
+        `).join('');
 
-        // Render Right Sidebar Stories (Editorials & Deep Dives)
         sidebarContainer.innerHTML = sidebarStories.map(story => {
           const isOpinion = story.section === 'Opinion';
-          const firstPara = story.body.split(/\n\s*\n/)[0] || '';
           return `
-            <article class="${isOpinion ? 'border-y-2 border-ink py-4 bg-newsprintDark/30 px-3' : 'border-b border-ink/30 pb-4'}">
-              <div class="flex items-center justify-between font-sans text-[10px] font-bold uppercase tracking-widest ${isOpinion ? 'text-ink' : 'text-crimson'} mb-1">
-                <span>${story.issue} • ${story.section}</span>
-                <button onclick="openEditorModal('${story.id}')" class="text-inkMuted hover:text-ink underline cursor-pointer">Edit</button>
+            <article class="${isOpinion ? 'border-y-2 border-ink py-4 px-3.5 bg-newsprintDark/35' : 'border-b border-ink/35 pb-4'}">
+              <div class="flex items-center justify-between font-oswald text-[11px] font-bold uppercase tracking-widest ${isOpinion ? 'text-ink' : 'text-crimson'} mb-1">
+                <span>${escapeHTML(story.issue)} • ${escapeHTML(story.section)}</span>
+                ${canEdit ? `
+                  <span class="font-sans text-[10px] space-x-2">
+                    <button type="button" onclick="openEditorModal('${escapeAttr(story.id)}')" class="underline text-ink hover:text-crimson cursor-pointer">Edit</button>
+                    <button type="button" onclick="deleteArticleById('${escapeAttr(story.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
+                  </span>
+                ` : ''}
               </div>
-              <h4 onclick="openReaderModal('${story.id}')" class="font-headline font-bold text-lg leading-tight text-ink hover:text-crimson transition cursor-pointer mb-1.5 ${isOpinion ? 'italic' : ''}">
-                ${escapeHTML(story.title)}
+              <h4 onclick="openReaderModal('${escapeAttr(story.id)}')" class="font-headline font-bold text-lg leading-tight text-ink hover:text-crimson transition cursor-pointer mb-1.5 ${isOpinion ? 'italic' : ''}">
+                ${escapeHTML(story.headline)}
               </h4>
               <div class="font-sans text-[11px] text-inkMuted mb-2">
-                By ${escapeHTML(story.author)}
+                ${escapeHTML(story.byline)}
               </div>
-              <p class="font-body text-sm leading-relaxed text-ink/90 line-clamp-4">
-                ${escapeHTML(firstPara)}
+              <p class="font-body text-sm leading-relaxed text-ink/90">
+                ${escapeHTML(story.summary || (story.body || '').split(/\n\s*\n/)[0] || '')}
               </p>
-              <button onclick="openReaderModal('${story.id}')" class="mt-2 font-sans text-[11px] font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
-                Read Full Column &rarr;
+              <button type="button" onclick="openReaderModal('${escapeAttr(story.id)}')" class="mt-2 font-oswald text-xs font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
+                Read Full Story &rarr;
               </button>
             </article>
           `;
         }).join('');
       }
 
-      // Render Police Blotter Items
-      if (blotterStories.length === 0) {
-        blotterList.innerHTML = `<li class="italic text-inkMuted text-xs">No active blotter bulletins for this filter.</li>`;
+      if (blotterItems.length === 0) {
+        blotterList.innerHTML = `<li class="italic text-inkMuted text-xs">No active GCPD wire bulletins for this filter.</li>`;
       } else {
-        blotterList.innerHTML = blotterStories.map(item => `
+        blotterList.innerHTML = blotterItems.map(item => `
           <li class="pt-2.5 first:pt-0">
-            <div class="flex items-center justify-between font-sans text-[10px] font-bold uppercase text-crimson mb-0.5">
-              <span>${item.issue}</span>
-              <button onclick="openEditorModal('${item.id}')" class="text-inkMuted hover:text-ink underline cursor-pointer">Edit</button>
+            <div class="flex items-center justify-between font-oswald text-[10px] font-bold uppercase tracking-wider text-crimson mb-0.5">
+              <span>${escapeHTML(item.issue)}</span>
+              ${canEdit ? `
+                <span class="font-sans text-[10px] space-x-2">
+                  <button type="button" onclick="openEditorModal('${escapeAttr(item.id)}')" class="underline text-ink cursor-pointer">Edit</button>
+                  <button type="button" onclick="deleteArticleById('${escapeAttr(item.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
+                </span>
+              ` : ''}
             </div>
-            <div onclick="openReaderModal('${item.id}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-0.5">
-              ${escapeHTML(item.title)}
+            <div onclick="openReaderModal('${escapeAttr(item.id)}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-0.5">
+              ${escapeHTML(item.headline)}
             </div>
             <p class="text-ink/85 text-[13px] leading-snug">
-              ${escapeHTML(item.body)}
+              ${escapeHTML(item.summary || item.body)}
             </p>
           </li>
         `).join('');
       }
     }
 
-    // Filter & Search Handlers
-    function selectIssue(iss) {
-      selectedIssue = iss;
-      renderBroadsheet();
+    // =========================================================================
+    // FILTERING & FULL-ARTICLE READER MODAL
+    // =========================================================================
+    function setIssueFilter(issue) {
+      activeIssue = issue;
+      renderAll();
     }
 
-    function selectSection(sec) {
-      selectedSection = sec;
-      renderBroadsheet();
+    function setSectionFilter(section) {
+      activeSection = section;
+      renderAll();
     }
 
     function handleSearch(val) {
-      searchQuery = val;
-      renderBroadsheet();
+      searchTerm = val;
+      renderAll();
     }
 
     function resetFilters(e) {
       if (e) e.preventDefault();
-      selectedIssue = 'All';
-      selectedSection = 'All';
-      searchQuery = '';
+      activeIssue = 'All Editions';
+      activeSection = 'All Sections';
+      searchTerm = '';
       document.getElementById('searchInput').value = '';
-      renderBroadsheet();
+      renderAll();
     }
 
-    // Reader Modal Functions
-    function openLeadBannerArticle() {
-      if (currentLeadArticleId) {
-        openReaderModal(currentLeadArticleId);
+    function openCurrentBannerStory() {
+      if (activeBannerArticleId) {
+        openReaderModal(activeBannerArticleId);
       }
     }
 
     function openReaderModal(id) {
-      const article = articles.find(a => a.id === id);
-      if (!article) return;
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
 
-      document.getElementById('readerIssueBadge').textContent = article.issue.toUpperCase();
-      document.getElementById('readerSectionBadge').textContent = article.section.toUpperCase();
-      document.getElementById('readerTitle').textContent = article.title;
-      document.getElementById('readerByline').textContent = `By ${article.author}`;
-      document.getElementById('readerDate').textContent = article.date || 'The Gotham Globe Archive';
+      document.getElementById('readerIssueBadge').textContent = art.issue.toUpperCase();
+      document.getElementById('readerSectionBadge').textContent = art.section.toUpperCase();
+      document.getElementById('readerTitle').textContent = art.headline;
 
-      const paragraphs = article.body.split(/\n\s*\n/).filter(Boolean);
-      document.getElementById('readerBody').innerHTML = paragraphs
-        .map((p, i) => `<p class="${i === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`)
+      const subEl = document.getElementById('readerSubheadline');
+      if (art.subheadline) {
+        subEl.textContent = art.subheadline;
+        subEl.classList.remove('hidden');
+      } else {
+        subEl.classList.add('hidden');
+      }
+
+      document.getElementById('readerByline').textContent = art.byline;
+      document.getElementById('readerDateline').textContent = art.dateline || '';
+
+      const paras = (art.body || '').split(/\n\s*\n/).filter(Boolean);
+      document.getElementById('readerBody').innerHTML = paras
+        .map((p, idx) => `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`)
         .join('');
 
       const editBtn = document.getElementById('readerEditBtn');
-      editBtn.onclick = () => {
-        closeReaderModal();
-        openEditorModal(article.id);
-      };
+      if (isNewsroomUnlocked()) {
+        editBtn.classList.remove('hidden');
+        editBtn.onclick = () => {
+          closeReaderModal();
+          openEditorModal(art.id);
+        };
+      } else {
+        editBtn.classList.add('hidden');
+      }
 
       document.getElementById('readerModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -1110,44 +1456,55 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
       document.body.classList.remove('overflow-hidden');
     }
 
-    // Editor Modal Functions
-    function toggleBannerInput(checked) {
-      const wrapper = document.getElementById('bannerInputWrapper');
+    // =========================================================================
+    // NEWSROOM EDITOR MODAL (CREATE / EDIT / DELETE)
+    // =========================================================================
+    function toggleBannerField(checked) {
+      const wrap = document.getElementById('bannerFieldWrap');
       if (checked) {
-        wrapper.classList.remove('hidden');
+        wrap.classList.remove('hidden');
       } else {
-        wrapper.classList.add('hidden');
+        wrap.classList.add('hidden');
       }
     }
 
     function openEditorModal(editId = null) {
+      if (!isNewsroomUnlocked()) {
+        openStaffModal();
+        return;
+      }
+
       const form = document.getElementById('articleForm');
       form.reset();
       document.getElementById('editArticleId').value = '';
-      toggleBannerInput(false);
+      toggleBannerField(false);
 
-      const heading = document.getElementById('editorModalHeading');
-      const deleteBtn = document.getElementById('deleteArticleBtn');
+      const modalTitle = document.getElementById('editorModalTitle');
+      const deleteBtn = document.getElementById('editorDeleteBtn');
 
       if (editId) {
         const art = articles.find(a => a.id === editId);
         if (art) {
-          heading.textContent = 'Edit Dispatch';
+          modalTitle.textContent = 'Edit Newspaper Article';
           document.getElementById('editArticleId').value = art.id;
-          document.getElementById('formTitle').value = art.title;
           document.getElementById('formIssue').value = art.issue;
           document.getElementById('formSection').value = art.section;
-          document.getElementById('formAuthor').value = art.author;
-          document.getElementById('formBody').value = art.body;
+          document.getElementById('formHeadline').value = art.headline;
+          document.getElementById('formSubheadline').value = art.subheadline || '';
+          document.getElementById('formByline').value = art.byline;
+          document.getElementById('formDateline').value = art.dateline || '';
+          document.getElementById('formSummary').value = art.summary || '';
+          document.getElementById('formBody').value = art.body || '';
           document.getElementById('formIsBanner').checked = !!art.isBanner;
           document.getElementById('formBannerText').value = art.bannerText || '';
-          toggleBannerInput(!!art.isBanner);
+          toggleBannerField(!!art.isBanner);
           deleteBtn.classList.remove('hidden');
         }
       } else {
-        heading.textContent = 'Publish New Dispatch';
-        document.getElementById('formIssue').value = selectedIssue !== 'All' ? selectedIssue : 'Issue 7';
-        document.getElementById('formAuthor').value = 'Vicki Vale | Senior Metro Correspondent';
+        modalTitle.textContent = 'Post New Article';
+        document.getElementById('formIssue').value = activeIssue !== 'All Editions' ? activeIssue : 'Issue 7';
+        document.getElementById('formByline').value = 'By Vicki Vale | Senior Metro Correspondent';
+        document.getElementById('formDateline').value = 'GOTHAM CITY — NOVEMBER 2026';
         deleteBtn.classList.add('hidden');
       }
 
@@ -1161,18 +1518,20 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
       document.body.classList.remove('overflow-hidden');
     }
 
-    function saveArticle(e) {
+    async function handleSaveArticle(e) {
       e.preventDefault();
       const editId = document.getElementById('editArticleId').value;
-      const title = document.getElementById('formTitle').value.trim();
       const issue = document.getElementById('formIssue').value.trim();
       const section = document.getElementById('formSection').value;
-      const author = document.getElementById('formAuthor').value.trim();
+      const headline = document.getElementById('formHeadline').value.trim();
+      const subheadline = document.getElementById('formSubheadline').value.trim();
+      const byline = document.getElementById('formByline').value.trim();
+      const dateline = document.getElementById('formDateline').value.trim();
+      const summary = document.getElementById('formSummary').value.trim();
       const body = document.getElementById('formBody').value.trim();
       const isBanner = document.getElementById('formIsBanner').checked;
       const bannerText = document.getElementById('formBannerText').value.trim().toUpperCase();
 
-      // If this story is marked as the Issue's banner headline, unmark others in the same issue
       if (isBanner) {
         articles.forEach(a => {
           if (a.issue.toLowerCase() === issue.toLowerCase()) {
@@ -1182,99 +1541,111 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
       }
 
       if (editId) {
-        const index = articles.findIndex(a => a.id === editId);
-        if (index !== -1) {
-          articles[index] = {
-            ...articles[index],
-            title,
+        const idx = articles.findIndex(a => a.id === editId);
+        if (idx !== -1) {
+          articles[idx] = {
+            ...articles[idx],
             issue,
             section,
-            author,
+            headline,
+            subheadline,
+            byline,
+            dateline,
+            summary,
             body,
             isBanner,
-            bannerText: isBanner ? (bannerText || title.slice(0, 36).toUpperCase()) : ''
+            bannerText: isBanner ? (bannerText || headline.slice(0, 48).toUpperCase()) : ''
           };
         }
-        showToast('Dispatch Updated');
+        showToast('Article Updated');
       } else {
-        const newArticle = {
+        const newArt = {
           id: 'art-' + Date.now(),
           issue,
           section,
           isBanner,
-          bannerText: isBanner ? (bannerText || title.slice(0, 36).toUpperCase()) : '',
-          title,
-          author,
-          date: `Vol. CXXXVIII • ${issue} Edition`,
+          bannerText: isBanner ? (bannerText || headline.slice(0, 48).toUpperCase()) : '',
+          headline,
+          subheadline,
+          byline,
+          dateline,
+          summary,
           body
         };
-        articles.unshift(newArticle);
-        selectedIssue = issue;
-        selectedSection = 'All';
-        showToast(`Published to ${issue}!`);
+        articles.unshift(newArt);
+        activeIssue = issue;
+        activeSection = 'All Sections';
+        showToast(`Published to ${issue}`);
       }
 
-      saveToStorage();
+      saveArticlesToLocal();
       closeEditorModal();
-      renderBroadsheet();
+      renderAll();
+
+      if (hasGithubCredentials()) {
+        await pushArticlesToGithub(false);
+      }
     }
 
-    function deleteCurrentArticle() {
+    async function deleteArticleById(id) {
+      if (!isNewsroomUnlocked()) return;
+      articles = articles.filter(a => a.id !== id);
+      saveArticlesToLocal();
+      renderAll();
+      showToast('Article Deleted');
+      if (hasGithubCredentials()) {
+        await pushArticlesToGithub(false);
+      }
+    }
+
+    async function handleDeleteFromEditor() {
       const editId = document.getElementById('editArticleId').value;
       if (!editId) return;
-      articles = articles.filter(a => a.id !== editId);
-      saveToStorage();
       closeEditorModal();
-      renderBroadsheet();
-      showToast('Article Removed');
+      await deleteArticleById(editId);
     }
 
-    // Export & Restore Utilities
-    function exportArticlesJSON() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(articles, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "the_gotham_globe_archive.json");
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-      showToast('Archive JSON Exported');
+    // =========================================================================
+    // EXPORT & RESTORE UTILITIES
+    // =========================================================================
+    function downloadArticlesJSON() {
+      const blob = new Blob([JSON.stringify(articles, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'articles.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Exported articles.json');
     }
 
-    function resetToDefaultArticles() {
+    function restoreDefaultArchive() {
       articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-      saveToStorage();
-      selectedIssue = 'All';
-      selectedSection = 'All';
-      renderBroadsheet();
-      showToast('Issues 1–6 Archives Restored');
+      saveArticlesToLocal();
+      activeIssue = 'All Editions';
+      activeSection = 'All Sections';
+      renderAll();
+      showToast('Restored Default Issues 1–6 Archive');
     }
 
-    // WordPress / Hosting Guide Modal
-    function openWordPressGuideModal() {
-      document.getElementById('guideModal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeWordPressGuideModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById('guideModal').classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    // Helper: Toast & HTML Escaping
-    function showToast(msg) {
-      const toast = document.getElementById('toastNotification');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
+    // =========================================================================
+    // HELPERS & INITIALIZATION
+    // =========================================================================
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3400);
     }
 
     function escapeHTML(str) {
       if (!str) return '';
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1282,10 +1653,27 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
         .replace(/'/g, '&#039;');
     }
 
-    // Initialize on load
-    window.addEventListener('DOMContentLoaded', () => {
-      loadArticles();
-      renderBroadsheet();
+    function escapeAttr(str) {
+      return escapeHTML(str);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      syncAdminUIState();
+      await initializeArticles();
+      renderAll();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('staff') === '1' && !isNewsroomUnlocked()) {
+        openStaffModal();
+      }
+    });
+
+    // Secret Newsroom Login Shortcut: Ctrl+Shift+L (or Cmd+Shift+L on Mac)
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        openStaffModal();
+      }
     });
   </script>
 </body>
