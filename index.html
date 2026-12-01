@@ -165,11 +165,11 @@
           <div class="font-oswald text-[11px] font-bold tracking-widest uppercase border-b border-ink pb-0.5 mb-1">
             GOTHAM WEATHER
           </div>
-          <div class="font-body text-xs font-semibold leading-tight text-ink">
+          <div id="mastheadWeatherText" class="font-body text-xs font-semibold leading-tight text-ink">
             OVERCAST, HEAVY FOG, 44°F
           </div>
           <div id="mastheadRightDate" class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mt-1">
-            OCTOBER 2026 • THEGOTHAMGLOBE.COM
+            THEGOTHAMGLOBE.COM
           </div>
         </div>
       </div>
@@ -262,17 +262,17 @@
           <p class="font-body text-xs italic text-inkMuted leading-relaxed">
             Have shipping manifests, GCPD incident logs, or sightings of the Park Row vigilante? Contact Vicki Vale &amp; Jack Ryder securely.
           </p>
-          <div class="mt-1.5 font-sans text-[10px] font-bold uppercase tracking-wider text-crimson">
+          <a href="mailto:tips@thegothamglobe.com?subject=Gotham%20Globe%20Confidential%20Tip" class="inline-block mt-1.5 font-sans text-[10px] font-bold uppercase tracking-wider text-crimson underline hover:text-ink transition">
             TIPS@THEGOTHAMGLOBE.COM
-          </div>
+          </a>
         </section>
 
       </aside>
     </main>
 
-    <!-- Footer with Discrete Staff Login -->
+    <!-- Footer with Discrete Staff Controls (Hidden from Public Visitors) -->
     <footer class="mt-10 pt-4 double-rule-top flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[11px] text-inkMuted">
-      <div>© 1888–2026 The Gotham Globe Publishing Co. — Expanding the World of <em>Absolute Batman</em>.</div>
+      <div>© 1888–2026 The Gotham Globe Publishing Co. — An unofficial fan tribute celebrating the world of <em>Absolute Batman</em>. Not affiliated with DC Comics.</div>
       <div class="flex items-center gap-4">
         <button type="button" id="footerRestoreBtn" onclick="restoreDefaultArchive()" class="hidden underline hover:text-ink cursor-pointer">
           Restore Default Archives
@@ -352,8 +352,11 @@
               <option value="Issue 4"></option>
               <option value="Issue 5"></option>
               <option value="Issue 6"></option>
+              <option value="Special Wire"></option>
               <option value="Issue 7"></option>
               <option value="Issue 8"></option>
+              <option value="Issue 9"></option>
+              <option value="Issue 10"></option>
             </datalist>
           </div>
 
@@ -387,7 +390,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider mb-1">Dateline *</label>
-            <input type="text" id="formDateline" required placeholder="GOTHAM CITY — NOVEMBER 2026" class="w-full bg-white/85 border border-ink px-3 py-2 rounded text-xs font-semibold" />
+            <input type="text" id="formDateline" required placeholder="GOTHAM CITY — APRIL 9, 2025" class="w-full bg-white/85 border border-ink px-3 py-2 rounded text-xs font-semibold" />
           </div>
         </div>
 
@@ -527,7 +530,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION JAVASCRIPT & BUILT-IN ISSUES 1–6 ARCHIVE                  -->
+  <!-- APPLICATION JAVASCRIPT & BUILT-IN ISSUES 1–6 + SPECIAL WIRE ARCHIVE   -->
   <!-- ===================================================================== -->
   <script>
     const DEFAULT_GITHUB_CONFIG = {
@@ -536,10 +539,24 @@
       branch: 'main'
     };
 
-    const STORAGE_ARTICLES_KEY = 'gotham_globe_articles_v3';
+    const STORAGE_ARTICLES_KEY = 'gotham_globe_articles_v4';
     const STORAGE_AUTH_KEY = 'gotham_globe_staff_auth_v3';
 
-    // Complete built-in archive of Issues 1–6
+    const ISSUE_RELEASE_DATES = {
+      'Issue 1': 'OCTOBER 9, 2024',
+      'Issue 2': 'NOVEMBER 13, 2024',
+      'Issue 3': 'DECEMBER 18, 2024',
+      'Issue 4': 'JANUARY 8, 2025',
+      'Issue 5': 'FEBRUARY 12, 2025',
+      'Issue 6': 'MARCH 19, 2025',
+      'Special Wire': 'MARCH 22, 2025',
+      'Issue 7': 'APRIL 9, 2025',
+      'Issue 8': 'MAY 14, 2025',
+      'Issue 9': 'JUNE 11, 2025',
+      'Issue 10': 'JULY 16, 2025'
+    };
+
+    // Complete built-in archive of Issues 1–6 + Special Wire
     const DEFAULT_ARTICLES = [
       // ==================== ISSUE 1 ====================
       {
@@ -551,7 +568,7 @@
         headline: '‘HE WAS BUILT LIKE A BRICK WALL’: MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
         subheadline: 'Over two dozen gang operatives hospitalized after towering figure drops through Municipal Plaza skylight wielding axe-bladed chest emblem.',
         byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — OCTOBER 16, 2026',
+        dateline: 'GOTHAM CITY — OCTOBER 9, 2024',
         summary: 'Chaos erupted outside Municipal Plaza late Tuesday night after armed Party Animals operatives stormed Mayor Jim Gordon’s gala—only to be dismantled by an impossibly broad, armored vigilante.',
         body: `GOTHAM CITY — Chaos erupted outside the Municipal Plaza late Tuesday night after a heavily armed faction of the anarchist street gang known as the Party Animals attempted to storm a high-security black-tie charity gala hosted by Mayor Jim Gordon.
 
@@ -574,7 +591,7 @@ Despite Mayor Gordon's hardline stance condemning masked mercenaries, whispers a
         headline: 'WHO ARE THE ‘PARTY ANIMALS’? INSIDE THE NIHILISTIC CULT TERRORIZING GOTHAM’S INFRASTRUCTURE',
         subheadline: 'Leaked GCPD intelligence memos point to offshore military funding behind the neon-masked anarchists.',
         byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — OCTOBER 16, 2026',
+        dateline: 'GOTHAM CITY — OCTOBER 9, 2024',
         summary: 'Unlike the Falcone or Maroni crime families, law enforcement sources say the Party Animals do not operate for profit or turf—they burn cash and blow up power substations.',
         body: `Six months ago, they were a footnote in GCPD gang-intelligence bulletins—a loose collective of disaffected youth tagging subway cars with grinning, neon-splattered animal masks. Today, following Tuesday’s brazen assault on City Hall, the Party Animals have cemented themselves as Gotham’s most volatile domestic threat.
 
@@ -591,7 +608,7 @@ Unlike the traditional crime families of the Falcone or Maroni eras, law enforce
         headline: 'BLACKGATE PAROLEE WAYLON JONES OPENS NEW GYM IN CRIME ALLEY',
         subheadline: 'Former heavyweight prospect teams with neighborhood volunteers including city engineer Bruce Wayne.',
         byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — OCTOBER 16, 2026',
+        dateline: 'PARK ROW — OCTOBER 9, 2024',
         summary: 'Just three blocks from last month’s Party Animals riot, Waylon Jones opened Croc’s Boxing & Conditioning to keep neighborhood teens off the streets.',
         body: `PARK ROW — Just three blocks from the scorched remains of last month’s Party Animals riot, the rhythmic thud of heavy bags and the smell of fresh chalk are drawing a different kind of crowd.
 
@@ -608,7 +625,7 @@ Among the gym’s regular sparring partners and volunteer maintenance workers is
         headline: 'EDITORIAL: GOTHAM DOESN’T NEED A MONSTER TO FIGHT MONSTERS',
         subheadline: 'Trading the rule of law for an unaccountable giant in armor guarantees bloody escalation.',
         byline: 'By The Gotham Globe Editorial Board',
-        dateline: 'GOTHAM CITY — OCTOBER 16, 2026',
+        dateline: 'GOTHAM CITY — OCTOBER 9, 2024',
         summary: 'Citizens from Burnley to Tricorner are calling the City Hall vigilante a savior. Our Editorial Board warns that vigilante brutality will only invite deadlier retaliation.',
         body: `It is tempting, in the wake of Tuesday night’s horrifying siege at City Hall, to look at the blurry cell phone footage circulating online and feel a surge of grim satisfaction.
 
@@ -625,7 +642,7 @@ Introducing an unaccountable, heavily armed giant who operates entirely outside 
         headline: 'GCPD Offers $25,000 Reward; Missing MI6 Operative Reported Near Docks',
         subheadline: 'Public notices from the 1st Precinct wire.',
         byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — OCTOBER 16, 2026',
+        dateline: 'GOTHAM HARBOR — OCTOBER 9, 2024',
         summary: 'Authorities offer $25,000 for information on the Municipal Plaza vigilante and seek British national Alfred Pennyworth.',
         body: `Authorities are offering a $25,000 reward for information leading to the identification of the Municipal Plaza vigilante. Separately, residents are advised to report sightings of Alfred Pennyworth, a British national last seen near Gotham Docks; considered armed and highly trained.`
       },
@@ -640,7 +657,7 @@ Introducing an unaccountable, heavily armed giant who operates entirely outside 
         headline: 'CHAOS AT THE AQUARIUM: BAT-VIGILANTE AMBUSHES PARTY ANIMALS; COLOSSAL ‘WAR RIG’ DESTROYS PIER',
         subheadline: 'Suspect flees harbor raid aboard heavily armored four-story industrial dump truck, obliterating concrete seawall.',
         byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM HARBOR — OCTOBER 23, 2026',
+        dateline: 'GOTHAM HARBOR — NOVEMBER 13, 2024',
         summary: 'The masked giant struck again at the Gotham Aquarium, leaving gang operatives suspended above the shark tank before escaping in a monstrous armored dump truck.',
         body: `GOTHAM HARBOR — The masked giant dubbed "The Batman" struck again late last night, turning the historic Gotham Aquarium into a battleground during an after-hours ambush against heavily armed members of the Party Animals.
 
@@ -659,7 +676,7 @@ However, it was the vigilante’s extraction that left city infrastructure offic
         headline: '‘BLACK MASK’ SYNDICATE TIED TO GANG FUNDING; MI6 AGENT SPOTTED NEAR SCENE',
         subheadline: 'Harbor traffic cameras capture former British agent Alfred Pennyworth shadowing the firefight.',
         byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — OCTOBER 23, 2026',
+        dateline: 'GOTHAM CITY — NOVEMBER 13, 2024',
         summary: 'Federal investigators trace Party Animals arms shipments to shell companies linked to "Black Mask" while MI6 veteran Alfred Pennyworth surfaces near Pier 14.',
         body: `Federal and municipal investigators are now connecting the recent wave of nihilistic terror attacks across Gotham to a shadowy criminal financier operating under the alias "Black Mask."
 
@@ -674,7 +691,7 @@ Even more alarming to local authorities is the confirmed presence of a foreign i
         headline: 'SOCIAL WORKER MARTHA WAYNE RALLIES COMMUNITY LEADERS AMID CITY HALL CRITICISM',
         subheadline: 'Fifteen years after the Gotham Zoo shooting, Martha Wayne urges Burnley residents not to surrender to fear.',
         byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'BURNLEY — OCTOBER 23, 2026',
+        dateline: 'BURNLEY — NOVEMBER 13, 2024',
         summary: 'Advocate Martha Wayne calls for continued funding of youth recreation centers while honoring the memory of her late husband, schoolteacher Thomas Wayne.',
         body: `DOWNTOWN GOTHAM — Longtime community advocate and social worker Martha Wayne is stepping up efforts to keep Gotham’s youth programs funded.
 
@@ -689,7 +706,7 @@ Even more alarming to local authorities is the confirmed presence of a foreign i
         headline: 'Harborview Concrete Wall Impact Measured at "Freight Train" Force',
         subheadline: 'DPW structural engineering assessment.',
         byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — OCTOBER 23, 2026',
+        dateline: 'GOTHAM HARBOR — NOVEMBER 13, 2024',
         summary: 'Gotham Aquarium closed indefinitely; engineers calculate seawall breach force matched a fully loaded freight train.',
         body: `The Gotham Aquarium remains closed following severe damage to its East Wing enclosures. DPW civil engineers estimated the impact force required to breach the Harborview Boulevard retaining wall was equivalent to a fully loaded freight train.`
       },
@@ -704,7 +721,7 @@ Even more alarming to local authorities is the confirmed presence of a foreign i
         headline: '‘BLACK MASK’ HIJACKS AIRWAVES TO PLACE $10 MILLION BOUNTY ON BATMAN; MAYOR GORDON AMBUSHED',
         subheadline: 'Syndicate kingpin broadcasts citywide ultimatum hours before armored Bat-vigilante saves Mayor outside 4th Precinct.',
         byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — OCTOBER 30, 2026',
+        dateline: 'GOTHAM CITY — DECEMBER 18, 2024',
         summary: 'Black Mask commandeered municipal emergency broadcasts to put a $10M price on the Batman’s head just before gunmen ambushed Mayor Gordon’s motorcade.',
         body: `GOTHAM CITY — Gotham’s simmering shadow war erupted into open terror last night after the elusive criminal mastermind known as Black Mask hijacked citywide emergency broadcast frequencies to issue a chilling ultimatum—just hours before armed gunmen ambushed Mayor Jim Gordon outside the 4th Precinct.
 
@@ -721,7 +738,7 @@ Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade.
         headline: '‘GHOST IN THE SYSTEM’: HOW BLACK MASK’S SHELL NETWORK IS BUYING UP CONDEMNED GOTHAM',
         subheadline: 'Delaware LLCs have quietly acquired 40+ abandoned transit tunnels and utility vaults.',
         byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — OCTOBER 30, 2026',
+        dateline: 'GOTHAM CITY — DECEMBER 18, 2024',
         summary: 'Municipal property records reveal offshore trusts tied to Black Mask are purchasing shuttered subway depots and subterranean vaults across the Narrows.',
         body: `Property transfer records obtained through municipal filings show that over the past eight months, a web of Delaware-registered LLCs linked to Black Mask’s offshore accounts has acquired more than forty foreclosed warehouses, condemned subway depots, and shuttered industrial plants with subterranean tunnel access across the Narrows and Otisburg.`
       },
@@ -734,7 +751,7 @@ Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade.
         headline: 'YOUNG DPW ENGINEER BRUCE WAYNE CREDITED WITH PREVENTING PARK ROW SINKHOLE',
         subheadline: 'Overnight tunnel inspection averts catastrophic collapse beneath West 12th Street.',
         byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — OCTOBER 30, 2026',
+        dateline: 'PARK ROW — DECEMBER 18, 2024',
         summary: '24-year-old civil engineer Bruce Wayne ordered an emergency evacuation twenty minutes before a thirty-foot sewer main section caved in.',
         body: `PARK ROW — Residents along West 12th Street narrowly avoided a catastrophic collapse early Thursday after 24-year-old junior engineer Bruce Wayne flagged structural anomalies in the century-old subterranean grid during a routine overnight inspection, ordering an evacuation twenty minutes before a thirty-foot section of tunnel gave way.`
       },
@@ -747,7 +764,7 @@ Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade.
         headline: '11:00 PM Curfew Advisory & Persons of Interest (E. Nygma, O. Cobblepot)',
         subheadline: 'Mayor issues weekend curfew as out-of-state bounty hunters arrive.',
         byline: 'By GCPD Public Information Wire',
-        dateline: 'DOWNTOWN GOTHAM — OCTOBER 30, 2026',
+        dateline: 'DOWNTOWN GOTHAM — DECEMBER 18, 2024',
         summary: 'Detectives seek tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding transit map breaches.',
         body: `Mayor Gordon issued a voluntary 11:00 PM curfew in anticipation of out-of-state bounty hunters. Detectives also seek to question tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding municipal transit map breaches.`
       },
@@ -762,7 +779,7 @@ Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade.
         headline: 'COLD CASE FILES REVEAL PROTOTYPE VIGILANTE HAUNTED PARK ROW MONTHS BEFORE CITY HALL SIEGE',
         subheadline: 'Unearthed GCPD logs document an un-caped, scrap-armored fighter testing himself in Crime Alley.',
         byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — NOVEMBER 6, 2026',
+        dateline: 'GOTHAM CITY — JANUARY 8, 2025',
         summary: 'Before the reinforced armor and 30-ton war rig, a bruised vigilante in a makeshift black hood and welded scrap metal stalked Park Row gunrunners.',
         body: `GOTHAM CITY — Before the reinforced armor, the axe-bladed chest emblem, and the thirty-ton war rig, something else was stalking the rooftops of Crime Alley.
 
@@ -779,7 +796,7 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         headline: 'FIFTEEN YEARS LATER: REMEMBERING THOMAS WAYNE AND THE GOTHAM ZOO TRAGEDY',
         subheadline: 'Park Row gathers to honor the schoolteacher who gave his life shielding fourth-graders.',
         byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'PARK ROW — NOVEMBER 6, 2026',
+        dateline: 'PARK ROW — JANUARY 8, 2025',
         summary: 'Fifteen years after the primate house shooting, Martha Wayne reflects on her late husband Thomas and the resilient neighborhood kids he inspired.',
         body: `Fifteen years ago this week, a school field trip to the Gotham Zoo turned into one of the darkest chapters in our city’s modern history. Thirty-four-year-old teacher Thomas Wayne died shielding four students behind a concrete planter while guiding others toward an exit—leaving behind his wife Martha and their young son Bruce.`
       },
@@ -792,7 +809,7 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         headline: 'EDITORIAL: BEHIND THE ARMOR IS A CITIZEN OF GOTHAM',
         subheadline: 'He did not drop from a billionaire’s boardroom—he was forged in Park Row’s neglected streets.',
         byline: 'By The Gotham Globe Editorial Board',
-        dateline: 'GOTHAM CITY — NOVEMBER 6, 2026',
+        dateline: 'GOTHAM CITY — JANUARY 8, 2025',
         summary: 'Early sightings of a bruised fighter in welded scrap prove the Batman is a working-class product of Gotham itself.',
         body: `Today’s reporting offers a sobering new perspective: whoever wears that cowl did not drop from the sky, nor was he sent here by a billionaire’s boardroom. The early sightings in Park Row—a bruised man learning to fight in the dirt with welded scrap—prove the Batman is a product of Gotham’s neglected streets.`
       },
@@ -805,7 +822,7 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         headline: 'DPW Internal Audit Flags Missing Composite Cables & Barricade Steel',
         subheadline: 'Comptroller reviews South Gotham storage yards.',
         byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — NOVEMBER 6, 2026',
+        dateline: 'GOTHAM CITY — JANUARY 8, 2025',
         summary: 'Missing Department of Public Works cables and steel plating match materials recovered at the Gotham Aquarium.',
         body: `City Comptroller auditors launched a review of the Department of Public Works after logs revealed missing high-tensile cables and steel plating matching materials recovered at the Gotham Aquarium scene.`
       },
@@ -820,7 +837,7 @@ Investigators now believe these early, brutal skirmishes were live-fire field te
         headline: '‘HE STEPPED INTO THE LIGHT’: BLACK MASK LEADS DAYLIGHT ASSAULT ON PARK ROW; MAYOR GORDON SHOT',
         subheadline: 'Disgraced industrialist Roman Sionis hands out duffel bags of bounty cash in open street battle; Gordon in ICU.',
         byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — NOVEMBER 13, 2026',
+        dateline: 'GOTHAM CITY — FEBRUARY 12, 2025',
         summary: 'Roman Sionis personally led heavily armed mercenaries down 8th Street yesterday afternoon, leaving Mayor Jim Gordon critically wounded while shielding paramedics.',
         body: `GOTHAM CITY — In a horrifying escalation that shattered any remaining illusion of safety across the city, the crime lord known as Black Mask—identified by federal authorities as disgraced industrialist Roman Sionis—personally led a heavily armed mercenary assault force through Park Row yesterday afternoon.
 
@@ -837,7 +854,7 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         headline: 'WHO IS ROMAN SIONIS? THE DISGRACED CHEMICAL HEIR BEHIND BLACK MASK',
         subheadline: 'Unsealed federal indictment exposes former Janus Cosmetics CEO’s nihilistic war on Gotham.',
         byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — NOVEMBER 13, 2026',
+        dateline: 'GOTHAM CITY — FEBRUARY 12, 2025',
         summary: 'Three years after vanishing amid a toxic dumping scandal, Roman Sionis has returned to prove every Gothamite has a price.',
         body: `Federal authorities unsealed an indictment naming Roman Sionis, 41, former CEO of Janus Cosmetics, as the mastermind behind Black Mask. FBI profiles suggest Sionis is attempting to prove that everyone in Gotham has a price—and that decency collapses when cash is on the table.`
       },
@@ -850,7 +867,7 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         headline: 'HEROISM IN THE CROSSFIRE: MARTHA WAYNE & WAYLON JONES SAVE SIXTY AT REC CENTER',
         subheadline: 'Community volunteers barricade doors and guide families through subway tunnels during mercenary gunfire.',
         byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — NOVEMBER 13, 2026',
+        dateline: 'PARK ROW — FEBRUARY 12, 2025',
         summary: 'Martha Wayne, Waylon Jones, and Oswald Cobblepot evacuated sixty children and seniors safely before the Batman drew Sionis’s forces toward the waterfront.',
         body: `PARK ROW — As gunfire shattered the front windows of the Park Row Community Center, social worker Martha Wayne barricaded the entrance while gym owner Waylon Jones and mechanic Oswald Cobblepot escorted sixty children and seniors through an underground utility corridor to safety.`
       },
@@ -863,7 +880,7 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         headline: 'State of Emergency Declared; $500,000 Municipal Reward for Roman Sionis',
         subheadline: '8:00 PM citywide curfew imposed by Acting Mayor Hamilton Hill.',
         byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — NOVEMBER 13, 2026',
+        dateline: 'GOTHAM CITY — FEBRUARY 12, 2025',
         summary: 'Harbor police also recover shattered battle-axe blade fragment at Pier 22 following late-night clash.',
         body: `Acting Mayor Hamilton Hill imposed a mandatory 8:00 PM citywide curfew. Harbor police also reported massive battle damage at Pier 22, recovering a shattered battle-axe blade fragment.`
       },
@@ -878,7 +895,7 @@ Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding param
         headline: '‘HE BROKE THE KINGPIN’: BATMAN STORMS SIONIS’S FLOATING FORTRESS; BLACK MASK IN CUSTODY',
         subheadline: 'Amphibious war rig breaches Janus Sovereign tanker off Tricorner Island, ending the $10 million bounty war.',
         byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM HARBOR — NOVEMBER 20, 2026',
+        dateline: 'GOTHAM HARBOR — MARCH 19, 2025',
         summary: 'In a midnight amphibious assault, the Batman dismantled Roman Sionis’s offshore command ship and left the syndicate leader bound for federal marshals.',
         body: `GOTHAM HARBOR — Gotham’s long nightmare ended in thunder, saltwater, and twisted steel late last night after The Batman launched a solo assault on Black Mask’s heavily fortified offshore command ship—dismantling the syndicate’s leadership and ending the $10 million bounty war.
 
@@ -895,7 +912,7 @@ Federal marshals confirmed at dawn that Roman Sionis was taken into custody on t
         headline: '‘ARK M’: LEAKED SERVER FILES REVEAL SECRET OFFSHORE BLACK SITE FUNDED BY ‘JOKER’ SYNDICATE',
         subheadline: '14-terabyte cache from Janus Sovereign exposes Project Ark M and offshore parent trust J.K. Holdings.',
         byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — NOVEMBER 20, 2026',
+        dateline: 'GOTHAM CITY — MARCH 19, 2025',
         summary: 'Blueprints and Pale Horse Maritime manifests point to an off-the-books biological detention complex funded by a shadow entity linked to "The Joker."',
         body: `An explosive 14-terabyte cache leaked from Roman Sionis’s seized server reveals that Black Mask was merely a middleman for a far larger operation known internally as Project Ark M.
 
@@ -910,7 +927,7 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
         headline: 'EDITORIAL: THE MONSTER WE NEEDED—AND THE SHADOWS THAT REMAIN',
         subheadline: 'Gotham owes the Batman a debt of gratitude, even as Project Ark M looms on the horizon.',
         byline: 'By The Gotham Globe Editorial Board',
-        dateline: 'GOTHAM CITY — NOVEMBER 20, 2026',
+        dateline: 'GOTHAM CITY — MARCH 19, 2025',
         summary: 'Six weeks ago we called him a menace. Today Roman Sionis is in federal custody and Mayor Gordon is alive because one relentless citizen refused to let Gotham burn.',
         body: `Six weeks ago, this editorial board called the Batman a menace. Today, Roman Sionis sits in a federal cell and Mayor Jim Gordon is alive because that vigilante refused to let this city burn. Yet the leaked Ark M files remind us: the architect behind Gotham’s torment remains in the shadows.`
       },
@@ -923,7 +940,7 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
         headline: 'Curfew Lifted; Roman Sionis Airlifted to Federal Custody on 47 Terror Counts',
         subheadline: '38 fleeing mercenaries detained at Gotham International Airport.',
         byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — NOVEMBER 20, 2026',
+        dateline: 'GOTHAM CITY — MARCH 19, 2025',
         summary: 'Acting Mayor Hill lifts 8:00 PM curfew as Park Row electrical grid reaches 94% restoration.',
         body: `Acting Mayor Hill lifted the 8:00 PM curfew at 7:00 AM. GCPD units detained 38 fleeing mercenaries at Gotham Airport as power restoration reached 94% across Park Row.`
       },
@@ -938,7 +955,7 @@ Architectural schematics and shipping manifests from Pale Horse Maritime point t
         headline: 'BLUEPRINTS IN THE DARK: INSIDE THE SECRET OFFSHORE BLACK SITE, SHELL EMPIRE & MANIFESTS IN SIONIS’S SERVERS',
         subheadline: 'Special Investigative Report: Tracing Project Ark M, Pale Horse Maritime cargo logs, and the Bermuda shell empire linked to J.K. Holdings.',
         byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — NOVEMBER 21, 2026',
+        dateline: 'GOTHAM CITY — MARCH 20, 2025',
         summary: 'A 14-terabyte cache leaked from Roman Sionis’s seized tanker exposes an international black-site bio-containment fortress funded by J.K. Holdings.',
         body: `GOTHAM CITY — When federal marshals seized the encrypted mainframe aboard Roman Sionis’s floating command ship, the Janus Sovereign, last week, prosecutors assumed they had captured the master ledger of Gotham’s underworld.
 
@@ -947,6 +964,116 @@ Instead, a 14-terabyte cache of architectural schematics, maritime bills of ladi
 According to wire-transfer ledgers extracted from Sionis’s server, Black Mask’s entire Gotham operation was underwritten by J.K. Holdings Ltd., a Bermuda-registered trust capitalized at over $4.2 billion—working alongside Pale Horse Maritime LLC, Grimm & Associates Actuarial, and Aethelgard Bio-Logistics.
 
 Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against port customs logs reveals late-night cargo runs departing Pier 19 and Pier 22 carrying liquid-nitrogen condensers consigned to Dr. V. Fries, botanical accelerants consigned to P. Isley, and reinforced steel transport cells destined for an artificial atoll 180 nautical miles east of the New Jersey coast.`
+      },
+
+      // ==================== SPECIAL WIRE (INTERLUDE & FORESHADOWING) ====================
+      {
+        id: 'wire-zoo-coldcase',
+        issue: 'Special Wire',
+        section: 'Front Page',
+        isBanner: true,
+        bannerText: '2011 GOTHAM ZOO SHOOTING TIED TO SIONIS ARMORY',
+        headline: 'COLD CASE REOPENED: BALLISTICS FROM SIONIS’S HARBOR TANKER MATCH UNSOLVED 2011 GOTHAM ZOO SHOOTING',
+        subheadline: 'Federal forensic examiners link shell casings recovered aboard the Janus Sovereign to the tragic field-trip massacre that claimed schoolteacher Thomas Wayne.',
+        byline: 'By Jack Ryder | Investigative Crime Desk',
+        dateline: 'GOTHAM CITY — MARCH 22, 2025',
+        summary: 'Fifteen years after the Gotham Zoo shooting scarred Park Row, federal ballistics analysts have matched weapons seized from Roman Sionis’s inner circle to the unsolved 2011 massacre.',
+        body: `GOTHAM CITY — For fifteen years, the 2011 Gotham Zoo shooting was officially closed as a random, senseless act of street violence—a tragedy that claimed seven lives, including Park Row Elementary teacher Thomas Wayne, who died shielding fourth-grade students inside the primate house pavilion.
+
+Today, explosive forensic findings from the federal task force processing Roman Sionis’s seized command ship, the Janus Sovereign, suggest the shooting was anything but random.
+
+According to two law enforcement sources briefed on the investigation, serial numbers and firing-pin striations on custom automatic rifles recovered from Sionis’s personal armory match shell casings logged into evidence after the 2011 zoo attack. Even more chilling, encrypted accounting ledgers on Sionis’s server list a series of recurring hush-money payments labeled "ZOO CLEANUP — PARK ROW" routed through an offshore trust controlled by J.K. Holdings.
+
+"Whoever ordered that shooting in 2011 didn't just walk away—they kept paying to bury the trail for a decade and a half," one senior federal investigator told The Globe. "The question nobody in Washington can answer yet is why a multi-billion-dollar offshore conglomerate cared about a school field trip in Park Row."
+
+At the Park Row Community Center this morning, social worker Martha Wayne declined to comment on the ballistics report, telling reporters only: "Nothing federal prosecutors find will bring Thomas back. All I care about is making sure the truth finally sees daylight."`
+      },
+      {
+        id: 'wire-flash-freeze',
+        issue: 'Special Wire',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        headline: 'UNEXPLAINED ‘FLASH FREEZES’ BAFFLE HARBOR PATROL & RESERVOIR ENGINEERS AS TEMPERATURE DROPS BELOW ZERO IN MINUTES',
+        subheadline: 'Port authorities discover flash-frozen shipping containers near Pier 19—the exact dock listed in leaked Ark M cryogenic manifests.',
+        byline: 'By Alexander Knox | Neighborhoods Reporter',
+        dateline: 'GOTHAM HARBOR — MARCH 22, 2025',
+        summary: 'Harbor workers and city water engineers are investigating bizarre, localized sub-zero cold snaps that froze steel pilings solid overnight while ambient temperatures remained above 40 degrees.',
+        body: `GOTHAM HARBOR — While city crews continue clearing debris from last week’s harbor battle, dockworkers along the industrial waterfront are reporting a far stranger phenomenon: localized, instantaneous "flash freezes" capable of encasing steel shipping containers in six inches of solid rime ice within seconds.
+
+At 3:40 AM yesterday, night-shift security guards at Pier 19—one of the docks named in leaked Pale Horse Maritime shipping logs—reported a deafening crack followed by a dense, unnatural fog rolling out of a condemned cold-storage warehouse. When harbor patrol units arrived twelve minutes later, ambient air temperatures outside the pier stood at 42°F, yet the interior of Warehouse 19B registered minus-48 degrees Fahrenheit.
+
+"The puddle water on the concrete didn't just freeze—it shattered like glass," said port inspector Ray Palmer. "Even the rats inside were frozen mid-stride. There’s no industrial refrigeration unit on the East Coast that can drop a forty-thousand-square-foot warehouse eighty degrees in ten minutes without blowing every transformer on the grid."
+
+Meteorologists at Gotham University dismissed claims of a freak weather event, noting that the cold pockets align closely with private cryogenic equipment shipments consigned to former GothCorp researcher Dr. Victor Fries—whose whereabouts have been unknown since his laboratory was liquidated two years ago.`
+      },
+      {
+        id: 'wire-bristol-cat',
+        issue: 'Special Wire',
+        section: 'Metro',
+        isBanner: false,
+        bannerText: '',
+        headline: 'PHANTOM BURGLAR STRIKES BRISTOL PENTHOUSES DURING BLACKOUT; ONLY ‘BLOOD MONEY’ ARTIFACTS TARGETED',
+        subheadline: 'High-wire thief bypasses biometric vaults in fleeing elite mansions, leaving behind clawed calling cards and stolen offshore ledgers.',
+        byline: 'By Summer Gleeson | Business & Civic Affairs',
+        dateline: 'BRISTOL TOWNSHIP — MARCH 22, 2025',
+        summary: 'While GCPD tactical units were pinned down at the harbor, an acrobatic cat burglar looted three vacant Bristol estates—ignoring cash and taking only items tied to J.K. Holdings.',
+        body: `BRISTOL TOWNSHIP — Even as Gotham’s wealthiest dynasties quietly liquidate their estates and relocate abroad, an elusive high-wire thief is ensuring they don't leave with their secrets intact.
+
+Between midnight and 4:00 AM during Friday’s harbor siege, biometric vault alarms were bypassed at three luxury residences in Bristol Township—including the fortified penthouse of disgraced hedge-fund manager Arthur Reeves and the vacant estate of former Janus Cosmetics board chair Julian Day.
+
+Curiously, detectives assigned to the burglaries report that stacks of bearer bonds, gold bullion, and insured fine art were left untouched. Instead, the intruder—who entered via six-story skylights using military-grade grapple lines and left parallel claw marks scored across reinforced glass—stole only encrypted hard drives, private safety-deposit keys, and rare historical artifacts purchased through J.K. Holdings auctions.
+
+"Whoever pulled these jobs moves like an Olympic gymnast and knows security architecture better than the firms that installed it," one Bristol precinct detective told The Globe. "They didn't rob those mansions for spending money—they were auditing them."`
+      },
+      {
+        id: 'wire-ghost-mechanic',
+        issue: 'Special Wire',
+        section: 'Investigative',
+        isBanner: false,
+        bannerText: '',
+        headline: 'TASK FORCE ZEROES IN ON ‘GHOST MECHANIC’ BEHIND BATMAN’S 30-TON AMPHIBIOUS WAR RIG',
+        subheadline: 'Federal metallurgists trace reinforced alloy plating recovered at Tricorner Island to decommissioned municipal bridge girders and DPW scrap yards.',
+        byline: 'By Vicki Vale | Senior Metro Correspondent',
+        dateline: 'GOTHAM CITY — MARCH 22, 2025',
+        summary: 'As Mayor Gordon recovers, a joint GCPD-FBI forensic team believes the Batman is either a trained civil engineer or backed by an inside network inside Gotham’s public works.',
+        body: `GOTHAM CITY — While citizens across all five boroughs celebrate the downfall of Roman Sionis, a quiet, high-level forensic investigation inside the GCPD’s Major Crimes Unit is closing in on a central mystery: who built the Batman’s hardware?
+
+Metallurgical analysis of scorched armor fragments and heavy winch cabling recovered from the hull of the Janus Sovereign—combined with tire-tread casts from the Gotham Aquarium seawall breach—has led federal engineers to a startling conclusion. Unlike military prototypes or black-market mercenary gear, the vigilante’s thirty-ton vehicle was custom-fabricated out of salvaged Gotham municipal infrastructure.
+
+"The chassis reinforcement beams are cut from decommissioned 1970s Gotham Bridge girders," said one forensic engineer familiar with the task force’s findings. "The hydraulic suspension pistons are modified heavy-duty sewer-boring jacks, and the amphibious flotation pontoons used on the harbor raid were repurposed from municipal flood-control barges."
+
+Investigators have subpoenaed inventory logs from six Department of Public Works storage yards across South Gotham and Park Row—the same facilities flagged earlier this month during an internal Comptroller audit. Despite the tightening dragnet, precinct sources admit morale for hunting the vigilante has evaporated since he saved Mayor Gordon’s life outside the 4th Precinct.`
+      },
+      {
+        id: 'wire-botanical-spores',
+        issue: 'Special Wire',
+        section: 'Investigative',
+        isBanner: false,
+        bannerText: '',
+        headline: 'STRANGE BIOLUMINESCENT FLORA DISCOVERED IN ABANDONED SUBWAY TUNNELS BENEATH ROBINSON PARK',
+        subheadline: 'Transit track walkers report fast-growing crimson vines thriving in pitch darkness near the exact utility vaults bought by Black Mask LLCs.',
+        byline: 'By Alexander Knox | Neighborhoods Reporter',
+        dateline: 'MIDTOWN GOTHAM — MARCH 22, 2025',
+        summary: 'MTA maintenance crews sealing off condemned transit tunnels beneath Robinson Park encountered mutated, oxygen-rich plant growths matching Ark M botanical manifests.',
+        body: `MIDTOWN GOTHAM — Maintenance crews inspecting condemned subway tunnels beneath Robinson Park yesterday morning halted work after discovering thick, bioluminescent crimson vines erupting through reinforced concrete walls sixty feet below street level.
+
+According to an internal Transit Authority safety bulletin obtained by The Globe, air samples collected inside the sealed tunnel registered abnormally high oxygen concentrations alongside trace airborne pollen that caused immediate dizziness in two track inspectors.
+
+Botanists at Gotham Botanical Gardens noted that the growth rate of the subterranean specimens—capable of splitting four-inch iron conduit overnight without sunlight—bears an uncanny resemblance to experimental mutagenic fertilizers listed under consignee "P. Isley" in leaked Pale Horse Maritime cargo logs.`
+      },
+      {
+        id: 'wire-blotter-santaprisca',
+        issue: 'Special Wire',
+        section: 'Police Blotter',
+        isBanner: false,
+        bannerText: '',
+        headline: 'Harbor Customs Intercepts Unmarked Santa Prisca Freight; Crime Alley Coach Warns Youth Away from Underground Fight Rings',
+        subheadline: 'DEA & Coast Guard bulletins note experimental green neuro-steroid shipments at Pier 7.',
+        byline: 'By GCPD Public Information Wire',
+        dateline: 'GOTHAM PORT — MARCH 22, 2025',
+        summary: 'Coast Guard inspectors seized unmarked crates of experimental neuro-steroids originating from Santa Prisca while Park Row gym owner Waylon Jones warns teens away from Narrows blood-sport circuits.',
+        body: `Coast Guard port inspectors at Pier 7 seized three unmarked diplomatic crates originating from the Caribbean island nation of Santa Prisca early Tuesday, containing high-pressure pneumatic injectors and an unidentified green-luminescent neuro-steroid compound currently under analysis by federal biochemists. Meanwhile, Crime Alley boxing coach Waylon Jones issued a public warning to neighborhood youth to steer clear of illegal, high-stakes underground fight clubs recruiting heavyweight fighters in the Narrows.`
       }
     ];
 
@@ -954,94 +1081,80 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
     let articles = [];
     let activeIssue = 'All Editions';
     let activeSection = 'All Sections';
-    let searchTerm = '';
-    let activeBannerArticleId = null;
-    let pendingUploadImage = null; // { base64Content, dataUrl, fileName }
+    let searchQuery = '';
+    let currentLeadStoryId = null;
 
+    // Pending image upload state inside Editor modal
+    let pendingUploadDataUrl = null;
+    let pendingUploadFilename = '';
+
+    // =========================================================================
+    // INITIALIZATION & DATA LOADING (GitHub Raw -> Relative JSON -> Local)
+    // =========================================================================
     async function initializeArticles() {
-      // Load cached articles immediately if available, otherwise fall back to DEFAULT_ARTICLES
+      const rawUrl = `https://raw.githubusercontent.com/${DEFAULT_GITHUB_CONFIG.owner}/${DEFAULT_GITHUB_CONFIG.repo}/${DEFAULT_GITHUB_CONFIG.branch}/articles.json?t=${Date.now()}`;
+      const localJsonUrl = `./articles.json?t=${Date.now()}`;
+
+      for (const url of [localJsonUrl, rawUrl]) {
+        try {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (response.ok) {
+            const remoteArticles = await response.json();
+            if (Array.isArray(remoteArticles) && remoteArticles.length > 0) {
+              articles = remoteArticles;
+              localStorage.setItem(STORAGE_ARTICLES_KEY, JSON.stringify(articles));
+              return;
+            }
+          }
+        } catch (err) {
+          // Fall through cleanly if offline or articles.json hasn't been created yet
+        }
+      }
+
       try {
         const cached = localStorage.getItem(STORAGE_ARTICLES_KEY);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (Array.isArray(parsed) && parsed.length > 0) {
             articles = parsed;
+            return;
           }
         }
-      } catch (err) {
-        console.warn('Local cache read skipped:', err);
+      } catch (e) {
+        console.warn('Local cache reset:', e);
       }
 
-      if (!articles || articles.length === 0) {
-        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-      }
-
-      // Fetch live articles.json (relative path first, then raw.githubusercontent.com fallback)
-      const session = getAuthSession() || DEFAULT_GITHUB_CONFIG;
-      const owner = session.owner || DEFAULT_GITHUB_CONFIG.owner;
-      const repo = session.repo || DEFAULT_GITHUB_CONFIG.repo;
-      const branch = session.branch || DEFAULT_GITHUB_CONFIG.branch;
-
-      const candidateUrls = [
-        `./articles.json?t=${Date.now()}`,
-        `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/articles.json?t=${Date.now()}`
-      ];
-
-      for (const url of candidateUrls) {
-        try {
-          const res = await fetch(url, { cache: 'no-store' });
-          if (res.ok) {
-            const liveJson = await res.json();
-            if (Array.isArray(liveJson) && liveJson.length > 0) {
-              articles = liveJson;
-              saveArticlesToLocal();
-              renderAll();
-              break;
-            }
-          }
-        } catch (err) {
-          // Continue to next source or retain built-in seed data
-        }
-      }
+      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      localStorage.setItem(STORAGE_ARTICLES_KEY, JSON.stringify(articles));
     }
 
-    function saveArticlesToLocal() {
-      try {
-        localStorage.setItem(STORAGE_ARTICLES_KEY, JSON.stringify(articles));
-      } catch (err) {
-        console.warn('Local storage write skipped:', err);
-      }
+    function saveArticlesLocally() {
+      localStorage.setItem(STORAGE_ARTICLES_KEY, JSON.stringify(articles));
     }
 
     // =========================================================================
-    // STAFF AUTHENTICATION & GITHUB API AUTO-PUBLISH
+    // STAFF AUTHENTICATION & ADMIN UI VISIBILITY
     // =========================================================================
-    function getAuthSession() {
+    function getStaffAuth() {
       try {
         const raw = localStorage.getItem(STORAGE_AUTH_KEY);
         return raw ? JSON.parse(raw) : null;
-      } catch (err) {
+      } catch {
         return null;
       }
     }
 
     function isNewsroomUnlocked() {
-      const session = getAuthSession();
-      return !!(session && (session.unlocked === true || (session.owner && session.repo && session.token)));
-    }
-
-    function hasGithubCredentials() {
-      const session = getAuthSession();
-      return !!(session && session.owner && session.repo && session.token);
+      const auth = getStaffAuth();
+      return Boolean(auth && auth.unlocked === true);
     }
 
     function syncAdminUIState() {
       const unlocked = isNewsroomUnlocked();
-      const session = getAuthSession();
-
+      const auth = getStaffAuth();
       const adminToolbar = document.getElementById('adminToolbar');
-      const adminStatusText = document.getElementById('adminStatusText');
-      const pushGithubBtn = document.getElementById('pushGithubBtn');
+      const statusText = document.getElementById('adminStatusText');
+      const pushBtn = document.getElementById('pushGithubBtn');
       const footerRestoreBtn = document.getElementById('footerRestoreBtn');
       const footerStaffBtn = document.getElementById('footerStaffBtn');
 
@@ -1050,14 +1163,13 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
         adminToolbar.classList.add('flex');
         footerRestoreBtn.classList.remove('hidden');
         footerStaffBtn.classList.remove('hidden');
-        footerStaffBtn.textContent = 'Newsroom Settings';
 
-        if (hasGithubCredentials()) {
-          adminStatusText.textContent = `Connected: ${session.owner}/${session.repo} (${session.branch || 'main'})`;
-          pushGithubBtn.classList.remove('hidden');
+        if (auth && auth.token) {
+          statusText.textContent = `Newsroom Active • GitHub Sync: ${auth.owner}/${auth.repo}`;
+          pushBtn.classList.remove('hidden');
         } else {
-          adminStatusText.textContent = 'Newsroom Unlocked (Local Preview Mode)';
-          pushGithubBtn.classList.add('hidden');
+          statusText.textContent = 'Newsroom Active • Local Preview Mode';
+          pushBtn.classList.add('hidden');
         }
       } else {
         adminToolbar.classList.add('hidden');
@@ -1068,36 +1180,39 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
     }
 
     function openStaffModal() {
-      const session = getAuthSession();
-      document.getElementById('ghOwnerInput').value = (session && session.owner) ? session.owner : DEFAULT_GITHUB_CONFIG.owner;
-      document.getElementById('ghRepoInput').value = (session && session.repo) ? session.repo : DEFAULT_GITHUB_CONFIG.repo;
-      document.getElementById('ghBranchInput').value = (session && session.branch) ? session.branch : DEFAULT_GITHUB_CONFIG.branch;
-      document.getElementById('ghTokenInput').value = (session && session.token) ? session.token : '';
-
+      const auth = getStaffAuth();
       const feedback = document.getElementById('staffAuthFeedback');
       feedback.classList.add('hidden');
+
+      document.getElementById('ghOwnerInput').value = (auth && auth.owner) ? auth.owner : DEFAULT_GITHUB_CONFIG.owner;
+      document.getElementById('ghRepoInput').value = (auth && auth.repo) ? auth.repo : DEFAULT_GITHUB_CONFIG.repo;
+      document.getElementById('ghBranchInput').value = (auth && auth.branch) ? auth.branch : DEFAULT_GITHUB_CONFIG.branch;
+      document.getElementById('ghTokenInput').value = (auth && auth.token) ? auth.token : '';
+
       document.getElementById('staffModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
     }
 
-    function closeStaffModal(e) {
-      if (e && e.target !== e.currentTarget) return;
+    function closeStaffModal(event) {
+      if (event && event.target !== event.currentTarget) return;
       document.getElementById('staffModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
     }
 
-    async function verifyAndUnlockNewsroom(e) {
-      e.preventDefault();
-      const owner = document.getElementById('ghOwnerInput').value.trim() || DEFAULT_GITHUB_CONFIG.owner;
-      const repo = document.getElementById('ghRepoInput').value.trim() || DEFAULT_GITHUB_CONFIG.repo;
-      const branch = document.getElementById('ghBranchInput').value.trim() || DEFAULT_GITHUB_CONFIG.branch;
+    async function verifyAndUnlockNewsroom(event) {
+      event.preventDefault();
+      const owner = document.getElementById('ghOwnerInput').value.trim();
+      const repo = document.getElementById('ghRepoInput').value.trim();
+      const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
       const token = document.getElementById('ghTokenInput').value.trim();
       const feedback = document.getElementById('staffAuthFeedback');
       const btn = document.getElementById('verifyUnlockBtn');
 
-      feedback.className = 'p-2.5 rounded text-xs font-semibold border border-ink/40 bg-newsprintDark text-ink block';
-      feedback.textContent = 'Verifying repository write access with GitHub API...';
       btn.disabled = true;
+      btn.textContent = 'Verifying Token...';
+      feedback.className = 'p-2.5 rounded text-xs font-semibold border border-ink/40 bg-newsprintDark text-ink';
+      feedback.textContent = `Checking write access to ${owner}/${repo}...`;
+      feedback.classList.remove('hidden');
 
       try {
         const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
@@ -1108,19 +1223,12 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
         });
 
         if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          feedback.className = 'p-2.5 rounded text-xs font-semibold border border-crimson bg-red-100 text-crimson block';
-          feedback.textContent = `Authentication failed (${res.status}): ${errData.message || 'Check username, repo, and token.'}`;
-          btn.disabled = false;
-          return;
+          throw new Error(`GitHub returned HTTP ${res.status}. Verify your token and repository permissions.`);
         }
 
         const repoData = await res.json();
-        if (!repoData.permissions || repoData.permissions.push !== true) {
-          feedback.className = 'p-2.5 rounded text-xs font-semibold border border-crimson bg-red-100 text-crimson block';
-          feedback.textContent = 'Token verified, but lacks Contents: Read & Write permission on this repository.';
-          btn.disabled = false;
-          return;
+        if (repoData.permissions && repoData.permissions.push === false) {
+          throw new Error('This token has read-only access. Enable "Contents: Read and write" in your Fine-Grained Token settings.');
         }
 
         localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({
@@ -1131,107 +1239,110 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
           token
         }));
 
-        btn.disabled = false;
         syncAdminUIState();
         renderAll();
         closeStaffModal();
-        showToast('GitHub Verified — Newsroom Unlocked!');
+        showToast(`Unlocked Newsroom (${owner}/${repo})`);
       } catch (err) {
-        feedback.className = 'p-2.5 rounded text-xs font-semibold border border-crimson bg-red-100 text-crimson block';
-        feedback.textContent = 'Network error reaching GitHub API. You can use "Unlock Local Preview Mode" to test offline.';
+        feedback.className = 'p-2.5 rounded text-xs font-semibold border border-red-700 bg-red-100 text-red-900';
+        feedback.textContent = err.message;
+      } finally {
         btn.disabled = false;
+        btn.textContent = 'Verify & Unlock Newsroom';
       }
     }
 
     function unlockLocalPreviewMode() {
-      const existing = getAuthSession() || {};
+      const owner = document.getElementById('ghOwnerInput').value.trim() || DEFAULT_GITHUB_CONFIG.owner;
+      const repo = document.getElementById('ghRepoInput').value.trim() || DEFAULT_GITHUB_CONFIG.repo;
+      const branch = document.getElementById('ghBranchInput').value.trim() || DEFAULT_GITHUB_CONFIG.branch;
+
       localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({
-        owner: existing.owner || DEFAULT_GITHUB_CONFIG.owner,
-        repo: existing.repo || DEFAULT_GITHUB_CONFIG.repo,
-        branch: existing.branch || DEFAULT_GITHUB_CONFIG.branch,
-        token: existing.token || '',
-        unlocked: true
+        unlocked: true,
+        owner,
+        repo,
+        branch,
+        token: ''
       }));
+
       syncAdminUIState();
       renderAll();
       closeStaffModal();
-      showToast('Local Preview Editor Mode Unlocked');
+      showToast('Local Preview Mode Unlocked');
     }
 
     function lockNewsroom() {
       localStorage.removeItem(STORAGE_AUTH_KEY);
-      document.getElementById('ghOwnerInput').value = DEFAULT_GITHUB_CONFIG.owner;
-      document.getElementById('ghRepoInput').value = DEFAULT_GITHUB_CONFIG.repo;
-      document.getElementById('ghBranchInput').value = DEFAULT_GITHUB_CONFIG.branch;
-      document.getElementById('ghTokenInput').value = '';
       syncAdminUIState();
       renderAll();
-      showToast('Newsroom Locked — Public Reader View');
+      showToast('Newsroom Locked — Public View Restored');
     }
 
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
+    // =========================================================================
+    // GITHUB API FILE & IMAGE COMMITS
+    // =========================================================================
+    async function commitFileToGithub(filePath, base64Content, commitMessage) {
+      const auth = getStaffAuth();
+      if (!auth || !auth.token) return false;
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(auth.owner)}/${encodeURIComponent(auth.repo)}/contents/${filePath}`;
+      let existingSha = null;
+
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(auth.branch || 'main')}`, {
+        headers: {
+          'Authorization': `Bearer ${auth.token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+
+      if (getRes.ok) {
+        const existingData = await getRes.json();
+        existingSha = existingData.sha;
       }
-      return btoa(bin);
+
+      const payload = {
+        message: commitMessage,
+        content: base64Content,
+        branch: auth.branch || 'main'
+      };
+      if (existingSha) payload.sha = existingSha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${auth.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!putRes.ok) {
+        const errBody = await putRes.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub commit failed (${putRes.status})`);
+      }
+
+      return true;
     }
 
     async function pushArticlesToGithub(manualTrigger = false) {
-      const session = getAuthSession();
-      if (!session || !session.owner || !session.repo || !session.token) {
+      const auth = getStaffAuth();
+      if (!auth || !auth.token) {
         if (manualTrigger) {
-          showToast('Add GitHub token in Newsroom Settings first');
+          showToast('Local Mode: Export JSON or add a GitHub Token');
         }
         return;
       }
 
-      const branch = session.branch || DEFAULT_GITHUB_CONFIG.branch;
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(session.repo)}/contents/articles.json`;
-
-      if (manualTrigger) showToast('Pushing articles.json to GitHub...');
-
       try {
-        let existingSha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-          headers: {
-            'Authorization': `Bearer ${session.token}`,
-            'Accept': 'application/vnd.github+json'
-          }
-        });
-        if (getRes.ok) {
-          const fileInfo = await getRes.json();
-          existingSha = fileInfo.sha;
-        }
-
-        const payload = {
-          message: `Update The Gotham Globe articles (${new Date().toLocaleDateString()})`,
-          content: utf8ToBase64(JSON.stringify(articles, null, 2)),
-          branch: branch
-        };
-        if (existingSha) {
-          payload.sha = existingSha;
-        }
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${session.token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (putRes.ok) {
-          showToast('Live Site Updated on GitHub Pages!');
-        } else {
-          const err = await putRes.json().catch(() => ({}));
-          showToast(`GitHub Sync Error (${putRes.status}): ${err.message || 'Failed'}`);
-        }
+        if (manualTrigger) showToast('Committing articles.json to GitHub...');
+        const jsonString = JSON.stringify(articles, null, 2);
+        const base64Utf8 = btoa(unescape(encodeURIComponent(jsonString)));
+        await commitFileToGithub('articles.json', base64Utf8, 'Update The Gotham Globe articles.json');
+        showToast('Published live to GitHub Pages!');
       } catch (err) {
-        showToast('Network error pushing articles.json to GitHub');
+        console.error(err);
+        showToast(`GitHub Sync Error: ${err.message}`);
       }
     }
 
@@ -1244,6 +1355,8 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
         if (a.issue) seen.add(a.issue);
       });
       const sorted = Array.from(seen).sort((a, b) => {
+        if (a === 'Special Wire') return 1;
+        if (b === 'Special Wire') return -1;
         const numA = parseInt(a.replace(/\D+/g, ''), 10);
         const numB = parseInt(b.replace(/\D+/g, ''), 10);
         if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
@@ -1255,10 +1368,10 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
     function renderFilterBars() {
       const issues = getDistinctIssues();
       const issueBar = document.getElementById('issueFilterBar');
-      issueBar.innerHTML = `<span class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mr-1">Editions:</span>` +
+      issueBar.innerHTML = `<span class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mr-1 shrink-0">Editions:</span>` +
         issues.map(iss => {
           const isActive = activeIssue === iss;
-          return `<button type="button" onclick="setIssueFilter('${escapeAttr(iss)}')" class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm cursor-pointer transition ${isActive ? 'bg-ink text-newsprint' : 'bg-newsprintDark/60 text-ink hover:bg-ink/15'}">${escapeHTML(iss)}</button>`;
+          return `<button type="button" onclick="setIssueFilter('${escapeAttr(iss)}')" class="shrink-0 font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm cursor-pointer transition ${isActive ? 'bg-ink text-newsprint' : 'bg-newsprintDark/60 text-ink hover:bg-ink/15'}">${escapeHTML(iss)}</button>`;
         }).join('');
 
       const sections = ['All Sections', 'Front Page', 'Crime & Courts', 'Metro', 'Investigative', 'Opinion', 'Police Blotter'];
@@ -1266,220 +1379,238 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
       sectionBar.innerHTML = `<span class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mr-1 shrink-0">Sections:</span>` +
         sections.map(sec => {
           const isActive = activeSection === sec;
-          return `<button type="button" onclick="setSectionFilter('${escapeAttr(sec)}')" class="shrink-0 font-sans text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 sm:py-0.5 rounded-full cursor-pointer transition ${isActive ? 'bg-crimson text-white' : 'text-inkMuted hover:text-ink hover:bg-newsprintDark'}">${escapeHTML(sec)}</button>`;
+          return `<button type="button" onclick="setSectionFilter('${escapeAttr(sec)}')" class="shrink-0 font-sans text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm cursor-pointer transition ${isActive ? 'bg-crimson text-white' : 'text-inkMuted hover:text-ink hover:bg-newsprintDark/70'}">${escapeHTML(sec)}</button>`;
         }).join('');
+    }
+
+    function getFilteredArticles() {
+      return articles.filter(article => {
+        const matchesIssue = activeIssue === 'All Editions' || article.issue === activeIssue;
+        const matchesSection = activeSection === 'All Sections' || article.section === activeSection;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q ||
+          (article.headline && article.headline.toLowerCase().includes(q)) ||
+          (article.subheadline && article.subheadline.toLowerCase().includes(q)) ||
+          (article.byline && article.byline.toLowerCase().includes(q)) ||
+          (article.summary && article.summary.toLowerCase().includes(q)) ||
+          (article.body && article.body.toLowerCase().includes(q));
+        return matchesIssue && matchesSection && matchesQuery;
+      });
+    }
+
+    function renderArticlePhotoHTML(article, maxHeightClass = 'max-h-80') {
+      if (!article.imageUrl || !article.imageUrl.trim()) return '';
+      const captionHTML = article.imageCaption && article.imageCaption.trim()
+        ? `<figcaption class="font-body italic text-xs text-inkMuted mt-1.5 px-1 leading-snug">${escapeHTML(article.imageCaption)}</figcaption>`
+        : '';
+      return `
+        <figure class="my-3.5 border border-ink bg-newsprintDark/50 p-1.5">
+          <img src="${escapeAttr(article.imageUrl)}" alt="${escapeAttr(article.headline)}" onerror="this.closest('figure').style.display='none'" class="newspaper-photo w-full ${maxHeightClass} object-cover border border-ink/30" />
+          ${captionHTML}
+        </figure>
+      `;
+    }
+
+    function renderAdminButtonsHTML(articleId) {
+      if (!isNewsroomUnlocked()) return '';
+      return `
+        <span class="inline-flex items-center gap-1.5 ml-2">
+          <button type="button" onclick="event.stopPropagation(); openEditorModal('${escapeAttr(articleId)}')" class="font-sans text-[10px] font-bold uppercase px-2 py-0.5 border border-ink rounded bg-white/80 hover:bg-ink hover:text-newsprint transition cursor-pointer">Edit</button>
+          <button type="button" onclick="event.stopPropagation(); deleteArticleById('${escapeAttr(articleId)}')" class="font-sans text-[10px] font-bold uppercase px-2 py-0.5 border border-crimson text-crimson rounded bg-white/80 hover:bg-crimson hover:text-white transition cursor-pointer">Delete</button>
+        </span>
+      `;
     }
 
     function renderAll() {
       renderFilterBars();
+      const filtered = getFilteredArticles();
+      const unlocked = isNewsroomUnlocked();
 
-      const filtered = articles.filter(art => {
-        const matchIssue = activeIssue === 'All Editions' || art.issue === activeIssue;
-        const matchSection = activeSection === 'All Sections' || art.section === activeSection;
-        const q = searchTerm.trim().toLowerCase();
-        const matchQuery = !q ||
-          (art.headline && art.headline.toLowerCase().includes(q)) ||
-          (art.subheadline && art.subheadline.toLowerCase().includes(q)) ||
-          (art.byline && art.byline.toLowerCase().includes(q)) ||
-          (art.body && art.body.toLowerCase().includes(q));
-        return matchIssue && matchSection && matchQuery;
-      });
+      // Update Dateline & Masthead Banner
+      const issueTag = document.getElementById('mastheadIssueTag');
+      const datelineCount = document.getElementById('datelineCount');
+      const bannerEl = document.getElementById('bannerHeadlineText');
+
+      issueTag.textContent = activeIssue === 'All Editions' ? 'COMPLETE ARCHIVE' : activeIssue.toUpperCase();
+      datelineCount.textContent = `SHOWING ${filtered.length} ${filtered.length === 1 ? 'REPORT' : 'REPORTS'}`;
 
       const bannerCandidate =
         filtered.find(a => a.isBanner) ||
-        articles.find(a => (activeIssue === 'All Editions' || a.issue === activeIssue) && a.isBanner) ||
+        filtered.find(a => a.section === 'Front Page') ||
         filtered[0] ||
         articles[0];
 
-      const bannerEl = document.getElementById('bannerHeadlineText');
       if (bannerCandidate) {
-        activeBannerArticleId = bannerCandidate.id;
-        bannerEl.textContent = bannerCandidate.bannerText || bannerCandidate.headline;
-      } else {
-        activeBannerArticleId = null;
-        bannerEl.textContent = 'THE GOTHAM GLOBE ARCHIVE';
+        currentLeadStoryId = bannerCandidate.id;
+        bannerEl.textContent = (bannerCandidate.bannerText && bannerCandidate.bannerText.trim())
+          ? bannerCandidate.bannerText
+          : bannerCandidate.headline;
       }
-
-      document.getElementById('mastheadIssueTag').textContent =
-        activeIssue === 'All Editions' ? 'ALL ISSUES' : activeIssue.toUpperCase();
-      document.getElementById('datelineCount').textContent =
-        `${filtered.length} ${filtered.length === 1 ? 'REPORT' : 'REPORTS'} IN EDITION`;
-      if (bannerCandidate && bannerCandidate.dateline) {
-        document.getElementById('datelineCenter').textContent = bannerCandidate.dateline;
-      }
-
-      const blotterItems = filtered.filter(a => a.section === 'Police Blotter');
-      const editorialItems = filtered.filter(a => a.section !== 'Police Blotter');
-      const canEdit = isNewsroomUnlocked();
 
       const leadContainer = document.getElementById('leadStoryContainer');
       const secondaryGrid = document.getElementById('secondaryStoriesGrid');
       const sidebarContainer = document.getElementById('sidebarStoriesContainer');
       const blotterList = document.getElementById('blotterList');
 
-      if (editorialItems.length === 0) {
-        leadContainer.innerHTML = `<div class="py-10 text-center font-body italic text-inkMuted">No articles match your selected edition or search filter.</div>`;
-        secondaryGrid.innerHTML = '';
-        sidebarContainer.innerHTML = '';
-      } else {
-        const leadStory = editorialItems.find(a => a.id === activeBannerArticleId) || editorialItems[0];
-        const remaining = editorialItems.filter(a => a.id !== leadStory.id);
-
-        const sidebarStories = [];
-        const secondaryStories = [];
-        remaining.forEach(item => {
-          if ((item.section === 'Opinion' || item.section === 'Crime & Courts' || item.section === 'Investigative') && sidebarStories.length < 3) {
-            sidebarStories.push(item);
-          } else {
-            secondaryStories.push(item);
-          }
-        });
-
-        const leadParas = (leadStory.body || '').split(/\n\s*\n/).filter(Boolean);
-        const leadPhotoHTML = leadStory.imageUrl ? `
-          <figure class="my-4 border border-ink bg-newsprintDark/55 p-2">
-            <img src="${escapeAttr(leadStory.imageUrl)}" alt="${escapeAttr(leadStory.headline)}" onerror="this.closest('figure').style.display='none'" class="newspaper-photo w-full max-h-[24rem] sm:max-h-[28rem] object-cover border border-ink/40" />
-            ${leadStory.imageCaption ? `<figcaption class="font-body italic text-xs text-inkMuted mt-1.5 px-1 leading-snug">${escapeHTML(leadStory.imageCaption)}</figcaption>` : ''}
-          </figure>
-        ` : '';
-
+      if (filtered.length === 0) {
         leadContainer.innerHTML = `
-          <div class="flex items-center justify-between gap-2 font-oswald text-xs font-bold uppercase tracking-widest text-crimson mb-1.5">
-            <div class="flex items-center gap-2">
-              <span class="bg-ink text-newsprint px-2 py-0.5 text-[11px]">${escapeHTML(leadStory.issue)}</span>
-              <span>${escapeHTML(leadStory.section)}</span>
-            </div>
-            ${canEdit ? `
-              <div class="flex items-center gap-2 font-sans text-[11px]">
-                <button type="button" onclick="openEditorModal('${escapeAttr(leadStory.id)}')" class="underline text-ink hover:text-crimson cursor-pointer">Edit</button>
-                <button type="button" onclick="deleteArticleById('${escapeAttr(leadStory.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
-              </div>
-            ` : ''}
-          </div>
-          <h3 onclick="openReaderModal('${escapeAttr(leadStory.id)}')" class="font-headline font-black text-2xl sm:text-4xl leading-[1.08] text-ink hover:text-crimson transition cursor-pointer mb-2">
-            ${escapeHTML(leadStory.headline)}
-          </h3>
-          ${leadStory.subheadline ? `<p class="font-body italic text-base sm:text-lg text-inkMuted mb-3 leading-snug">${escapeHTML(leadStory.subheadline)}</p>` : ''}
-          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-inkMuted mb-4 flex flex-wrap items-center justify-between gap-2 border-y border-ink/25 py-1.5">
-            <span class="text-ink">${escapeHTML(leadStory.byline)}</span>
-            <span>${escapeHTML(leadStory.dateline || '')}</span>
-          </div>
-          ${leadPhotoHTML}
-          <div class="font-body text-base sm:text-[17px] leading-[1.65] text-ink space-y-3.5">
-            ${leadParas.slice(0, 3).map((p, idx) => `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`).join('')}
-          </div>
-          <div class="mt-4 pt-2">
-            <button type="button" onclick="openReaderModal('${escapeAttr(leadStory.id)}')" class="font-oswald text-xs font-bold uppercase tracking-wider text-ink border-b-2 border-ink hover:text-crimson hover:border-crimson transition cursor-pointer pb-0.5">
-              Read Full Story &rarr;
-            </button>
+          <div class="py-10 text-center">
+            <h3 class="font-headline font-bold text-2xl mb-2">No Dispatches Found</h3>
+            <p class="font-body text-sm text-inkMuted mb-4">No articles match your current edition, section, or search filter.</p>
+            <button type="button" onclick="resetFilters()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-4 py-2 rounded cursor-pointer">Reset Filters</button>
           </div>
         `;
-
-        secondaryGrid.innerHTML = secondaryStories.map(story => {
-          const cardPhotoHTML = story.imageUrl ? `
-            <figure class="my-2.5 border border-ink/70 bg-newsprintDark/50 p-1.5">
-              <img src="${escapeAttr(story.imageUrl)}" alt="${escapeAttr(story.headline)}" onerror="this.closest('figure').style.display='none'" class="newspaper-photo w-full h-44 sm:h-48 object-cover border border-ink/30" />
-              ${story.imageCaption ? `<figcaption class="font-body italic text-[11px] text-inkMuted mt-1 px-0.5 leading-tight">${escapeHTML(story.imageCaption)}</figcaption>` : ''}
-            </figure>
-          ` : '';
-
-          return `
-            <article class="border-b border-ink/35 pb-5 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between font-oswald text-[11px] font-bold uppercase tracking-widest text-crimson mb-1">
-                  <span>${escapeHTML(story.issue)} • ${escapeHTML(story.section)}</span>
-                  ${canEdit ? `
-                    <span class="font-sans text-[10px] space-x-2">
-                      <button type="button" onclick="openEditorModal('${escapeAttr(story.id)}')" class="underline text-ink hover:text-crimson cursor-pointer">Edit</button>
-                      <button type="button" onclick="deleteArticleById('${escapeAttr(story.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
-                    </span>
-                  ` : ''}
-                </div>
-                <h4 onclick="openReaderModal('${escapeAttr(story.id)}')" class="font-headline font-bold text-xl leading-snug text-ink hover:text-crimson transition cursor-pointer mb-1.5">
-                  ${escapeHTML(story.headline)}
-                </h4>
-                <div class="font-sans text-[11px] font-semibold text-inkMuted mb-2 border-b border-ink/20 pb-1.5">
-                  ${escapeHTML(story.byline)}
-                </div>
-                ${cardPhotoHTML}
-                <p class="font-body text-[15px] leading-relaxed text-ink/90">
-                  ${escapeHTML(story.summary || (story.body || '').split(/\n\s*\n/)[0] || '')}
-                </p>
-              </div>
-              <div class="mt-3">
-                <button type="button" onclick="openReaderModal('${escapeAttr(story.id)}')" class="font-oswald text-xs font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
-                  Read Full Story &rarr;
-                </button>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        sidebarContainer.innerHTML = sidebarStories.map(story => {
-          const isOpinion = story.section === 'Opinion';
-          const sidePhotoHTML = story.imageUrl ? `
-            <figure class="my-2 border border-ink/60 bg-newsprint p-1">
-              <img src="${escapeAttr(story.imageUrl)}" alt="${escapeAttr(story.headline)}" onerror="this.closest('figure').style.display='none'" class="newspaper-photo w-full h-36 object-cover" />
-              ${story.imageCaption ? `<figcaption class="font-body italic text-[10px] text-inkMuted mt-1 leading-tight">${escapeHTML(story.imageCaption)}</figcaption>` : ''}
-            </figure>
-          ` : '';
-
-          return `
-            <article class="${isOpinion ? 'border-y-2 border-ink py-4 px-3.5 bg-newsprintDark/35' : 'border-b border-ink/35 pb-4'}">
-              <div class="flex items-center justify-between font-oswald text-[11px] font-bold uppercase tracking-widest ${isOpinion ? 'text-ink' : 'text-crimson'} mb-1">
-                <span>${escapeHTML(story.issue)} • ${escapeHTML(story.section)}</span>
-                ${canEdit ? `
-                  <span class="font-sans text-[10px] space-x-2">
-                    <button type="button" onclick="openEditorModal('${escapeAttr(story.id)}')" class="underline text-ink hover:text-crimson cursor-pointer">Edit</button>
-                    <button type="button" onclick="deleteArticleById('${escapeAttr(story.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
-                  </span>
-                ` : ''}
-              </div>
-              <h4 onclick="openReaderModal('${escapeAttr(story.id)}')" class="font-headline font-bold text-lg leading-tight text-ink hover:text-crimson transition cursor-pointer mb-1.5 ${isOpinion ? 'italic' : ''}">
-                ${escapeHTML(story.headline)}
-              </h4>
-              <div class="font-sans text-[11px] text-inkMuted mb-2 border-b border-ink/20 pb-1">
-                ${escapeHTML(story.byline)}
-              </div>
-              ${sidePhotoHTML}
-              <p class="font-body text-sm leading-relaxed text-ink/90">
-                ${escapeHTML(story.summary || (story.body || '').split(/\n\s*\n/)[0] || '')}
-              </p>
-              <button type="button" onclick="openReaderModal('${escapeAttr(story.id)}')" class="mt-2 font-oswald text-xs font-bold uppercase tracking-wider text-ink hover:text-crimson cursor-pointer">
-                Read Full Story &rarr;
-              </button>
-            </article>
-          `;
-        }).join('');
+        secondaryGrid.innerHTML = '';
+        sidebarContainer.innerHTML = '';
+        blotterList.innerHTML = `<li class="font-body text-xs italic text-inkMuted">No police wire dispatches in this filter.</li>`;
+        return;
       }
 
-      if (blotterItems.length === 0) {
-        blotterList.innerHTML = `<li class="italic text-inkMuted text-xs">No active GCPD wire bulletins for this filter.</li>`;
+      // Separate Blotter items from main editorial stories
+      const blotterItems = filtered.filter(a => a.section === 'Police Blotter');
+      const editorialItems = filtered.filter(a => a.section !== 'Police Blotter');
+
+      // Pick Lead Story
+      const leadStory =
+        editorialItems.find(a => a.isBanner) ||
+        editorialItems.find(a => a.section === 'Front Page') ||
+        editorialItems[0] ||
+        filtered[0];
+
+      currentLeadStoryId = leadStory.id;
+
+      // Render Lead Story
+      leadContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 font-oswald text-xs font-bold uppercase tracking-widest">
+            <span class="bg-ink text-newsprint px-2 py-0.5">${escapeHTML(leadStory.issue)}</span>
+            <span class="text-crimson">${escapeHTML(leadStory.section)}</span>
+          </div>
+          <div>${renderAdminButtonsHTML(leadStory.id)}</div>
+        </div>
+
+        <h2 onclick="openReaderModal('${escapeAttr(leadStory.id)}')" class="font-headline font-black text-3xl sm:text-4xl leading-tight text-ink hover:text-crimson transition-colors cursor-pointer mb-2">
+          ${escapeHTML(leadStory.headline)}
+        </h2>
+
+        ${leadStory.subheadline ? `<p class="font-body italic text-base sm:text-lg text-inkMuted leading-snug mb-3">${escapeHTML(leadStory.subheadline)}</p>` : ''}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-y border-ink/30 py-1.5 mb-3 font-sans text-xs text-inkMuted">
+          <span class="font-bold text-ink">${escapeHTML(leadStory.byline)}</span>
+          <span>${escapeHTML(leadStory.dateline)}</span>
+        </div>
+
+        ${renderArticlePhotoHTML(leadStory, 'max-h-96')}
+
+        <p class="drop-cap font-body text-base leading-relaxed text-ink mb-4">
+          ${escapeHTML(leadStory.summary)}
+        </p>
+
+        <button type="button" onclick="openReaderModal('${escapeAttr(leadStory.id)}')" class="font-oswald text-xs font-bold uppercase tracking-widest text-crimson hover:text-ink underline cursor-pointer">
+          Read Complete Front-Page Dispatch →
+        </button>
+      `;
+
+      // Remaining editorial items split into Secondary Grid (Metro / Crime & Courts / Front Page) & Sidebar (Investigative / Opinion)
+      const remaining = editorialItems.filter(a => a.id !== leadStory.id);
+      const sidebarStories = remaining.filter(a => a.section === 'Opinion' || a.section === 'Investigative');
+      const secondaryStories = remaining.filter(a => a.section !== 'Opinion' && a.section !== 'Investigative');
+
+      // Render Secondary Stories
+      if (secondaryStories.length === 0) {
+        secondaryGrid.innerHTML = '';
       } else {
-        blotterList.innerHTML = blotterItems.map(item => `
-          <li class="pt-2.5 first:pt-0">
-            <div class="flex items-center justify-between font-oswald text-[10px] font-bold uppercase tracking-wider text-crimson mb-0.5">
-              <span>${escapeHTML(item.issue)}</span>
-              ${canEdit ? `
-                <span class="font-sans text-[10px] space-x-2">
-                  <button type="button" onclick="openEditorModal('${escapeAttr(item.id)}')" class="underline text-ink cursor-pointer">Edit</button>
-                  <button type="button" onclick="deleteArticleById('${escapeAttr(item.id)}')" class="underline text-crimson cursor-pointer">Delete</button>
-                </span>
-              ` : ''}
+        secondaryGrid.innerHTML = secondaryStories.map(art => `
+          <article class="border-b border-ink/30 pb-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="font-oswald text-[11px] font-bold uppercase tracking-wider text-crimson">
+                  <span>${escapeHTML(art.issue)}</span> • <span>${escapeHTML(art.section)}</span>
+                </div>
+                <div>${renderAdminButtonsHTML(art.id)}</div>
+              </div>
+
+              <h3 onclick="openReaderModal('${escapeAttr(art.id)}')" class="font-headline font-bold text-xl leading-snug text-ink hover:text-crimson transition-colors cursor-pointer mb-1.5">
+                ${escapeHTML(art.headline)}
+              </h3>
+
+              <div class="font-sans text-[11px] text-inkMuted border-y border-ink/20 py-1 mb-2">
+                <span class="font-semibold text-ink">${escapeHTML(art.byline)}</span>
+              </div>
+
+              ${renderArticlePhotoHTML(art, 'max-h-52')}
+
+              <p class="font-body text-sm leading-relaxed text-ink/90 mb-3">
+                ${escapeHTML(art.summary)}
+              </p>
             </div>
-            <div onclick="openReaderModal('${escapeAttr(item.id)}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-0.5">
-              ${escapeHTML(item.headline)}
+
+            <div>
+              <button type="button" onclick="openReaderModal('${escapeAttr(art.id)}')" class="font-oswald text-[11px] font-bold uppercase tracking-wider text-ink hover:text-crimson underline cursor-pointer">
+                Continue Reading →
+              </button>
             </div>
-            <p class="text-ink/85 text-[13px] leading-snug">
-              ${escapeHTML(item.summary || item.body)}
-            </p>
-          </li>
+          </article>
         `).join('');
       }
+
+      // Render Sidebar Stories (Investigative & Editorial Opinion)
+      if (sidebarStories.length === 0) {
+        sidebarContainer.innerHTML = '';
+      } else {
+        sidebarContainer.innerHTML = sidebarStories.map(art => `
+          <article class="border-2 border-ink/80 bg-newsprintDark/30 p-4">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-oswald text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 ${art.section === 'Opinion' ? 'bg-crimson text-white' : 'bg-ink text-newsprint'}">
+                ${escapeHTML(art.issue)} • ${escapeHTML(art.section)}
+              </span>
+              <div>${renderAdminButtonsHTML(art.id)}</div>
+            </div>
+
+            <h3 onclick="openReaderModal('${escapeAttr(art.id)}')" class="font-headline font-bold text-lg leading-snug text-ink hover:text-crimson transition-colors cursor-pointer mb-1.5">
+              ${escapeHTML(art.headline)}
+            </h3>
+
+            <div class="font-sans text-[11px] text-inkMuted mb-2">
+              ${escapeHTML(art.byline)}
+            </div>
+
+            ${renderArticlePhotoHTML(art, 'max-h-44')}
+
+            <p class="font-body text-sm leading-relaxed text-ink/90 mb-2.5">
+              ${escapeHTML(art.summary)}
+            </p>
+
+            <button type="button" onclick="openReaderModal('${escapeAttr(art.id)}')" class="font-oswald text-[11px] font-bold uppercase tracking-wider text-crimson hover:text-ink underline cursor-pointer">
+              Read Full Report →
+            </button>
+          </article>
+        `).join('');
+      }
+
+      // Render Police Blotter
+      const displayBlotter = blotterItems.length > 0
+        ? blotterItems
+        : articles.filter(a => a.section === 'Police Blotter').slice(0, 4);
+
+      blotterList.innerHTML = displayBlotter.map(b => `
+        <li class="pt-2.5 first:pt-0">
+          <div class="flex items-center justify-between gap-1 font-oswald text-[10px] font-bold uppercase tracking-wider text-crimson mb-0.5">
+            <span>${escapeHTML(b.issue)} • ${escapeHTML(b.dateline)}</span>
+            ${unlocked ? renderAdminButtonsHTML(b.id) : ''}
+          </div>
+          <div onclick="openReaderModal('${escapeAttr(b.id)}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-0.5">
+            ${escapeHTML(b.headline)}
+          </div>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            ${escapeHTML(b.body)}
+          </p>
+        </li>
+      `).join('');
     }
 
     // =========================================================================
-    // FILTERING & FULL-ARTICLE READER MODAL
+    // FILTER & SEARCH HANDLERS
     // =========================================================================
     function setIssueFilter(issue) {
       activeIssue = issue;
@@ -1492,69 +1623,80 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
     }
 
     function handleSearch(val) {
-      searchTerm = val;
+      searchQuery = val || '';
       renderAll();
     }
 
-    function resetFilters(e) {
-      if (e) e.preventDefault();
+    function resetFilters(event) {
+      if (event) event.preventDefault();
       activeIssue = 'All Editions';
       activeSection = 'All Sections';
-      searchTerm = '';
-      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
       renderAll();
     }
 
+    // =========================================================================
+    // FULL ARTICLE READER MODAL
+    // =========================================================================
     function openCurrentBannerStory() {
-      if (activeBannerArticleId) {
-        openReaderModal(activeBannerArticleId);
+      if (currentLeadStoryId) {
+        openReaderModal(currentLeadStoryId);
       }
     }
 
-    function openReaderModal(id) {
-      const art = articles.find(a => a.id === id);
-      if (!art) return;
+    function openReaderModal(articleId) {
+      const article = articles.find(a => a.id === articleId);
+      if (!article) return;
 
-      document.getElementById('readerIssueBadge').textContent = art.issue.toUpperCase();
-      document.getElementById('readerSectionBadge').textContent = art.section.toUpperCase();
-      document.getElementById('readerTitle').textContent = art.headline;
+      document.getElementById('readerIssueBadge').textContent = article.issue.toUpperCase();
+      document.getElementById('readerSectionBadge').textContent = article.section.toUpperCase();
+      document.getElementById('readerTitle').textContent = article.headline;
 
       const subEl = document.getElementById('readerSubheadline');
-      if (art.subheadline) {
-        subEl.textContent = art.subheadline;
+      if (article.subheadline && article.subheadline.trim()) {
+        subEl.textContent = article.subheadline;
         subEl.classList.remove('hidden');
       } else {
         subEl.classList.add('hidden');
       }
 
-      document.getElementById('readerByline').textContent = art.byline;
-      document.getElementById('readerDateline').textContent = art.dateline || '';
+      document.getElementById('readerByline').textContent = article.byline;
+      document.getElementById('readerDateline').textContent = article.dateline;
 
-      const readerFig = document.getElementById('readerImageFigure');
-      const readerImg = document.getElementById('readerImage');
-      const readerCap = document.getElementById('readerImageCaption');
-      if (art.imageUrl) {
-        readerImg.src = art.imageUrl;
-        readerImg.alt = art.headline;
-        readerCap.textContent = art.imageCaption || '';
-        readerCap.classList.toggle('hidden', !art.imageCaption);
-        readerFig.classList.remove('hidden');
+      // Optional Image Between Byline & Body
+      const imgFig = document.getElementById('readerImageFigure');
+      const imgEl = document.getElementById('readerImage');
+      const capEl = document.getElementById('readerImageCaption');
+
+      if (article.imageUrl && article.imageUrl.trim()) {
+        imgEl.src = article.imageUrl;
+        imgEl.alt = article.headline;
+        if (article.imageCaption && article.imageCaption.trim()) {
+          capEl.textContent = article.imageCaption;
+          capEl.classList.remove('hidden');
+        } else {
+          capEl.classList.add('hidden');
+        }
+        imgFig.classList.remove('hidden');
       } else {
-        readerImg.src = '';
-        readerFig.classList.add('hidden');
+        imgFig.classList.add('hidden');
       }
 
-      const paras = (art.body || '').split(/\n\s*\n/).filter(Boolean);
-      document.getElementById('readerBody').innerHTML = paras
-        .map((p, idx) => `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p)}</p>`)
-        .join('');
+      // Format paragraphs cleanly
+      const paragraphs = (article.body || '').split(/\n\s*\n/).filter(p => p.trim());
+      document.getElementById('readerBody').innerHTML = paragraphs.map((p, idx) =>
+        `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHTML(p.trim())}</p>`
+      ).join('');
 
+      // Show Edit button inside modal only if staff is authenticated
       const editBtn = document.getElementById('readerEditBtn');
       if (isNewsroomUnlocked()) {
         editBtn.classList.remove('hidden');
         editBtn.onclick = () => {
           closeReaderModal();
-          openEditorModal(art.id);
+          openEditorModal(article.id);
         };
       } else {
         editBtn.classList.add('hidden');
@@ -1564,14 +1706,14 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
       document.body.classList.add('overflow-hidden');
     }
 
-    function closeReaderModal(e) {
-      if (e && e.target !== e.currentTarget) return;
+    function closeReaderModal(event) {
+      if (event && event.target !== event.currentTarget) return;
       document.getElementById('readerModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
     }
 
     // =========================================================================
-    // NEWSROOM EDITOR MODAL (CREATE / EDIT / DELETE)
+    // NEWSROOM ARTICLE EDITOR & PHOTO COMPRESSION
     // =========================================================================
     function toggleBannerField(checked) {
       const wrap = document.getElementById('bannerFieldWrap');
@@ -1582,104 +1724,73 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
       }
     }
 
-    // Resize & compress uploaded image on client canvas for fast mobile uploads & GitHub commits
-    function handleImageFileSelect(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const img = new Image();
-        img.onload = function() {
-          const maxWidth = 1200;
-          let width = img.width;
-          let height = img.height;
-          if (width > maxWidth) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          const base64Only = compressedDataUrl.split(',')[1];
-          const safeSlug = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'photo';
-
-          pendingUploadImage = {
-            base64Content: base64Only,
-            dataUrl: compressedDataUrl,
-            fileName: `${Date.now()}-${safeSlug}.jpg`
-          };
-
-          document.getElementById('formImageUrl').value = `./images/${pendingUploadImage.fileName}`;
-          showEditorImagePreview(compressedDataUrl);
-        };
-        img.src = evt.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleImageUrlInput(val) {
-      pendingUploadImage = null;
-      const trimmed = val.trim();
-      if (trimmed) {
-        showEditorImagePreview(trimmed);
-      } else {
-        clearEditorPhoto();
-      }
-    }
-
-    function showEditorImagePreview(src) {
-      document.getElementById('editorImagePreview').src = src;
-      document.getElementById('editorImagePreviewWrap').classList.remove('hidden');
-      document.getElementById('clearPhotoBtn').classList.remove('hidden');
-    }
-
     function clearEditorPhoto() {
-      pendingUploadImage = null;
+      pendingUploadDataUrl = null;
+      pendingUploadFilename = '';
       document.getElementById('formImageFile').value = '';
       document.getElementById('formImageUrl').value = '';
       document.getElementById('formImageCaption').value = '';
-      document.getElementById('editorImagePreview').src = '';
       document.getElementById('editorImagePreviewWrap').classList.add('hidden');
       document.getElementById('clearPhotoBtn').classList.add('hidden');
     }
 
-    async function uploadImageToGithub(imageObj) {
-      const session = getAuthSession();
-      if (!session || !session.owner || !session.repo || !session.token) return null;
+    function handleImageUrlInput(url) {
+      const clean = (url || '').trim();
+      const previewWrap = document.getElementById('editorImagePreviewWrap');
+      const previewImg = document.getElementById('editorImagePreview');
+      const clearBtn = document.getElementById('clearPhotoBtn');
 
-      const branch = session.branch || DEFAULT_GITHUB_CONFIG.branch;
-      const repoPath = `images/${imageObj.fileName}`;
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(session.repo)}/contents/${repoPath}`;
-
-      try {
-        const res = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${session.token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: `Upload newspaper photo ${imageObj.fileName}`,
-            content: imageObj.base64Content,
-            branch: branch
-          })
-        });
-        if (res.ok) {
-          return `./${repoPath}`;
-        }
-      } catch (err) {
-        console.warn('Image upload to GitHub failed:', err);
+      if (clean) {
+        pendingUploadDataUrl = null;
+        pendingUploadFilename = '';
+        previewImg.src = clean;
+        previewWrap.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else if (!pendingUploadDataUrl) {
+        previewWrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
       }
-      return null;
     }
 
-    function openEditorModal(editId = null) {
+    function handleImageFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Resize large phone/desktop photos to max 1200px wide JPEG for fast loading & GitHub commits
+          const maxW = 1200;
+          let targetW = img.width;
+          let targetH = img.height;
+          if (targetW > maxW) {
+            targetH = Math.round((targetH * maxW) / targetW);
+            targetW = maxW;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          pendingUploadDataUrl = compressedDataUrl;
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/\.[^.]+$/, '') + '.jpg';
+          pendingUploadFilename = `${Date.now()}-${safeName}`;
+
+          document.getElementById('formImageUrl').value = '';
+          document.getElementById('editorImagePreview').src = compressedDataUrl;
+          document.getElementById('editorImagePreviewWrap').classList.remove('hidden');
+          document.getElementById('clearPhotoBtn').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openEditorModal(articleId = null) {
       if (!isNewsroomUnlocked()) {
         openStaffModal();
         return;
@@ -1688,40 +1799,46 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
       const form = document.getElementById('articleForm');
       form.reset();
       clearEditorPhoto();
-      document.getElementById('editArticleId').value = '';
-      toggleBannerField(false);
 
       const modalTitle = document.getElementById('editorModalTitle');
       const deleteBtn = document.getElementById('editorDeleteBtn');
+      document.getElementById('editArticleId').value = articleId || '';
+      toggleBannerField(false);
 
-      if (editId) {
-        const art = articles.find(a => a.id === editId);
-        if (art) {
-          modalTitle.textContent = 'Edit Newspaper Article';
-          document.getElementById('editArticleId').value = art.id;
-          document.getElementById('formIssue').value = art.issue;
-          document.getElementById('formSection').value = art.section;
-          document.getElementById('formHeadline').value = art.headline;
-          document.getElementById('formSubheadline').value = art.subheadline || '';
-          document.getElementById('formByline').value = art.byline;
-          document.getElementById('formDateline').value = art.dateline || '';
-          document.getElementById('formSummary').value = art.summary || '';
-          document.getElementById('formBody').value = art.body || '';
-          document.getElementById('formIsBanner').checked = !!art.isBanner;
-          document.getElementById('formBannerText').value = art.bannerText || '';
-          if (art.imageUrl) {
-            document.getElementById('formImageUrl').value = art.imageUrl;
-            document.getElementById('formImageCaption').value = art.imageCaption || '';
-            showEditorImagePreview(art.imageUrl);
-          }
-          toggleBannerField(!!art.isBanner);
-          deleteBtn.classList.remove('hidden');
+      if (articleId) {
+        const art = articles.find(a => a.id === articleId);
+        if (!art) return;
+        modalTitle.textContent = 'Edit Newspaper Article';
+        document.getElementById('formIssue').value = art.issue;
+        document.getElementById('formSection').value = art.section;
+        document.getElementById('formHeadline').value = art.headline;
+        document.getElementById('formSubheadline').value = art.subheadline || '';
+        document.getElementById('formByline').value = art.byline;
+        document.getElementById('formDateline').value = art.dateline;
+        document.getElementById('formIsBanner').checked = Boolean(art.isBanner);
+        document.getElementById('formBannerText').value = art.bannerText || '';
+        toggleBannerField(Boolean(art.isBanner));
+        document.getElementById('formSummary').value = art.summary;
+        document.getElementById('formBody').value = art.body;
+
+        if (art.imageUrl) {
+          document.getElementById('formImageUrl').value = art.imageUrl;
+          document.getElementById('editorImagePreview').src = art.imageUrl;
+          document.getElementById('editorImagePreviewWrap').classList.remove('hidden');
+          document.getElementById('clearPhotoBtn').classList.remove('hidden');
         }
+        if (art.imageCaption) {
+          document.getElementById('formImageCaption').value = art.imageCaption;
+        }
+
+        deleteBtn.classList.remove('hidden');
       } else {
         modalTitle.textContent = 'Post New Article';
-        document.getElementById('formIssue').value = activeIssue !== 'All Editions' ? activeIssue : 'Issue 7';
+        const defaultIssue = activeIssue !== 'All Editions' ? activeIssue : 'Issue 7';
+        const mappedDate = ISSUE_RELEASE_DATES[defaultIssue] || 'APRIL 9, 2025';
+        document.getElementById('formIssue').value = defaultIssue;
         document.getElementById('formByline').value = 'By Vicki Vale | Senior Metro Correspondent';
-        document.getElementById('formDateline').value = 'GOTHAM CITY — NOVEMBER 2026';
+        document.getElementById('formDateline').value = `GOTHAM CITY — ${mappedDate}`;
         deleteBtn.classList.add('hidden');
       }
 
@@ -1729,157 +1846,143 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
       document.body.classList.add('overflow-hidden');
     }
 
-    function closeEditorModal(e) {
-      if (e && e.target !== e.currentTarget) return;
+    function closeEditorModal(event) {
+      if (event && event.target !== event.currentTarget) return;
       document.getElementById('editorModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
     }
 
-    async function handleSaveArticle(e) {
-      e.preventDefault();
-      const editId = document.getElementById('editArticleId').value;
+    async function handleSaveArticle(event) {
+      event.preventDefault();
+      if (!isNewsroomUnlocked()) return;
+
+      const editId = document.getElementById('editArticleId').value.trim();
       const issue = document.getElementById('formIssue').value.trim();
       const section = document.getElementById('formSection').value;
       const headline = document.getElementById('formHeadline').value.trim();
       const subheadline = document.getElementById('formSubheadline').value.trim();
       const byline = document.getElementById('formByline').value.trim();
       const dateline = document.getElementById('formDateline').value.trim();
+      const isBanner = document.getElementById('formIsBanner').checked;
+      const bannerText = document.getElementById('formBannerText').value.trim();
       const summary = document.getElementById('formSummary').value.trim();
       const body = document.getElementById('formBody').value.trim();
-      const isBanner = document.getElementById('formIsBanner').checked;
-      const bannerText = document.getElementById('formBannerText').value.trim().toUpperCase();
-      let imageUrl = document.getElementById('formImageUrl').value.trim();
       const imageCaption = document.getElementById('formImageCaption').value.trim();
 
-      // If a local photo file was picked, upload to GitHub images/ folder (or keep compressed dataUrl in Local Preview Mode)
-      if (pendingUploadImage) {
-        if (hasGithubCredentials()) {
-          showToast('Uploading newspaper photo to GitHub...');
-          const uploadedPath = await uploadImageToGithub(pendingUploadImage);
-          imageUrl = uploadedPath || pendingUploadImage.dataUrl;
+      let finalImageUrl = document.getElementById('formImageUrl').value.trim();
+
+      // If a local image was uploaded, upload it to GitHub images/ folder (or keep dataURL in Local Preview Mode)
+      if (pendingUploadDataUrl) {
+        const auth = getStaffAuth();
+        if (auth && auth.token) {
+          try {
+            showToast('Uploading newspaper photo to GitHub...');
+            const base64Only = pendingUploadDataUrl.split(',')[1];
+            const repoImagePath = `images/${pendingUploadFilename}`;
+            await commitFileToGithub(repoImagePath, base64Only, `Add newspaper photo ${pendingUploadFilename}`);
+            finalImageUrl = `./${repoImagePath}`;
+          } catch (imgErr) {
+            showToast(`Photo upload warning: ${imgErr.message}`);
+            finalImageUrl = pendingUploadDataUrl;
+          }
         } else {
-          imageUrl = pendingUploadImage.dataUrl;
+          finalImageUrl = pendingUploadDataUrl;
         }
-        pendingUploadImage = null;
       }
 
+      // If this story is marked as the Giant Masthead Banner for its issue, clear any previous banner in that same issue
       if (isBanner) {
         articles.forEach(a => {
-          if (a.issue.toLowerCase() === issue.toLowerCase()) {
+          if (a.issue === issue && a.id !== editId) {
             a.isBanner = false;
           }
         });
       }
 
+      const articleRecord = {
+        id: editId || `art-${Date.now()}`,
+        issue,
+        section,
+        isBanner,
+        bannerText: isBanner ? (bannerText || headline.toUpperCase()) : '',
+        headline,
+        subheadline,
+        byline,
+        dateline,
+        imageUrl: finalImageUrl,
+        imageCaption,
+        summary,
+        body
+      };
+
       if (editId) {
         const idx = articles.findIndex(a => a.id === editId);
         if (idx !== -1) {
-          articles[idx] = {
-            ...articles[idx],
-            issue,
-            section,
-            headline,
-            subheadline,
-            byline,
-            dateline,
-            summary,
-            body,
-            imageUrl,
-            imageCaption: imageUrl ? imageCaption : '',
-            isBanner,
-            bannerText: isBanner ? (bannerText || headline.slice(0, 48).toUpperCase()) : ''
-          };
+          articles[idx] = articleRecord;
         }
-        showToast('Article Updated');
       } else {
-        const newArt = {
-          id: 'art-' + Date.now(),
-          issue,
-          section,
-          isBanner,
-          bannerText: isBanner ? (bannerText || headline.slice(0, 48).toUpperCase()) : '',
-          headline,
-          subheadline,
-          byline,
-          dateline,
-          imageUrl,
-          imageCaption: imageUrl ? imageCaption : '',
-          summary,
-          body
-        };
-        articles.unshift(newArt);
-        activeIssue = issue;
-        activeSection = 'All Sections';
-        showToast(`Published to ${issue}`);
+        articles.unshift(articleRecord);
       }
 
-      saveArticlesToLocal();
+      saveArticlesLocally();
       closeEditorModal();
       renderAll();
-
-      if (hasGithubCredentials()) {
-        await pushArticlesToGithub(false);
-      }
+      showToast(editId ? 'Article Updated' : 'New Article Published');
+      await pushArticlesToGithub(false);
     }
 
-    async function deleteArticleById(id) {
+    async function deleteArticleById(articleId) {
       if (!isNewsroomUnlocked()) return;
-      articles = articles.filter(a => a.id !== id);
-      saveArticlesToLocal();
+      articles = articles.filter(a => a.id !== articleId);
+      saveArticlesLocally();
       renderAll();
-      showToast('Article Deleted');
-      if (hasGithubCredentials()) {
-        await pushArticlesToGithub(false);
-      }
+      showToast('Article Removed');
+      await pushArticlesToGithub(false);
     }
 
     async function handleDeleteFromEditor() {
-      const editId = document.getElementById('editArticleId').value;
+      const editId = document.getElementById('editArticleId').value.trim();
       if (!editId) return;
       closeEditorModal();
       await deleteArticleById(editId);
     }
 
-    // =========================================================================
-    // EXPORT & RESTORE UTILITIES
-    // =========================================================================
+    async function restoreDefaultArchive() {
+      if (!isNewsroomUnlocked()) return;
+      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      saveArticlesLocally();
+      resetFilters();
+      showToast('Default Issues 1–6 & Special Wire Restored');
+      await pushArticlesToGithub(false);
+    }
+
     function downloadArticlesJSON() {
-      const blob = new Blob([JSON.stringify(articles, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'articles.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(articles, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute('href', dataStr);
+      dlAnchor.setAttribute('download', 'articles.json');
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
       showToast('Exported articles.json');
     }
 
-    function restoreDefaultArchive() {
-      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-      saveArticlesToLocal();
-      activeIssue = 'All Editions';
-      activeSection = 'All Sections';
-      renderAll();
-      showToast('Restored Default Issues 1–6 Archive');
-    }
-
     // =========================================================================
-    // HELPERS & INITIALIZATION
+    // UTILITIES, WEATHER & SECRET SHORTCUTS
     // =========================================================================
-    function showToast(message) {
-      const el = document.getElementById('toastBanner');
-      el.textContent = message;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
       }, 3400);
     }
 
     function escapeHTML(str) {
-      if (!str) return '';
+      if (str === null || str === undefined) return '';
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -1892,7 +1995,38 @@ Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against 
       return escapeHTML(str);
     }
 
+    function updateDailyGothamWeather() {
+      const forecasts = [
+        { desc: 'OVERCAST, HEAVY HARBOR FOG', temp: '44°F' },
+        { desc: 'FREEZING DRIZZLE, GUSTY WINDS', temp: '36°F' },
+        { desc: 'BITING NORTH WIND, LOW CLOUDS', temp: '39°F' },
+        { desc: 'DRIVING RAIN, THUNDERSTORMS', temp: '48°F' },
+        { desc: 'DENSE RIVER MIST, CHILLY', temp: '41°F' },
+        { desc: 'SLEET ADVISORY, OVERCAST SKIES', temp: '33°F' },
+        { desc: 'DAMP & CLOUDY, HARBOR SQUALLS', temp: '46°F' }
+      ];
+      const now = new Date();
+      const daySeed = Math.floor(now.getTime() / 86400000);
+      const todayWeather = forecasts[daySeed % forecasts.length];
+
+      const weatherEl = document.getElementById('mastheadWeatherText');
+      if (weatherEl) {
+        weatherEl.textContent = `${todayWeather.desc}, ${todayWeather.temp}`;
+      }
+
+      const dateEl = document.getElementById('mastheadRightDate');
+      if (dateEl) {
+        const formattedDate = now.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }).toUpperCase();
+        dateEl.textContent = `${formattedDate} • THEGOTHAMGLOBE.COM`;
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
+      updateDailyGothamWeather();
       syncAdminUIState();
       await initializeArticles();
       renderAll();
