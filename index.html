@@ -189,13 +189,13 @@
       </div>
 
       <!-- Issue Filter Bar -->
-      <nav aria-label="Comic Issue Editions" class="pt-2.5 pb-2.5 border-b border-ink flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-        <div id="issueFilterBar" class="flex flex-wrap items-center gap-2">
+      <nav aria-label="Comic Issue Editions" class="pt-2.5 pb-2.5 border-b border-ink flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+        <div id="issueFilterBar" class="flex flex-wrap lg:flex-nowrap items-center gap-1.5">
           <!-- Populated dynamically with Latest Edition, Back Issues, Special Wires & Story Arcs dropdowns -->
         </div>
 
         <!-- Search Input -->
-        <div class="w-full lg:w-60 shrink-0">
+        <div class="w-full lg:w-52 shrink-0">
           <input
             type="text"
             id="searchInput"
@@ -367,7 +367,7 @@
               <option value="Issue 4"></option>
               <option value="Issue 5"></option>
               <option value="Issue 6"></option>
-              <option value="Special Wire"></option>
+              <option value="Special Wire 1"></option>
               <option value="Issue 7"></option>
               <option value="Issue 8"></option>
               <option value="Issue 9"></option>
@@ -375,9 +375,9 @@
               <option value="Issue 11"></option>
               <option value="Issue 12"></option>
               <option value="Issue 13"></option>
-              <option value="Special Wire II"></option>
+              <option value="Special Wire 2"></option>
               <option value="Issue 14"></option>
-              <option value="Special Wire III"></option>
+              <option value="Special Wire 3"></option>
               <option value="Issue 15"></option>
             </datalist>
           </div>
@@ -560,7 +560,7 @@
       repo: 'thegothamglobe',
       branch: 'main'
     };
-    const STORAGE_ARTICLES_KEY = 'gotham_globe_articles_v13';
+    const STORAGE_ARTICLES_KEY = 'gotham_globe_articles_v14';
     const STORAGE_AUTH_KEY = 'gotham_globe_staff_auth_v3';
 
     const ISSUE_RELEASE_DATES = {
@@ -570,7 +570,7 @@
       'Issue 4': 'JANUARY 8, 2025',
       'Issue 5': 'FEBRUARY 12, 2025',
       'Issue 6': 'MARCH 19, 2025',
-      'Special Wire': 'MARCH 22, 2025',
+      'Special Wire 1': 'MARCH 22, 2025',
       'Issue 7': 'APRIL 9, 2025',
       'Issue 8': 'MAY 14, 2025',
       'Issue 9': 'JUNE 11, 2025',
@@ -578,426 +578,18 @@
       'Issue 11': 'AUGUST 20, 2025',
       'Issue 12': 'SEPTEMBER 10, 2025',
       'Issue 13': 'OCTOBER 8, 2025',
-      'Special Wire II': 'OCTOBER 29, 2025',
+      'Special Wire 2': 'OCTOBER 29, 2025',
       'Issue 14': 'NOVEMBER 26, 2025',
-      'Special Wire III': 'DECEMBER 3, 2025',
+      'Special Wire 3': 'DECEMBER 3, 2025',
       'Issue 15': 'DECEMBER 17, 2025'
     };
 
     // Complete built-in archive of Issues 1–14 + Special Wires
     const DEFAULT_ARTICLES = [
-      // ==================== ISSUE 1 ====================
-      {
-        id: 'iss1-lead',
-        issue: 'Issue 1',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
-        headline: '‘HE WAS BUILT LIKE A BRICK WALL’: MASSIVE VIGILANTE CRUSHES PARTY ANIMALS AT CITY HALL',
-        subheadline: 'Over two dozen gang operatives hospitalized after towering figure drops through Municipal Plaza skylight wielding axe-bladed chest emblem.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — OCTOBER 9, 2024',
-        summary: 'Chaos erupted outside Municipal Plaza late Tuesday night after armed Party Animals operatives stormed Mayor Jim Gordon’s gala—only to be dismantled by an impossibly broad, armored vigilante.',
-        body: `GOTHAM CITY — Chaos erupted outside the Municipal Plaza late Tuesday night after a heavily armed faction of the anarchist street gang known as the Party Animals attempted to storm a high-security black-tie charity gala hosted by Mayor Jim Gordon.
-
-Before GCPD tactical units could breach the perimeter, an unidentified, towering assailant intervened—leaving more than two dozen gang members hospitalized and city officials scrambling for answers.
-
-Eyewitnesses described the figure as "impossibly broad," clad in heavy tactical plating, a cape that appeared to function as segmented whips, and a stark, blocky bat emblem across his chest.
-
-"I thought it was a construction crane falling through the scaffolding," said Marcus Vance, a valet stationed on 4th Street who witnessed the initial impact. "He didn't sneak up on them. He dropped straight through the skylight like a wrecking ball. One guy swung a machete at his chest, and the blade just snapped. Then the guy pulled the literal symbol off his chest—it was a damned axe—and took the barrel right off a shotgun."
-
-According to preliminary GCPD incident reports obtained by The Globe, the suspect utilized non-lethal—albeit brutal—methods, resulting in shattered collarbones, concussions, and severe blunt-force trauma across 26 suspected Party Animals operatives. Notably, a makeshift chemical explosive planted near the plaza’s east wing was neutralized before detonation.
-
-Despite Mayor Gordon's hardline stance condemning masked mercenaries, whispers across the Narrows and Crime Alley have already given the towering figure a name: The Batman.`
-      },
-      {
-        id: 'iss1-crime',
-        issue: 'Issue 1',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'WHO ARE THE ‘PARTY ANIMALS’? INSIDE THE NIHILISTIC CULT TERRORIZING GOTHAM’S INFRASTRUCTURE',
-        subheadline: 'Leaked GCPD intelligence memos point to offshore military funding behind the neon-masked anarchists.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — OCTOBER 9, 2024',
-        summary: 'Unlike the Falcone or Maroni crime families, law enforcement sources say the Party Animals do not operate for profit or turf—they burn cash and blow up power substations.',
-        body: `Six months ago, they were a footnote in GCPD gang-intelligence bulletins—a loose collective of disaffected youth tagging subway cars with grinning, neon-splattered animal masks. Today, following Tuesday’s brazen assault on City Hall, the Party Animals have cemented themselves as Gotham’s most volatile domestic threat.
-
-Unlike the traditional crime families of the Falcone or Maroni eras, law enforcement sources tell The Globe that the Party Animals do not operate for profit, territory, or extortion.
-
-"There’s no ledger to follow, no drug pipeline to choke off," said one veteran GCPD detective speaking on the condition of anonymity. "They burn cash. They blow up substations. Their entire manifesto is just accelerating the rot. Somebody is funding their hardware, though—military-grade thermite and automatic weapons don't fall off the back of a truck in Park Row."`
-      },
-      {
-        id: 'iss1-metro',
-        issue: 'Issue 1',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'BLACKGATE PAROLEE WAYLON JONES OPENS NEW GYM IN CRIME ALLEY',
-        subheadline: 'Former heavyweight prospect teams with neighborhood volunteers including city engineer Bruce Wayne.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — OCTOBER 9, 2024',
-        summary: 'Just three blocks from last month’s Party Animals riot, Waylon Jones opened Croc’s Boxing & Conditioning to keep neighborhood teens off the streets.',
-        body: `PARK ROW — Just three blocks from the scorched remains of last month’s Party Animals riot, the rhythmic thud of heavy bags and the smell of fresh chalk are drawing a different kind of crowd.
-
-Former heavyweight prospect and Crime Alley native Waylon Jones officially opened the doors to Croc’s Boxing & Conditioning on Monday, fulfilling a promise made following his release from Blackgate Penitentiary earlier this year.
-
-Among the gym’s regular sparring partners and volunteer maintenance workers is Bruce Wayne, a 20-year-old civil engineer with the Gotham Department of Public Works who grew up alongside Jones in the neighborhood. "Gotham needs people building things back up right now, not tearing them down," Wayne said briefly while repairing a cracked support beam.`
-      },
-      {
-        id: 'iss1-opinion',
-        issue: 'Issue 1',
-        section: 'Opinion',
-        isBanner: false,
-        bannerText: '',
-        headline: 'EDITORIAL: GOTHAM DOESN’T NEED A MONSTER TO FIGHT MONSTERS',
-        subheadline: 'Trading the rule of law for an unaccountable giant in armor guarantees bloody escalation.',
-        byline: 'By The Gotham Globe Editorial Board',
-        dateline: 'GOTHAM CITY — OCTOBER 9, 2024',
-        summary: 'Citizens from Burnley to Tricorner are calling the City Hall vigilante a savior. Our Editorial Board warns that vigilante brutality will only invite deadlier retaliation.',
-        body: `It is tempting, in the wake of Tuesday night’s horrifying siege at City Hall, to look at the blurry cell phone footage circulating online and feel a surge of grim satisfaction.
-
-On social media and in corner diners from Burnley to Tricorner, citizens are already calling this vigilante a savior. They are wrong.
-
-Introducing an unaccountable, heavily armed giant who operates entirely outside the law does not restore order—it guarantees escalation. If Gotham trades the rule of law for the mercy of a masked brute, we aren't saving our city. We’re just choosing which monster gets to rule the ruins.`
-      },
-      {
-        id: 'iss1-blotter',
-        issue: 'Issue 1',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'GCPD Offers $25,000 Reward; Missing MI6 Operative Reported Near Docks',
-        subheadline: 'Public notices from the 1st Precinct wire.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — OCTOBER 9, 2024',
-        summary: 'Authorities offer $25,000 for information on the Municipal Plaza vigilante and seek British national Alfred Pennyworth.',
-        body: `Authorities are offering a $25,000 reward for information leading to the identification of the Municipal Plaza vigilante. Separately, residents are advised to report sightings of Alfred Pennyworth, a British national last seen near Gotham Docks; considered armed and highly trained.`
-      },
-
-      // ==================== ISSUE 2 ====================
-      {
-        id: 'iss2-lead',
-        issue: 'Issue 2',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'AQUARIUM AMBUSH & 30-TON WAR RIG DESTROYS PIER',
-        headline: 'CHAOS AT THE AQUARIUM: BAT-VIGILANTE AMBUSHES PARTY ANIMALS; COLOSSAL ‘WAR RIG’ DESTROYS PIER',
-        subheadline: 'Suspect flees harbor raid aboard heavily armored four-story industrial dump truck, obliterating concrete seawall.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM HARBOR — NOVEMBER 13, 2024',
-        summary: 'The masked giant struck again at the Gotham Aquarium, leaving gang operatives suspended above the shark tank before escaping in a monstrous armored dump truck.',
-        body: `GOTHAM HARBOR — The masked giant dubbed "The Batman" struck again late last night, turning the historic Gotham Aquarium into a battleground during an after-hours ambush against heavily armed members of the Party Animals.
-
-Harbor patrol officers arriving at the scene reported finding over a dozen gang members bound with industrial cable and suspended from the rafters above the main shark tank.
-
-However, it was the vigilante’s extraction that left city infrastructure officials reeling. Witnesses report that the suspect fled the harbor aboard a monstrous, armored vehicle resembling a heavily modified, four-story industrial dump truck. The vehicle obliterated a reinforced concrete retaining wall before vanishing onto the West Side Highway.
-
-"First City Hall, now the harbor," Commissioner Harvey Bullock snapped at dawn. "This guy isn't a crimefighter—he’s a one-man demolition crew."`
-      },
-      {
-        id: 'iss2-crime',
-        issue: 'Issue 2',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: '‘BLACK MASK’ SYNDICATE TIED TO GANG FUNDING; MI6 AGENT SPOTTED NEAR SCENE',
-        subheadline: 'Harbor traffic cameras capture former British agent Alfred Pennyworth shadowing the firefight.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — NOVEMBER 13, 2024',
-        summary: 'Federal investigators trace Party Animals arms shipments to shell companies linked to "Black Mask" while MI6 veteran Alfred Pennyworth surfaces near Pier 14.',
-        body: `Federal and municipal investigators are now connecting the recent wave of nihilistic terror attacks across Gotham to a shadowy criminal financier operating under the alias "Black Mask."
-
-Even more alarming to local authorities is the confirmed presence of a foreign intelligence operative shadowing the conflict. Surveillance footage pulled from a harbor-side traffic camera captured images of former British MI6 operative Alfred Pennyworth observing the aquarium firefight from an adjacent rooftop before fleeing on a motorcycle.`
-      },
-      {
-        id: 'iss2-metro',
-        issue: 'Issue 2',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'SOCIAL WORKER MARTHA WAYNE RALLIES COMMUNITY LEADERS AMID CITY HALL CRITICISM',
-        subheadline: 'Fifteen years after the Gotham Zoo shooting, Martha Wayne urges Burnley residents not to surrender to fear.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'BURNLEY — NOVEMBER 13, 2024',
-        summary: 'Advocate Martha Wayne calls for continued funding of youth recreation centers while honoring the memory of her late husband, schoolteacher Thomas Wayne.',
-        body: `DOWNTOWN GOTHAM — Longtime community advocate and social worker Martha Wayne is stepping up efforts to keep Gotham’s youth programs funded.
-
-"Fear is what the Party Animals want," Wayne told a packed auditorium in Burnley. Fifteen years ago, her husband, beloved schoolteacher Thomas Wayne, was fatally shot during a mass shooting at the Gotham Zoo while shielding schoolchildren—a tragedy that continues to shape Park Row.`
-      },
-      {
-        id: 'iss2-blotter',
-        issue: 'Issue 2',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Harborview Concrete Wall Impact Measured at "Freight Train" Force',
-        subheadline: 'DPW structural engineering assessment.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — NOVEMBER 13, 2024',
-        summary: 'Gotham Aquarium closed indefinitely; engineers calculate seawall breach force matched a fully loaded freight train.',
-        body: `The Gotham Aquarium remains closed following severe damage to its East Wing enclosures. DPW civil engineers estimated the impact force required to breach the Harborview Boulevard retaining wall was equivalent to a fully loaded freight train.`
-      },
-
-      // ==================== ISSUE 3 ====================
-      {
-        id: 'iss3-lead',
-        issue: 'Issue 3',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: '$10 MILLION BOUNTY ON BATMAN; MAYOR AMBUSHED',
-        headline: '‘BLACK MASK’ HIJACKS AIRWAVES TO PLACE $10 MILLION BOUNTY ON BATMAN; MAYOR GORDON AMBUSHED',
-        subheadline: 'Syndicate kingpin broadcasts citywide ultimatum hours before armored Bat-vigilante saves Mayor outside 4th Precinct.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — DECEMBER 18, 2024',
-        summary: 'Black Mask commandeered municipal emergency broadcasts to put a $10M price on the Batman’s head just before gunmen ambushed Mayor Gordon’s motorcade.',
-        body: `GOTHAM CITY — Gotham’s simmering shadow war erupted into open terror last night after the elusive criminal mastermind known as Black Mask hijacked citywide emergency broadcast frequencies to issue a chilling ultimatum—just hours before armed gunmen ambushed Mayor Jim Gordon outside the 4th Precinct.
-
-Speaking in a distorted baritone across hijacked television and billboard screens, Black Mask placed a $10 million cash bounty on the head of The Batman.
-
-Less than two hours later, three black SUVs boxed in Mayor Gordon’s motorcade. Before Gordon’s security detail was overrun, the towering Bat-vigilante dropped from an adjacent overpass—using his weighted, whip-like cape to disarm gunmen and tearing the door off an armored assault vehicle.`
-      },
-      {
-        id: 'iss3-crime',
-        issue: 'Issue 3',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: '‘GHOST IN THE SYSTEM’: HOW BLACK MASK’S SHELL NETWORK IS BUYING UP CONDEMNED GOTHAM',
-        subheadline: 'Delaware LLCs have quietly acquired 40+ abandoned transit tunnels and utility vaults.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — DECEMBER 18, 2024',
-        summary: 'Municipal property records reveal offshore trusts tied to Black Mask are purchasing shuttered subway depots and subterranean vaults across the Narrows.',
-        body: `Property transfer records obtained through municipal filings show that over the past eight months, a web of Delaware-registered LLCs linked to Black Mask’s offshore accounts has acquired more than forty foreclosed warehouses, condemned subway depots, and shuttered industrial plants with subterranean tunnel access across the Narrows and Otisburg.`
-      },
-      {
-        id: 'iss3-metro',
-        issue: 'Issue 3',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'YOUNG DPW ENGINEER BRUCE WAYNE CREDITED WITH PREVENTING PARK ROW SINKHOLE',
-        subheadline: 'Overnight tunnel inspection averts catastrophic collapse beneath West 12th Street.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — DECEMBER 18, 2024',
-        summary: '20-year-old civil engineer Bruce Wayne ordered an emergency evacuation twenty minutes before a thirty-foot sewer main section caved in.',
-        body: `PARK ROW — Residents along West 12th Street narrowly avoided a catastrophic collapse early Thursday after 20-year-old junior engineer Bruce Wayne flagged structural anomalies in the century-old subterranean grid during a routine overnight inspection, ordering an evacuation twenty minutes before a thirty-foot section of tunnel gave way.`
-      },
-      {
-        id: 'iss3-blotter',
-        issue: 'Issue 3',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: '11:00 PM Curfew Advisory & Persons of Interest (E. Nygma, O. Cobblepot)',
-        subheadline: 'Mayor issues weekend curfew as out-of-state bounty hunters arrive.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'DOWNTOWN GOTHAM — DECEMBER 18, 2024',
-        summary: 'Detectives seek tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding transit map breaches.',
-        body: `Mayor Gordon issued a voluntary 11:00 PM curfew in anticipation of out-of-state bounty hunters. Detectives also seek to question tech consultant Edward Nygma and former dockworker Oswald Cobblepot regarding municipal transit map breaches.`
-      },
-
-      // ==================== ISSUE 4 ====================
-      {
-        id: 'iss4-lead',
-        issue: 'Issue 4',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'THE SHADOW BEFORE THE BAT: PROTOTYPE FILES',
-        headline: 'COLD CASE FILES REVEAL PROTOTYPE VIGILANTE HAUNTED PARK ROW MONTHS BEFORE CITY HALL SIEGE',
-        subheadline: 'Unearthed GCPD logs document an un-caped, scrap-armored fighter testing himself in Crime Alley.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — JANUARY 8, 2025',
-        summary: 'Before the reinforced armor and 30-ton war rig, a bruised vigilante in a makeshift black hood and welded scrap metal stalked Park Row gunrunners.',
-        body: `GOTHAM CITY — Before the reinforced armor, the axe-bladed chest emblem, and the thirty-ton war rig, something else was stalking the rooftops of Crime Alley.
-
-Newly unearthed GCPD incident logs and emergency room records obtained by The Gotham Globe reveal a string of unsolved assaults across Park Row dating back eight months—all involving an unidentified, heavily built assailant wearing a makeshift black leather hood, welded scrap plating, and no cape.
-
-Investigators now believe these early, brutal skirmishes were live-fire field tests—the painful, blood-soaked trial run that forged the towering figure currently terrorizing Black Mask’s syndicate.`
-      },
-      {
-        id: 'iss4-metro',
-        issue: 'Issue 4',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'FIFTEEN YEARS LATER: REMEMBERING THOMAS WAYNE AND THE GOTHAM ZOO TRAGEDY',
-        subheadline: 'Park Row gathers to honor the schoolteacher who gave his life shielding fourth-graders.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'PARK ROW — JANUARY 8, 2025',
-        summary: 'Fifteen years after the primate house shooting, Martha Wayne reflects on her late husband Thomas and the resilient neighborhood kids he inspired.',
-        body: `Fifteen years ago this week, a school field trip to the Gotham Zoo turned into one of the darkest chapters in our city’s modern history. Thirty-four-year-old teacher Thomas Wayne died shielding four students behind a concrete planter while guiding others toward an exit—leaving behind his wife Martha and their young son Bruce.`
-      },
-      {
-        id: 'iss4-opinion',
-        issue: 'Issue 4',
-        section: 'Opinion',
-        isBanner: false,
-        bannerText: '',
-        headline: 'EDITORIAL: BEHIND THE ARMOR IS A CITIZEN OF GOTHAM',
-        subheadline: 'He did not drop from a billionaire’s boardroom—he was forged in Park Row’s neglected streets.',
-        byline: 'By The Gotham Globe Editorial Board',
-        dateline: 'GOTHAM CITY — JANUARY 8, 2025',
-        summary: 'Early sightings of a bruised fighter in welded scrap prove the Batman is a working-class product of Gotham itself.',
-        body: `Today’s reporting offers a sobering new perspective: whoever wears that cowl did not drop from the sky, nor was he sent here by a billionaire’s boardroom. The early sightings in Park Row—a bruised man learning to fight in the dirt with welded scrap—prove the Batman is a product of Gotham’s neglected streets.`
-      },
-      {
-        id: 'iss4-blotter',
-        issue: 'Issue 4',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'DPW Internal Audit Flags Missing Composite Cables & Barricade Steel',
-        subheadline: 'Comptroller reviews South Gotham storage yards.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — JANUARY 8, 2025',
-        summary: 'Missing Department of Public Works cables and steel plating match materials recovered at the Gotham Aquarium.',
-        body: `City Comptroller auditors launched a review of the Department of Public Works after logs revealed missing high-tensile cables and steel plating matching materials recovered at the Gotham Aquarium scene.`
-      },
-
-      // ==================== ISSUE 5 ====================
-      {
-        id: 'iss5-lead',
-        issue: 'Issue 5',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'BLACK MASK LEADS DAYLIGHT SIEGE ON PARK ROW',
-        headline: '‘HE STEPPED INTO THE LIGHT’: BLACK MASK LEADS DAYLIGHT ASSAULT ON PARK ROW; MAYOR GORDON SHOT',
-        subheadline: 'Disgraced industrialist Roman Sionis hands out duffel bags of bounty cash in open street battle; Gordon in ICU.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — FEBRUARY 12, 2025',
-        summary: 'Roman Sionis personally led heavily armed mercenaries down 8th Street yesterday afternoon, leaving Mayor Jim Gordon critically wounded while shielding paramedics.',
-        body: `GOTHAM CITY — In a horrifying escalation that shattered any remaining illusion of safety across the city, the crime lord known as Black Mask—identified by federal authorities as disgraced industrialist Roman Sionis—personally led a heavily armed mercenary assault force through Park Row yesterday afternoon.
-
-"They were handing out duffel bags of cash to anybody who picked up a rifle and promised to hunt the Batman," said bodega owner Luis Delgado.
-
-Mayor Jim Gordon sustained two gunshot wounds to the torso while shielding paramedics outside the Park Row Community Center. Surgeons at Gotham General Hospital list his condition as serious but stable.`
-      },
-      {
-        id: 'iss5-crime',
-        issue: 'Issue 5',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'WHO IS ROMAN SIONIS? THE DISGRACED CHEMICAL HEIR BEHIND BLACK MASK',
-        subheadline: 'Unsealed federal indictment exposes former Janus Cosmetics CEO’s nihilistic war on Gotham.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — FEBRUARY 12, 2025',
-        summary: 'Three years after vanishing amid a toxic dumping scandal, Roman Sionis has returned to prove every Gothamite has a price.',
-        body: `Federal authorities unsealed an indictment naming Roman Sionis, 41, former CEO of Janus Cosmetics, as the mastermind behind Black Mask. FBI profiles suggest Sionis is attempting to prove that everyone in Gotham has a price—and that decency collapses when cash is on the table.`
-      },
-      {
-        id: 'iss5-metro',
-        issue: 'Issue 5',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'HEROISM IN THE CROSSFIRE: MARTHA WAYNE & WAYLON JONES SAVE SIXTY AT REC CENTER',
-        subheadline: 'Community volunteers barricade doors and guide families through subway tunnels during mercenary gunfire.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — FEBRUARY 12, 2025',
-        summary: 'Martha Wayne, Waylon Jones, and Oswald Cobblepot evacuated sixty children and seniors safely before the Batman drew Sionis’s forces toward the waterfront.',
-        body: `PARK ROW — As gunfire shattered the front windows of the Park Row Community Center, social worker Martha Wayne barricaded the entrance while gym owner Waylon Jones and mechanic Oswald Cobblepot escorted sixty children and seniors through an underground utility corridor to safety.`
-      },
-      {
-        id: 'iss5-blotter',
-        issue: 'Issue 5',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'State of Emergency Declared; $500,000 Municipal Reward for Roman Sionis',
-        subheadline: '8:00 PM citywide curfew imposed by Acting Mayor Hamilton Hill.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — FEBRUARY 12, 2025',
-        summary: 'Harbor police also recover shattered battle-axe blade fragment at Pier 22 following late-night clash.',
-        body: `Acting Mayor Hamilton Hill imposed a mandatory 8:00 PM citywide curfew. Harbor police also reported massive battle damage at Pier 22, recovering a shattered battle-axe blade fragment.`
-      },
-
-      // ==================== ISSUE 6 ====================
-      {
-        id: 'iss6-lead',
-        issue: 'Issue 6',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'BLACK MASK FALLS IN HARBOR FORTRESS RAID',
-        headline: '‘HE BROKE THE KINGPIN’: BATMAN STORMS SIONIS’S FLOATING FORTRESS; BLACK MASK IN CUSTODY',
-        subheadline: 'Amphibious war rig breaches Janus Sovereign tanker off Tricorner Island, ending the $10 million bounty war.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM HARBOR — MARCH 19, 2025',
-        summary: 'In a midnight amphibious assault, the Batman dismantled Roman Sionis’s offshore command ship and left the syndicate leader bound for federal marshals.',
-        body: `GOTHAM HARBOR — Gotham’s long nightmare ended in thunder, saltwater, and twisted steel late last night after The Batman launched a solo assault on Black Mask’s heavily fortified offshore command ship—dismantling the syndicate’s leadership and ending the $10 million bounty war.
-
-Dockworkers across the harbor reported seeing explosions illuminate the fog as the Batman’s armored war rig—retrofitted with amphibious flotation pontoons—rammed straight into the tanker’s hull before the towering vigilante scaled the deck into automatic gunfire.
-
-Federal marshals confirmed at dawn that Roman Sionis was taken into custody on the ship’s bridge alongside encrypted servers containing the banking ledgers for his entire criminal network.`
-      },
-      {
-        id: 'iss6-crime',
-        issue: 'Issue 6',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: '‘ARK M’: LEAKED SERVER FILES REVEAL SECRET OFFSHORE BLACK SITE FUNDED BY ‘JOKER’ SYNDICATE',
-        subheadline: '14-terabyte cache from Janus Sovereign exposes Project Ark M and offshore parent trust J.K. Holdings.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — MARCH 19, 2025',
-        summary: 'Blueprints and Pale Horse Maritime manifests point to an off-the-books biological detention complex funded by a shadow entity linked to "The Joker."',
-        body: `An explosive 14-terabyte cache leaked from Roman Sionis’s seized server reveals that Black Mask was merely a middleman for a far larger operation known internally as Project Ark M.
-
-Architectural schematics and shipping manifests from Pale Horse Maritime point to a massive, off-the-books detention and biological experimentation complex built in international waters—underwritten by a Bermuda shell trust linked to the name "Jack Grimm" and "The Joker."`
-      },
-      {
-        id: 'iss6-opinion',
-        issue: 'Issue 6',
-        section: 'Opinion',
-        isBanner: false,
-        bannerText: '',
-        headline: 'EDITORIAL: THE MONSTER WE NEEDED—AND THE SHADOWS THAT REMAIN',
-        subheadline: 'Gotham owes the Batman a debt of gratitude, even as Project Ark M looms on the horizon.',
-        byline: 'By The Gotham Globe Editorial Board',
-        dateline: 'GOTHAM CITY — MARCH 19, 2025',
-        summary: 'Six weeks ago we called him a menace. Today Roman Sionis is in federal custody and Mayor Gordon is alive because one relentless citizen refused to let Gotham burn.',
-        body: `Six weeks ago, this editorial board called the Batman a menace. Today, Roman Sionis sits in a federal cell and Mayor Jim Gordon is alive because that vigilante refused to let this city burn. Yet the leaked Ark M files remind us: the architect behind Gotham’s torment remains in the shadows.`
-      },
-      {
-        id: 'iss6-blotter',
-        issue: 'Issue 6',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Curfew Lifted; Roman Sionis Airlifted to Federal Custody on 47 Terror Counts',
-        subheadline: '38 fleeing mercenaries detained at Gotham International Airport.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — MARCH 19, 2025',
-        summary: 'Acting Mayor Hill lifts 8:00 PM curfew as Park Row electrical grid reaches 94% restoration.',
-        body: `Acting Mayor Hill lifted the 8:00 PM curfew at 7:00 AM. GCPD units detained 38 fleeing mercenaries at Gotham Airport as power restoration reached 94% across Park Row.`
-      },
-
-      // ==================== ARK M SPECIAL REPORT ====================
-      {
-        id: 'iss6-arkm-special',
-        issue: 'Issue 6',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'BLUEPRINTS IN THE DARK: INSIDE THE SECRET OFFSHORE BLACK SITE, SHELL EMPIRE & MANIFESTS IN SIONIS’S SERVERS',
-        subheadline: 'Special Investigative Report: Tracing Project Ark M, Pale Horse Maritime cargo logs, and the Bermuda shell empire linked to J.K. Holdings.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — MARCH 20, 2025',
-        summary: 'A 14-terabyte cache leaked from Roman Sionis’s seized tanker exposes an international black-site bio-containment fortress funded by J.K. Holdings.',
-        body: `GOTHAM CITY — When federal marshals seized the encrypted mainframe aboard Roman Sionis’s floating command ship, the Janus Sovereign, last week, prosecutors assumed they had captured the master ledger of Gotham’s underworld.
-
-Instead, a 14-terabyte cache of architectural schematics, maritime bills of lading, and offshore incorporation records leaked to The Gotham Globe reveals that Black Mask’s reign of terror was merely a local franchise in a global, privately funded black-site operation known internally as Project Ark M.
-
-According to wire-transfer ledgers extracted from Sionis’s server, Black Mask’s entire Gotham operation was underwritten by J.K. Holdings Ltd., a Bermuda-registered trust capitalized at over $4.2 billion—working alongside Pale Horse Maritime LLC, Grimm & Associates Actuarial, and Aethelgard Bio-Logistics.
-
-Cross-referencing CAD schematics stamped ARK M — PHASE IV CONTAINMENT against port customs logs reveals late-night cargo runs departing Pier 19 and Pier 22 carrying liquid-nitrogen condensers consigned to Dr. V. Fries, botanical accelerants consigned to P. Isley, and reinforced steel transport cells destined for an artificial atoll 180 nautical miles east of the New Jersey coast.`
-      },
-
-      // ==================== SPECIAL WIRE (ISSUES 1–6 INTERLUDE) ====================
+      // ==================== SPECIAL WIRE 1 (ISSUES 1–6 INTERLUDE) ====================
       {
         id: 'wire-zoo-coldcase',
-        issue: 'Special Wire',
+        issue: 'Special Wire 1',
         section: 'Front Page',
         isBanner: true,
         bannerText: '2011 GOTHAM ZOO SHOOTING TIED TO SIONIS ARMORY',
@@ -1018,7 +610,7 @@ At the Park Row Community Center this morning, social worker Martha Wayne declin
       },
       {
         id: 'wire-flash-freeze',
-        issue: 'Special Wire',
+        issue: 'Special Wire 1',
         section: 'Metro',
         isBanner: false,
         bannerText: '',
@@ -1037,7 +629,7 @@ Meteorologists at Gotham University dismissed claims of a freak weather event, n
       },
       {
         id: 'wire-bristol-cat',
-        issue: 'Special Wire',
+        issue: 'Special Wire 1',
         section: 'Metro',
         isBanner: false,
         bannerText: '',
@@ -1056,7 +648,7 @@ Curiously, detectives assigned to the burglaries report that stacks of bearer bo
       },
       {
         id: 'wire-ghost-mechanic',
-        issue: 'Special Wire',
+        issue: 'Special Wire 1',
         section: 'Investigative',
         isBanner: false,
         bannerText: '',
@@ -1075,7 +667,7 @@ Investigators have subpoenaed inventory logs from six Department of Public Works
       },
       {
         id: 'wire-botanical-spores',
-        issue: 'Special Wire',
+        issue: 'Special Wire 1',
         section: 'Investigative',
         isBanner: false,
         bannerText: '',
@@ -1092,7 +684,7 @@ Botanists at Gotham Botanical Gardens noted that the growth rate of the subterra
       },
       {
         id: 'wire-blotter-santaprisca',
-        issue: 'Special Wire',
+        issue: 'Special Wire 1',
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
@@ -1104,633 +696,10 @@ Botanists at Gotham Botanical Gardens noted that the growth rate of the subterra
         body: `Coast Guard port inspectors at Pier 7 seized three unmarked diplomatic crates originating from the Caribbean island nation of Santa Prisca early Tuesday, containing high-pressure pneumatic injectors and an unidentified green-luminescent neuro-steroid compound currently under analysis by federal biochemists. Meanwhile, Crime Alley boxing coach Waylon Jones issued a public warning to neighborhood youth to steer clear of illegal, high-stakes underground fight clubs recruiting heavyweight fighters in the Narrows.`
       },
 
-      // ==================== ISSUE 7 ("ABSOLUTE ZERO" PART 1) ====================
-      {
-        id: 'iss7-lead',
-        issue: 'Issue 7',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'WHITE-OUT EMERGENCY AS SUB-ZERO BLIZZARD ENGULFS GOTHAM',
-        headline: '‘ABSOLUTE ZERO’: UNEXPLAINED SUB-ZERO BLIZZARD ENGULFS DOWNTOWN; V-TECH CRYO-COMPLEX LOCKED DOWN',
-        subheadline: 'Temperatures plunge forty degrees in twenty minutes as unnatural ice storms radiate outward from Dr. Victor Fries’s waterfront research campus.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — APRIL 9, 2025',
-        summary: 'Emergency sirens wailed across all five boroughs at dawn after a violent, localized white-out blizzard paralyzed downtown bridges and iced over the East River—tracing directly back to V-Tech Cryogenics.',
-        body: `GOTHAM CITY — Emergency sirens wailed across all five boroughs at dawn after a violent, localized white-out blizzard paralyzed the Gotham and Tricorner bridges, snapped overhead power lines, and coated twelve square blocks of the waterfront in jagged rime ice—even as regional weather stations from Newark to Metropolis reported clear spring skies.
-
-According to National Weather Service radar telemetry reviewed by The Globe, the barometric collapse originated directly above V-Tech Cryogenics, the high-security biomedical campus operated by acclaimed cryobiologist Dr. Victor Fries.
-
-"This isn't a storm front—it’s a thermal vacuum," said Gotham University atmospheric physicist Dr. Kirk Langstrom. "Something along the waterfront is pulling heat out of the ambient atmosphere at an industrial scale, flash-freezing moisture in midair and dropping temperatures below minus-thirty in minutes."
-
-GCPD Emergency Service Units attempting to breach V-Tech’s perimeter gates at 6:30 AM were forced back by blinding ice squalls and ruptured liquid-nitrogen conduits. City Hall has ordered an immediate shelter-in-place advisory for residents from Burnley to the Narrows while power crews struggle to keep hospital heating grids online.`
-      },
-      {
-        id: 'iss7-crime',
-        issue: 'Issue 7',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'INFORMANT FOUND DEAD IN PARK ROW ALLEY WITH BIZARRE ‘FROST-BURN’ LESIONS; PHONE TIED TO V-TECH',
-        subheadline: 'Medical examiner baffled by necrotic punctures and sub-zero tissue crystallization on known street broker "Matches" Malone.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'PARK ROW — APRIL 9, 2025',
-        summary: 'Hours before the blizzard hit, Park Row street informant Patrick "Matches" Malone was discovered dead behind an 8th Street tenement with unexplained hemorrhagic perforations and encrypted calls to V-Tech.',
-        body: `PARK ROW — Hours before Gotham’s sudden deep freeze brought traffic to a standstill, homicide detectives cordoned off a narrow alley off 8th Street following the gruesome discovery of known street broker Patrick "Matches" Malone.
-
-Preliminary autopsy notes obtained by The Globe indicate Malone did not die from gunshot or knife wounds. Instead, forensic pathologists documented dozens of pinpoint hemorrhagic lesions across his torso surrounded by localized cellular crystallization—a pathology one morgue technician described as "frostbite from the inside out."
-
-Even more troubling, call-detail records pulled from Malone’s shattered burner phone show three frantic outgoing calls placed shortly before midnight to an unlisted extension registered to V-Tech Cryogenics—the same firm whose private shipping manifests appeared in leaked Project Ark M files last month.`
-      },
-      {
-        id: 'iss7-metro',
-        issue: 'Issue 7',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'CONTROVERSIAL ‘ARK-M’ BLACK-SITE CONTRACTORS BREAK GROUND ON RESTRICTED HARBOR EXCLUSION ZONE',
-        subheadline: 'Despite Congressional subpoenas, barges bearing J.K. Holdings and Aethelgard Bio-Logistics crests begin driving steel pilings off Gotham Bay.',
-        byline: 'By Summer Gleeson | Business & Civic Affairs',
-        dateline: 'GOTHAM BAY — APRIL 9, 2025',
-        summary: 'Despite public outcry over leaked Janus Sovereign files, federally chartered maritime barges have established a two-mile armed exclusion zone around the new Ark-M correctional facility.',
-        body: `GOTHAM BAY — Despite mounting calls from civil liberties groups and City Council members for a federal freeze, heavy pile-driving barges flying the corporate pennants of Aethelgard Bio-Logistics and Pale Horse Maritime began round-the-clock construction early Tuesday on the offshore complex designated in leaked files as Ark-M.
-
-Protected by private maritime security vessels operating under a controversial Department of Defense homeland-security waiver, the facility has been publicly billed as a privately managed, high-containment supermax detention center designed to house extreme bio-threat offenders.
-
-"They’re building an unmonitored black site less than ten miles from Gotham Harbor using the exact shell companies that bankrolled Black Mask," warned councilwoman Bella Reál outside City Hall. Requests for comment from parent trust J.K. Holdings went unanswered.`
-      },
-      {
-        id: 'iss7-investigative',
-        issue: 'Issue 7',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'INSIDE V-TECH: HOW DR. VICTOR FRIES’S ‘ANCIENT BACTERIA’ RESEARCH DREW MILLIONS FROM J.K. HOLDINGS',
-        subheadline: 'Corporate filings show V-Tech’s cryogenic trials received $68 million in offshore grants weeks before the harbor flash freezes began.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — APRIL 9, 2025',
-        summary: 'Patent filings and leaked grant ledgers reveal V-Tech has been cultivating extremophile Arctic microbes capable of inducing suspended animation—and catastrophic tissue mutation.',
-        body: `GOTHAM CITY — Following last month’s mysterious sub-zero "flash freezes" at Pier 19, an investigation by The Gotham Globe into V-Tech Cryogenics has uncovered a direct financial pipeline linking the biomedical firm to J.K. Holdings—the Bermuda trust implicated in Black Mask’s financing.
-
-According to Delaware corporate filings and leaked biomedical grant abstracts, V-Tech founder Dr. Victor Fries secured $68 million in private research capital over the past eighteen months to study extremophile bacteria recovered from deep-core Arctic permafrost.
-
-Internal V-Tech white papers describe the organism as capable of halting cellular decay at ultra-low temperatures—yet warn in red-flagged footnotes of "uncontrolled exothermic cold-sink propagation" and severe skeletal-muscular distortion in early test subjects, including records referencing Fries’s own son, Victor Fries Jr.`
-      },
-      {
-        id: 'iss7-blotter',
-        issue: 'Issue 7',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Citywide Cold-Weather Emergency; Sightings of Winged Vigilante Near V-Tech Perimeter',
-        subheadline: 'Transit suspensions & overnight GCPD radio logs.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — APRIL 9, 2025',
-        summary: 'Elevated subway lines suspended due to third-rail icing; harbor patrol spots towering armored figure scaling V-Tech’s frozen seawall.',
-        body: `Elevated MTA lines across Brooklyn and Midtown remain suspended due to severe third-rail icing. Separately, harbor patrol units stationed outside the V-Tech exclusion zone logged an unconfirmed sighting of the towering Bat-vigilante scaling the facility’s ice-covered seawall moments before radio communications jammed.`
-      },
-
-      // ==================== ISSUE 8 ("ABSOLUTE ZERO: PART TWO") ====================
-      {
-        id: 'iss8-lead',
-        issue: 'Issue 8',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'BIO-SNOW PANIC AS V-CORE LAB EXPLODES IN HARBOR',
-        headline: 'BIO-HAZARD IN THE BLIZZARD: HEALTH OFFICIALS WARN ‘FREAK SNOWFALL’ CARRIES ENGINEERED MARKER; V-CORE LAB BREACHED',
-        subheadline: 'Emergency teams seal off Victor Fries Jr.’s cryogenic complex after intense firefight with Bat-vigilante leaves dozens of stasis chambers shattered.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — MAY 14, 2025',
-        summary: 'The Gotham Department of Health issued an urgent skin-contact warning today after toxicologists discovered that May’s freak snowstorm contains a synthetic biological marker dispersed from V-Core Cryogenics.',
-        body: `GOTHAM CITY — As temperatures across the five boroughs finally began creeping back above freezing this morning, municipal public health officials issued an alarming new directive: avoid all direct skin contact with melting slush from yesterday’s unseasonable blizzard.
-
-Emergency laboratory assays conducted at Gotham General Hospital reveal that the precipitation generated over the waterfront was not ordinary atmospheric snow. Instead, meltwater samples collected from Burnley to Park Row tested positive for a microscopic, cold-adapted biological vector matching the exact Arctic pathogen that killed street informant Patrick "Matches" Malone earlier this week.
-
-Meanwhile, federal hazmat units and GCPD tactical teams breached the fortified sub-levels of V-Core Cryogenics—the private research subsidiary directed by Victor Fries Jr.—at dawn following reports of an intense overnight battle inside the complex.
-
-Investigators discovered more than thirty shattered cryogenic suspension pods, deep claw-like gouges in reinforced steel blast doors, and structural damage consistent with the towering Bat-vigilante—who reportedly escaped the facility moments before its primary nitrogen core collapsed.`
-      },
-      {
-        id: 'iss8-crime',
-        issue: 'Issue 8',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'DOZENS OF MISSING GOTHAM ELITES FOUND IN SECRET V-CORE CRYO-VAULTS',
-        subheadline: 'Bankers, judges, and industrialists who vanished over the past decade were held in sub-zero suspended animation inside Victor Fries Jr.’s lab.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM HARBOR — MAY 14, 2025',
-        summary: 'Federal agents clearing V-Core’s sub-basement uncovered rows of pressurized cryo-chambers housing missing Gotham financiers and municipal officials—all bearing J.K. Holdings insurance riders.',
-        body: `GOTHAM HARBOR — What began as a hazardous-materials sweep inside V-Core Cryogenics has rapidly become the largest kidnapping and illegal human-experimentation probe in Gotham history.
-
-According to two federal law enforcement officials briefed on the raid, FBI evidence recovery teams descending into V-Core’s sub-basement discovered thirty-four occupied cryogenic stasis pods—each containing a prominent Gotham citizen reported missing over the past seven years, including former municipal bond underwriters, appellate judges, and biotech executives.
-
-Even more disturbing, tactical responders noted signs that several pods had been violently ruptured from the inside during last night’s skirmish, leaving frost-bitten footprints leading toward the harbor tunnels. Encrypted server logs recovered from Victor Fries Jr.’s control room indicate the entire "Cold Storage Registry" was underwritten by J.K. Holdings and linked directly to transfer manifests for Project Ark-M.`
-      },
-      {
-        id: 'iss8-metro',
-        issue: 'Issue 8',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'CRIME ALLEY BOXING COACH WAYLON JONES REPORTED MISSING AFTER LATE-NIGHT VISITOR AT GYM',
-        subheadline: 'Neighbors report black unmarked sedan outside Croc’s Boxing & Conditioning hours after Jones warned teens away from underground fight rings.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — MAY 14, 2025',
-        summary: 'Park Row residents and young boxers are demanding answers after beloved gym owner Waylon Jones vanished overnight, leaving his heavy bag chain snapped and doors unlocked.',
-        body: `PARK ROW — Concern is mounting across Crime Alley today after beloved community mentor and former heavyweight contender Waylon Jones failed to open Croc’s Boxing & Conditioning for morning youth training—vanishing without a trace overnight.
-
-Neighbors living above the West 9th Street storefront told The Globe they heard heavy footsteps and muffled voices inside the closed gym around 1:30 AM, shortly after an unmarked black diplomatic sedan parked across the alley.
-
-When young fighters arrived at 7:00 AM, they found the front deadbolt unlocked, Jones’s personal keys still sitting on the office desk, and a heavy steel bag chain snapped cleanly in half. Local residents—including Jones’s childhood friend, DPW engineer Bruce Wayne—spent the morning canvassing surrounding blocks as GCPD Missing Persons detectives opened a formal inquiry.`
-      },
-      {
-        id: 'iss8-investigative',
-        issue: 'Issue 8',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'THE ‘ARK-M’ PATHOGEN: WHY DID VICTOR FRIES JR. TAG EVERY CITIZEN IN GOTHAM WITH A BIOLOGICAL MARKER?',
-        subheadline: 'Leaked J.K. Holdings communications congratulate V-Core on "citywide baseline inoculation" ahead of Ark-M’s harbor opening.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — MAY 14, 2025',
-        summary: 'Decoded wireless transmissions intercepted between V-Core and offshore trust J.K. Holdings suggest the freak snowstorm was a deliberate citywide tagging operation.',
-        body: `GOTHAM CITY — Why would a reclusive cryobiologist engineer an artificial blizzard to dust five boroughs with a dormant Arctic microbe?
-
-An encrypted burst transmission intercepted by federal signals analysts between V-Core Cryogenics and an offshore relay registered to J.K. Holdings offers a chilling answer: Gotham wasn't attacked—it was cataloged.
-
-According to excerpts reviewed by The Globe, the message—sent forty minutes before the Batman breached V-Core’s sub-level—reads simply: "PHASE I DISPERSAL COMPLETE. 8.4 MILLION SUBJECTS TAGGED. PROCEED TO ARK-M INTAKE."
-
-Virologists at Gotham University warn that while the biological marker appears dormant in healthy residents, its genetic sequence mirrors cellular-bonding enzymes listed in Aethelgard Bio-Logistics patents—raising terrifying questions about what happens when Project Ark-M goes fully operational.`
-      },
-      {
-        id: 'iss8-blotter',
-        issue: 'Issue 8',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Hospitals Screen Residents for Bio-Snow Exposure; APB Issued for Victor Fries Jr.',
-        subheadline: 'Emergency decontamination stations opened across Burnley and Park Row.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — MAY 14, 2025',
-        summary: 'Gotham General opens free dermal screening clinics; federal marshals issue fugitive warrant for V-Core director Victor Fries Jr.',
-        body: `Gotham General and Mercy Hospital opened walk-in dermal screening clinics for residents exposed to Tuesday’s snowstorm. Separately, federal marshals issued a fugitive warrant for V-Core Cryogenics director Victor Fries Jr., who remains at large following the collapse of his waterfront laboratory.`
-      },
-
-      // ==================== ISSUE 9 ("ABOMINATION: PART ONE") ====================
-      {
-        id: 'iss9-lead',
-        issue: 'Issue 9',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'UNDERWORLD IN PANIC AS BATMAN TEARS THROUGH FIVE BOROUGHS',
-        headline: '‘HE’S HUNTING SOMEONE’: UNDERWORLD IN PANIC AS BATMAN WAGES RELENTLESS ONE-MAN WAR ACROSS GOTHAM',
-        subheadline: 'Hospital ERs overwhelmed and city ambulance fleet strained as armored vigilante systematically dismantles gang safehouses in search of missing Park Row gym owner.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — JUNE 11, 2025',
-        summary: 'Gotham’s organized crime syndicates are in full retreat after The Batman launched an unprecedented, 72-hour blitzkrieg across every borough—leaving dozens of enforcers hospitalized and demanding word on vanished boxer Waylon Jones.',
-        body: `GOTHAM CITY — Gotham’s criminal underworld is experiencing a night of reckoning unlike anything seen since the fall of Black Mask—not over territory or ransom, but over a single missing citizen from Park Row.
-
-Over the past 72 hours, the towering armored vigilante known as The Batman has torn through at least nineteen suspected gang gambling dens, smuggling docks, and chop shops from Otisburg to the Narrows, interrogating lieutenants and dismantling armed crews at a pace that has overwhelmed municipal emergency services.
-
-According to internal Gotham General Hospital intake logs reviewed by The Globe, trauma wards admitted more than forty suspected gang enforcers between Monday night and dawn Wednesday—prompting City Hall to temporarily authorize private rideshare vouchers after the municipal ambulance fleet ran out of available units.
-
-"He isn't taking cash, he isn't waiting for GCPD, and he isn't stopping," said one 4th Precinct detective briefed on the sweep. "Every crew he hits gets asked the exact same question before he drops them: who took Waylon Jones, and where did the black sedan go?"
-
-By 4:00 AM this morning, harbor surveillance buoys logged acoustic disturbances near the storm-drainage outfalls leading toward the restricted Ark-M offshore exclusion zone—fueling fears that the vigilante’s search has carried him straight into the heavily guarded black site.`
-      },
-      {
-        id: 'iss9-crime',
-        issue: 'Issue 9',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'GENEVA PEACE SUMMIT COLLAPSES IN BLOODSHED; MERCENARY GIANT LINKED TO SANTA PRISCA CARTELS',
-        subheadline: 'Diplomatic envoy between Kahndaq and Quarac ambushed by massive operative before private jet departs for U.S. East Coast.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — JUNE 11, 2025',
-        summary: 'Interpol bulletins shared with federal authorities connect a towering, hyper-muscular mercenary who slaughtered diplomats in Europe to offshore security contracts signed by J.K. Holdings.',
-        body: `GOTHAM CITY — Federal counter-terrorism officials in Gotham have received an urgent Interpol flash alert following the brutal collapse of secret peace negotiations between rival regimes from Kahndaq and Quarac late Tuesday night.
-
-According to diplomatic cables summarized for The Globe, a landmark ceasefire accord was seconds from signing when a single, extraordinarily massive operative breached a fortified Alpine compound, eliminating an entire elite guard detail with bare-handed lethal force and declaring the war back on.
-
-Alarmingly for local authorities, satellite flight-tracking data indicates that less than six hours after the massacre, an unmarked Gulfstream jet chartered by Grimm & Associates Actuarial—the offshore firm tied to Project Ark-M—departed Zurich and filed a landing plan for a private maritime airstrip off the New Jersey coast.
-
-Interpol intelligence analysts identify the operative only by a single operational callsign: "Bane"—a veteran of the century-long Santa Prisca insurgent wars whose tactical dossier is reportedly flagged in classified British MI6 archives.`
-      },
-      {
-        id: 'iss9-metro',
-        issue: 'Issue 9',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'FORMER MAYOR GORDON & MARTHA WAYNE JOIN FORCES TO DEMAND FEDERAL PROBE INTO ‘ARK-M’ DISAPPEARANCES',
-        subheadline: 'Recovering from February gunshot wounds, Jim Gordon warns City Council that "working-class Gothamites are vanishing into private black sites."',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'DOWNTOWN GOTHAM — JUNE 11, 2025',
-        summary: 'Former Mayor Jim Gordon made his first public appearance since surviving Black Mask’s ambush, standing alongside social worker Martha Wayne to demand answers over Waylon Jones’s abduction.',
-        body: `DOWNTOWN GOTHAM — Walking with a cane but speaking with unmistakable resolve, former Mayor Jim Gordon returned to the public spotlight on the steps of City Hall today—joining Park Row social worker Martha Wayne to demand an immediate Congressional investigation into Project Ark-M and a wave of unexplained disappearances across working-class neighborhoods.
-
-"Four months ago, I took two bullets in Park Row because Roman Sionis thought Gotham could be bought," Gordon told reporters. "Now Sionis is in a federal cell, yet the same offshore shell companies are building an armed fortress in our harbor while good men like Waylon Jones vanish into thin air."
-
-Martha Wayne, who has helped organize neighborhood search teams since Jones disappeared from Croc’s Boxing & Conditioning last month, urged residents not to let bureaucratic secrecy bury the case: "Waylon spent every waking hour keeping kids alive in Crime Alley. We are not going to let him become another silent footnote."`
-      },
-      {
-        id: 'iss9-investigative',
-        issue: 'Issue 9',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'RETURN OF THE GHOST: EX-MI6 AGENT ALFRED PENNYWORTH SPOTTED IN GOTHAM AHEAD OF ‘BANE’ ARRIVAL',
-        subheadline: 'Declassified British intelligence memos reveal Pennyworth spent a decade tracking Santa Prisca’s deadliest rebel tactician.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — JUNE 11, 2025',
-        summary: 'Facial-recognition alerts at Port Authority cameras confirm former MI6 operative Alfred Pennyworth has re-entered Gotham—days after Interpol flagged his longtime nemesis, Bane.',
-        body: `GOTHAM CITY — For months, former British MI6 intelligence officer Alfred Pennyworth has been a phantom on GCPD watchlists—glimpsed on harbor rooftops during the Aquarium raid and vanished into the mist.
-
-Today, automated facial-recognition hits from municipal transit cameras near the East River tunnels confirm Pennyworth is back on the ground in Gotham—and intelligence sources tell The Globe his sudden reappearance is directly tied to the arrival of the mercenary known as Bane.
-
-Partially declassified British Ministry of Defence cables obtained through Freedom of Information filings reveal that during his final years in field operations, Pennyworth led a covert task force monitoring Cielos Libres rebel commanders in Santa Prisca—specifically a prodigy tactician trained from childhood on active battlefields who possessed an eidetic memory for military strategy.
-
-"If Pennyworth came out of the cold to come back to Gotham," one retired intelligence analyst told The Globe, "it means whoever J.K. Holdings just hired to guard Ark-M isn't a street thug. He’s an army in one body."`
-      },
-      {
-        id: 'iss9-blotter',
-        issue: 'Issue 9',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Municipal Ambulance Shortage Triggers Rideshare Pilot; Harbor Drainage Tunnels Sealed',
-        subheadline: 'Overnight emergency dispatch & Coast Guard exclusion perimeter notice.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — JUNE 11, 2025',
-        summary: 'Emergency Medical Services reports 340% spike in blunt-force trauma calls; Coast Guard warns vessels away from Ark-M storm-drain outfalls.',
-        body: `Gotham EMS declared a temporary Level-2 ambulance diversion overnight following a 340% spike in blunt-force trauma calls across South Gotham and the Narrows. Separately, Coast Guard cutters deployed acoustic buoys around the East River storm-drainage outfalls leading toward the Ark-M perimeter after subterranean sonar detected unauthorized entry.`
-      },
-
-      // ==================== ISSUE 10 ("ABOMINATION: PART TWO") ====================
-      {
-        id: 'iss10-lead',
-        issue: 'Issue 10',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'WHERE IS THE BATMAN? VIGILANTE VANISHES FOR OVER A MONTH',
-        headline: 'SILENCE IN THE NIGHT: NO BATMAN SIGHTINGS IN OVER THIRTY DAYS AS CRIME SURGES ACROSS ALL FIVE BOROUGHS',
-        subheadline: 'After storming the Ark-M harbor perimeter in June, Gotham’s towering protector has disappeared completely—fueling fears he was killed or captured inside the black site.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — JULY 16, 2025',
-        summary: 'For thirty-four consecutive nights, Gotham’s rooftops have stood empty—raising urgent questions about whether the armored Bat-vigilante survived his assault on the restricted Ark-M facility.',
-        body: `GOTHAM CITY — For thirty-four consecutive nights, not a single emergency scanner call, rooftop silhouette, or harbor patrol blotter has logged a confirmed sighting of The Batman.
-
-One month after the towering vigilante waged a relentless, citywide crusade searching for missing Crime Alley boxing coach Waylon Jones—and vanished near the storm-drain outfalls bordering the restricted Ark-M complex—both GCPD commanders and street-level informants are reaching the same chilling conclusion: something inside Ark-M stopped him.
-
-In the vacuum left by his disappearance, armed extortion crews, smash-and-grab syndicates, and splinter factions of the Party Animals have begun creeping back into Burnley, Otisburg, and the Narrows.
-
-"Six weeks ago, nobody in this city dared fire a shot after sundown without looking up," said one 4th Precinct sergeant speaking on background. "Now the word on the docks is that whatever J.K. Holdings brought in from Santa Prisca broke the Bat in half and buried him under the bay."
-
-Neither Department of Defense liaisons nor private security contractors guarding the Ark-M exclusion zone responded to requests for comment.`
-      },
-      {
-        id: 'iss10-crime',
-        issue: 'Issue 10',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'LEAKED ‘ARK-M’ MEDICAL LOGS EXPOSE HORRIFIC BIOME EXPERIMENTS, ‘K.L.A.Y.’ COMPOUND & CHIMERA TRIALS',
-        subheadline: 'Encrypted clinical files signed by a "Dr. Arkham" document forced surgical mutations and cellular bonding trials inside the offshore facility.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — JULY 16, 2025',
-        summary: 'Whistleblower telemetry leaked from an offshore relay reveals Ark-M is not a prison—it is a subterranean bio-engineering complex conducting forced human-animal and metamorphic experiments.',
-        body: `GOTHAM CITY — Explosive clinical logs intercepted from an offshore communications buoy three miles east of Gotham Bay have shattered the federal cover story surrounding Project Ark-M.
-
-Rather than a high-security detention center, internal medical progress notes stamped "DIRECTORATE OF BEHAVIORAL & GENETIC RECLAMATION — DR. ARKHAM" describe an underground labyrinth of isolated biological "biomes" engineered to reshape human physiology.
-
-Among the redacted subject files reviewed by The Globe are references to a semi-sentient metamorphic compound designated "K.L.A.Y.", avian-mammalian genetic splicing trials cross-referenced to former Gotham University researcher Dr. Kirk Langstrom, and an advanced reptilian-dermal regeneration subject kept in deep sub-aquatic containment.
-
-"They aren't incarcerating prisoners out there—they’re manufacturing monsters," said bioethicist Dr. Leslie Thompkins after reviewing excerpts of the leaked logs. "And every single test subject was abducted off Gotham’s streets without a warrant or a trial."`
-      },
-      {
-        id: 'iss10-metro',
-        issue: 'Issue 10',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'MARTHA WAYNE LEADS PARK ROW SEARCH FOR MISSING SON BRUCE AS DPW ENGINEER VANISHES WITHOUT A TRACE',
-        subheadline: '21-year-old civil engineer Bruce Wayne has been missing for over a month after leaving work to look for childhood friend Waylon Jones.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — JULY 16, 2025',
-        summary: 'Armed with flyers and neighborhood volunteers, Martha Wayne has appealed to District Attorney candidate Harvey Dent for help finding her son Bruce, missing since mid-June.',
-        body: `PARK ROW — On lamp posts from 8th Street to Municipal Plaza, fresh paper flyers bear the photograph of 21-year-old Department of Public Works engineer Bruce Wayne—missing for more than a month after vanishing the same week as his lifelong friend, boxing coach Waylon Jones.
-
-Neighbors and coworkers told The Globe that Wayne—known across Park Row for repairing storm-damaged community centers and preventing last winter’s West 12th Street tunnel collapse—clocked out of his DPW shift in mid-June and never returned home.
-
-At City Hall yesterday afternoon, social worker Martha Wayne met privately with assistant prosecutor Harvey Dent to press for municipal phone and transit records, before returning to Park Row to hand out search flyers with neighborhood teens.
-
-"First my husband Thomas, then Waylon, and now my son," Martha Wayne told The Globe outside the community center. "I don't care how powerful the people behind these disappearances think they are—I am not stopping until Bruce comes home."`
-      },
-      {
-        id: 'iss10-investigative',
-        issue: 'Issue 10',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'WHO IS ‘DR. ARKHAM’? TRACING THE SECRET MEDICAL ARCHITECT BEHIND J.K. HOLDINGS’ HARBOR BLACK SITE',
-        subheadline: 'Corporate charters link the mysterious Ark-M chief physician to decades-old Gotham psychiatric trusts and offshore eugenics patents.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — JULY 16, 2025',
-        summary: 'Public records and leaked Ark-M clinical transcripts point to a female director operating under the legacy Arkham name with unlimited funding from Jack Grimm’s Bermuda trust.',
-        body: `GOTHAM CITY — In every leaked clinical memo emerging from Project Ark-M, one signature authorizes every surgical protocol, solitary confinement lockup, and behavioral conditioning trial: "Dr. Arkham."
-
-An investigation by The Gotham Globe into historical municipal hospital charters reveals that the Arkham family operated a private psychiatric asylum on Gotham’s northern outskirts until its quiet dissolution in the late 1990s—when its remaining endowment and biomedical archives were purchased by an anonymous European holding company later absorbed into J.K. Holdings.
-
-Intelligence sources familiar with the Janus Sovereign server cache tell The Globe that the current Dr. Arkham reports directly to J.K. Holdings principal Jack Grimm—and views Gotham not as a city, but as a closed laboratory for breaking and rebuilding human willpower.`
-      },
-      {
-        id: 'iss10-blotter',
-        issue: 'Issue 10',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Harbor Patrol Logs Unidentified Sub-Surface Breach Near Ark-M; Missing Persons Alert for Bruce Wayne',
-        subheadline: 'Coast Guard reports sonar contact & damaged perimeter fencing along East Breakwater.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — JULY 16, 2025',
-        summary: 'Coast Guard cutters respond to alarm beacons along Ark-M’s eastern seawall; GCPD posts citywide missing persons bulletin for DPW engineer Bruce Wayne, 21.',
-        body: `Coast Guard patrol boats responded to perimeter breach alarms along the eastern seawall of the Ark-M exclusion zone at 2:15 AM Wednesday after harbor sonar detected a massive, unidentified sub-surface wake heading toward the industrial docks. Separately, GCPD Missing Persons detectives renewed a citywide bulletin for Bruce Wayne, 21, last seen in Park Row in mid-June.`
-      },
-
-      // ==================== ISSUE 11 ("ABOMINATION: PART THREE") ====================
-      {
-        id: 'iss11-lead',
-        issue: 'Issue 11',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'GOLIATH IN GOTHAM: MASSIVE MERCENARY TEARS THROUGH EAST END',
-        headline: '‘A WALKING WEAPON OF MASS DESTRUCTION’: COLOSSAL MERCENARY ‘BANE’ SHATTERS EAST END BLOCK; BATMAN SPOTTED IN BRUTAL CLASH',
-        subheadline: 'After five weeks of silence, Gotham’s armored vigilante resurfaces in a cataclysmic street battle against a towering, venom-pumped operative that leaves municipal infrastructure in ruins.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — AUGUST 20, 2025',
-        summary: 'Gotham’s five-week reprieve ended in shattered concrete and twisted steel last night as The Batman re-emerged on the East End waterfront—only to be violently ambushed by the towering mercenary known as Bane.',
-        body: `GOTHAM CITY — For thirty-nine nights, Gotham wondered whether The Batman had died inside the offshore black site known as Ark-M. Last night, he returned—only to collide head-on with a nightmare of terrifying proportions.
-
-Shortly after 11:30 PM along the East End industrial corridor, residents reported seismic tremors and deafening impacts as the armored Bat-vigilante engaged a colossal, masked mercenary standing nearly ten feet tall and corded with glowing, pressurized chemical tubing.
-
-Eyewitnesses and dashcam footage reviewed by The Globe show the mercenary—identified by federal counter-terrorism sources as the Santa Prisca operative codenamed "Bane"—lifting a two-ton municipal utility van overhead and hurling it across four lanes of traffic before slamming the vigilante through the reinforced brick facade of a waterfront foundry.
-
-"The Batman hit him with everything he had—flashbangs, his chest axe, full-force strikes that would drop a concrete wall—and the giant didn't even blink," said dock foreman Hector Morales, who watched from an elevated gantry. "Every time those green tubes on his back hissed, he grew bigger, faster, and meaner. He wasn't fighting the Batman—he was dissecting him."
-
-GCPD tactical teams arriving twenty minutes later found the intersection cratered like an artillery range, pools of luminescent green fluid sizzling on the asphalt, and no sign of either combatant.`
-      },
-      {
-        id: 'iss11-crime',
-        issue: 'Issue 11',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'HARBOR TUNNEL BREAKOUT: MONSTROUS REPTILIAN FIGURE SPOTTED FLEEING ARK-M SEAWALL WITH INJURED CAPTIVE',
-        subheadline: 'Coast Guard thermal cameras capture towering, scaled humanoid swimming out of East Breakwater drainage culvert amid gunfire.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM HARBOR — AUGUST 20, 2025',
-        summary: 'Leaked Coast Guard infrared footage from the Ark-M exclusion zone reveals an armed prison break led by a massive, reptilian mutated subject escaping into Gotham’s storm sewers.',
-        body: `GOTHAM HARBOR — While city officials publicly insist that Project Ark-M remains a secure federal detention facility, leaked Coast Guard thermal surveillance footage obtained by The Gotham Globe confirms a violent subterranean breakout along the complex’s eastern seawall earlier this week.
-
-Recorded at 1:48 AM by a harbor patrol cutter stationed outside the two-mile exclusion perimeter, the grainy infrared video shows private Aethelgard security guards firing automatic weapons into a flooded storm-drainage culvert as an enormous, heavily muscled, reptilian-scaled humanoid bursts through a steel bulkhead—carrying a second, bloodied male escapee clear of the gunfire before vanishing into the main East River sewer interceptor.
-
-Biological weapons specialists consulted by The Globe noted that the figure’s elongated snout, dorsal ridges, and immense strength match redacted clinical notes leaked last month detailing Ark-M’s "sub-aquatic reptilian-dermal regeneration trials."
-
-In Park Row, friends and gym trainees of missing boxer Waylon Jones—who disappeared in May after an unmarked black sedan visited Croc’s Boxing & Conditioning—reacted to the leaked harbor reports with shock and grief, demanding federal marshals immediately raid the offshore facility.`
-      },
-      {
-        id: 'iss11-metro',
-        issue: 'Issue 11',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'PARK ROW VIGIL HELD FOR MISSING DPW ENGINEER BRUCE WAYNE AS FRIENDS FEAR ‘ARK-M’ ABDUCTION',
-        subheadline: 'Harvey Dent, Oswald Cobblepot, and Edward Nygma join Martha Wayne outside Croc’s Boxing Gym to demand answers.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — AUGUST 20, 2025',
-        summary: 'Over three hundred Park Row neighbors gathered by candlelight last night to demand federal action over the simultaneous disappearances of civil engineer Bruce Wayne and gym owner Waylon Jones.',
-        body: `PARK ROW — Holding candles and laminated missing-persons flyers outside the shuttered storefront of Croc’s Boxing & Conditioning, more than three hundred Park Row residents rallied last night to demand answers from City Hall and federal prosecutors regarding the fate of 21-year-old DPW engineer Bruce Wayne and boxing coach Waylon Jones.
-
-Standing beside Wayne’s mother, social worker Martha Wayne, were several of Bruce’s lifelong neighborhood friends—including assistant district attorney Harvey Dent, municipal transit consultant Edward Nygma, and former dockworker Oswald Cobblepot.
-
-"Bruce spent his life crawling under Gotham’s streets to keep our bridges and tunnels standing," Dent told the crowd, his voice tight with anger. "Now two of Park Row’s best men have vanished into thin air while an unaccountable offshore fortress operates in plain sight off our coast. If Washington won't subpoena J.K. Holdings and open Ark-M’s gates, Gotham’s own prosecutors will."`
-      },
-      {
-        id: 'iss11-investigative',
-        issue: 'Issue 11',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'PROJECT VENOM: INTERCEPTED MI6 DOSSIER EXPOSES HOW ‘BANE’ WAS ENGINEERED IN SANTA PRISCA—AND REBUILT AT ARK-M',
-        subheadline: 'Declassified intelligence briefing links Santa Prisca’s lethal super-steroid trials directly to Jack Grimm’s offshore medical directors.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — AUGUST 20, 2025',
-        summary: 'A leaked British intelligence dossier traces Bane’s towering physique and tactical genius to a decade-long chemical conditioning program funded by J.K. Holdings.',
-        body: `GOTHAM CITY — How does a single operative shatter fortified compounds in Geneva and toss municipal vehicles like toys on Gotham’s East End?
-
-A classified British MI6 intelligence assessment shared with The Gotham Globe reveals that the mercenary known as Bane is the sole surviving product of a brutal, decades-long human-enhancement program conducted inside the island prisons of Santa Prisca—and subsequently perfected by Project Ark-M’s biomedical division.
-
-According to the dossier—compiled by former MI6 field officer Alfred Pennyworth prior to his disappearance from British service—the subject was raised from infancy inside a subterranean military prison, enduring extreme physical conditioning paired with an experimental synthetic compound codenamed "Venom."
-
-Unlike earlier street-level neuro-steroids intercepted by Coast Guard customs at Pier 7 earlier this year, Ark-M’s refined Venom formula connects directly to the subject’s central nervous system via spinal ports—dramatically multiplying bone density, muscle mass, and reflex speed on command while leaving his tactical intellect intact.
-
-"He is not a mindless brute," the MI6 memo warns in bold type. "He studies an opponent’s habits, psychology, and weaknesses long before he strikes—and once he engages, he does not stop until the target is broken."`
-      },
-      {
-        id: 'iss11-blotter',
-        issue: 'Issue 11',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'East End Foundry Collapsed After Nighttime Clash; Hazardous Green Fluid Quarantined by DEP',
-        subheadline: 'Emergency street closures & bio-chemical containment bulletin.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'EAST END GOTHAM — AUGUST 20, 2025',
-        summary: 'Department of Environmental Protection hazmat crews cordon off four blocks of Water Street to neutralize luminescent green chemical residue recovered after last night’s clash.',
-        body: `Department of Environmental Protection hazmat teams cordoned off four blocks along Water Street and the East End waterfront early Wednesday after structural engineers condemned a collapsed brick foundry following last night’s clash between The Batman and an unidentified giant assailant. Samples of a glowing green, high-viscosity fluid found pooling on the street have been transferred under armed guard to federal biochemists.`
-      },
-
-      // ==================== ISSUE 12 ("ABOMINATION: PART FOUR") ====================
-      {
-        id: 'iss12-lead',
-        issue: 'Issue 12',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'REIGN OF TERROR: UNKNOWN ASSAILANT CRIPPLES PARK ROW TRIO',
-        headline: 'SURGICAL SAVAGERY IN PARK ROW: THREE LIFELONG FRIENDS OF MISSING ENGINEER LEFT CATASTROPHICALLY INJURED IN COORDINATED ATTACKS',
-        subheadline: 'Assistant DA Harvey Dent, consultant Edward Nygma, and Oswald Cobblepot rushed to Gotham General ICU with precision-inflicted trauma bearing the signature of Santa Prisca giant "Bane."',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — SEPTEMBER 10, 2025',
-        summary: 'A wave of chilling, surgical brutality struck Park Row overnight as three prominent neighborhood figures—all childhood friends of missing DPW engineer Bruce Wayne—were systematically maimed and left alive as a terrifying warning.',
-        body: `GOTHAM CITY — Gotham woke up to a new and deeply personal brand of terror this morning after three lifelong Park Row residents—all close childhood friends of missing city engineer Bruce Wayne and vanished boxing coach Waylon Jones—were admitted to the Gotham General Hospital intensive care unit following a series of synchronized, shockingly precise attacks.
-
-Hospital trauma records and law enforcement sources briefed on the investigation confirmed that Assistant District Attorney Harvey Dent, municipal systems consultant Edward Nygma, and former dockworker Oswald Cobblepot were targeted separately across downtown Gotham over a four-hour span—and deliberately kept alive with catastrophic, life-altering injuries.
-
-At Gotham General, attending physician Dr. Leslie Thompkins described the trauma inflicted upon Cobblepot as unlike anything seen in civilian emergency medicine: virtually every major bone in his torso and limbs had been fractured with surgical precision while deliberately sparing vital organs—permanently compressing his stature and leaving him in acute, continuous pain.
-
-In adjacent trauma bays, Dent is being treated for severe unilateral cranial trauma and thermal burns across half his face and torso, while Nygma underwent emergency neurosurgical stabilization following blunt-force cranial impact that left his frontal lobe exposed.
-
-"This wasn't a mugging, and it wasn't a gang hit," said one senior GCPD Major Crimes detective outside the hospital perimeter. "Whoever did this had the strength to tear an armored car apart—and the anatomical discipline to stop a millimeter short of killing any of them. He wasn't eliminating witnesses. He was sending a message straight to whoever they’re protecting."`
-      },
-      {
-        id: 'iss12-crime',
-        issue: 'Issue 12',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'DA’S OFFICE PARALYZED AS PROSECUTOR HARVEY DENT HOSPITALIZED DAYS BEFORE FILING ‘ARK-M’ SUBPOENAS',
-        subheadline: 'Sealed grand jury filings targeting J.K. Holdings and Aethelgard Bio-Logistics stalled after lead prosecutor suffers severe cranial and burn trauma.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — SEPTEMBER 10, 2025',
-        summary: 'Just forty-eight hours before Assistant District Attorney Harvey Dent was scheduled to seek emergency federal injunctions against the Ark-M harbor black site, the brutal attack has thrown the prosecution into disarray.',
-        body: `GOTHAM CITY — Inside the Gotham County District Attorney’s Office this morning, prosecutors scrambled to secure locked evidentiary vaults after lead special-investigations attorney Harvey Dent was critically injured in last night’s coordinated Park Row terror wave.
-
-According to two courthouse officials familiar with the docket, Dent had spent the past three weeks assembling a sweeping grand jury presentation linking offshore shell entity J.K. Holdings, Pale Horse Maritime, and Aethelgard Bio-Logistics to the abductions of Park Row citizens Waylon Jones and Bruce Wayne.
-
-Crime-scene technicians processing Dent’s ransacked downtown apartment recovered a single piece of forensic evidence left deliberately on his desk: a standard Park Row poker chip, seared black across exactly half of its surface.
-
-"Harvey was forty-eight hours away from putting J.K. Holdings’ local attorneys under oath," one colleague told The Globe. "Whoever burned half his face and left that poker chip wanted every prosecutor in this building to know what happens if they touch Ark-M."`
-      },
-      {
-        id: 'iss12-metro',
-        issue: 'Issue 12',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'MISSING ENGINEER BRUCE WAYNE SPOTTED RETURNING TO PARK ROW AFTER NEARLY THREE MONTHS; POLICE SEEK INTERVIEW',
-        subheadline: 'Neighbors report gaunt, heavily bruised 24-year-old reuniting with mother Martha Wayne hours after horrific hospital admissions.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — SEPTEMBER 10, 2025',
-        summary: 'After vanishing in mid-June and sparking citywide candlelight vigils, DPW engineer Bruce Wayne quietly returned to his mother’s Park Row apartment last night—just as news broke of the brutal attacks on his closest friends.',
-        body: `PARK ROW — After eighty-four days without a word, a phone call, or a bank transaction, 21-year-old Department of Public Works engineer Bruce Wayne returned unexpectedly to Park Row last night—walking past startled neighbors into his mother Martha Wayne’s apartment building shortly before midnight.
-
-Tenants on the third floor told The Globe that Wayne appeared gaunt, heavily bruised, and visibly exhausted, bearing bandages beneath a heavy hooded jacket. Moments after he entered the apartment, neighbors heard emotional cries followed by a frantic dash toward Gotham General Hospital—where his lifelong friends Oswald Cobblepot, Harvey Dent, and Edward Nygma had just been admitted to intensive care.
-
-GCPD Missing Persons detectives confirmed early Wednesday that they have closed Wayne’s active disappearance bulletin, though Major Crimes investigators are seeking to interview him regarding his whereabouts over the past three months and any possible connection to the targeted attacks on his circle.`
-      },
-      {
-        id: 'iss12-investigative',
-        issue: 'Issue 12',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'PHANTOM IN THE CATWALK: MYSTERIOUS HELMETED INTRUDER WITH ARTICULATED WHIP-TAIL SPOTTED AT HARBOR WAREHOUSE',
-        subheadline: 'Security footage from abandoned East End depot captures agile figure in feline-eared visor neutralizing armed operative amid rumors of underground "Red Hood" cells.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM HARBOR — SEPTEMBER 10, 2025',
-        summary: 'As Bane’s reign of terror grips Gotham, grainy industrial surveillance footage reveals a sleek, helmeted vigilante—and whispers of an armed underground resistance calling themselves the Red Hoods.',
-        body: `GOTHAM HARBOR — Amid the carnage left across Park Row last night, a startling new player has emerged in Gotham’s escalating shadow war.
-
-Surveillance video recovered from a shuttered dry-dock warehouse along the East End waterfront—the same industrial district where The Batman clashed with the giant mercenary Bane last month—shows a slender, extraordinarily agile intruder wearing a featureless, feline-eared tactical helmet and wielding an articulated mechanical whip-tail dropping from upper support rafters to incapacitate an armed operative in seconds.
-
-Ballistics and trace-fiber analysts note that the intruder’s grappling hardware matches high-tensile micro-filaments recovered earlier this year during the unsolved Bristol Township penthouse burglaries targeting J.K. Holdings executives.
-
-Meanwhile, street-level informants in the Narrows report that splinter crews of disillusioned youth have begun spray-painting crimson hoods across concrete underpasses—a decentralized underground resistance quietly organizing against Ark-M’s private security contractors.`
-      },
-      {
-        id: 'iss12-blotter',
-        issue: 'Issue 12',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Gotham General ICU Placed Under Armed Guard; Sewer Maintenance Crews Report Massive Scaled Creature',
-        subheadline: 'Overnight hospital lockdown & DEP subterranean storm-drain alert.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM CITY — SEPTEMBER 10, 2025',
-        summary: 'GCPD stations tactical units outside Gotham General Hospital ICU following Park Row attacks; DEP sewer inspectors flee East River interceptor after encountering nine-foot reptilian creature.',
-        body: `GCPD Commissioner Harvey Bullock ordered round-the-clock armed patrols inside the 4th-floor intensive care corridor at Gotham General Hospital early Wednesday to protect surviving victims of last night’s Park Row assaults. Separately, Department of Environmental Protection sewer maintenance crews evacuated the East River main interceptor tunnel at 3:10 AM after encountering a massive, crocodile-like humanoid weeping in the storm drains.`
-      },
-
-      // ==================== ISSUE 13 ("ABOMINATION: PART FIVE") ====================
-      {
-        id: 'iss13-lead',
-        issue: 'Issue 13',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'TITANS CLASH AT PIER 14: BATMAN & REPTILIAN GIANT BATTLE BANE',
-        headline: '‘THE SKY LIT UP LIKE THUNDER’: BATMAN RETURNS WITH VENGEANCE IN CATACLYSMIC PIER 14 SHOWDOWN AGAINST MERCENARY GIANT ‘BANE’',
-        subheadline: 'Armed with a severed battle-axe and aided by a towering reptilian ally emerging from the East River, Gotham’s vigilante tears open Bane’s chemical Venom rig in a shattering waterfront battle.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM HARBOR — OCTOBER 8, 2025',
-        summary: 'Nearly a month after Park Row was left in mourning, The Batman re-emerged on the waterfront last night—unleashing a ferocious counterattack against Bane alongside the mutated reptilian escapee from Ark-M.',
-        body: `GOTHAM HARBOR — The earth shook from Tricorner Island to Burnley last night as Gotham’s long-awaited reckoning finally arrived on the scorched concrete of Pier 14—where The Batman collided once again with the ten-foot mercenary known as Bane in a battle that pulverized three maritime warehouses and shook windows two miles inland.
-
-According to harbor pilots and Coast Guard watchstanders who witnessed the midnight clash, the vigilante did not fight alone. Moments after Bane hurled a shipping crane across the pier, the storm-drainage floodgates blew outward—unleashing the massive, crocodile-scaled creature first spotted fleeing Project Ark-M’s seawall in August.
-
-Together, the armored vigilante and the towering reptilian giant tore into Bane’s pressurized chemical tubing, severing the luminescent green Venom conduits feeding his spine before the Batman drove his signature chest-mounted battle-axe deep into the mercenary’s shoulder armor.
-
-"Every time that giant swung, steel girders folded like cardboard—and the Bat just kept getting back up," said tugboat captain Sal Maroni Jr., who watched through binoculars from the main channel. "When those green hoses popped, it sounded like a steam boiler exploding. By the time harbor patrol boats reached the dock, the pier was a crater and all three of them had vanished into the fog."`
-      },
-      {
-        id: 'iss13-crime',
-        issue: 'Issue 13',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'MI6 OPERATIVE ALFRED PENNYWORTH FOUND CRITICALLY WOUNDED IN EAST END SAFEHOUSE AFTER ‘BANE’ AMBUSH',
-        subheadline: 'Former British intelligence officer hospitalized under armed federal guard following brutal interrogation inside abandoned warehouse.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM CITY — OCTOBER 8, 2025',
-        summary: 'Hours before the Pier 14 harbor clash, emergency responders discovered ex-MI6 agent Alfred Pennyworth battered inside a shattered East End loft—bearing tactical maps linking Bane to Ark-M’s command ship.',
-        body: `GOTHAM CITY — Federal counter-terrorism agents placed an entire surgical wing of Mercy General Hospital under lockdown early Wednesday after GCPD patrol units discovered former British MI6 intelligence officer Alfred Pennyworth critically injured inside a ransacked East End warehouse loft.
-
-Law enforcement sources briefed on the scene told The Globe that Pennyworth—who had been shadowing Bane’s movements since the Santa Prisca mercenary arrived in Gotham—suffered severe blunt-force fractures and lacerations during what investigators believe was a preemptive ambush by Bane prior to last night’s harbor battle.
-
-Inside the loft, federal agents recovered high-resolution satellite reconnaissance photographs of Project Ark-M’s offshore platform, encrypted radio transceivers, and hand-annotated schematics pinpointing the exact pier where Bane’s supply barge was docked.`
-      },
-      {
-        id: 'iss13-metro',
-        issue: 'Issue 13',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: 'PARK ROW RALLIES BEHIND INJURED FRIENDS AS CITY COUNCIL DEMANDS IMMEDIATE SEIZURE OF ‘ARK-M’ ASSETS',
-        subheadline: 'Martha Wayne and former Mayor Jim Gordon lead candlelight march outside City Hall demanding justice for Harvey Dent, Oswald Cobblepot, and Edward Nygma.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'DOWNTOWN GOTHAM — OCTOBER 8, 2025',
-        summary: 'Hundreds of Park Row residents marched from 8th Street to Municipal Plaza today as Oswald Cobblepot, Harvey Dent, and Edward Nygma remain in intensive care following last month’s brutal attacks.',
-        body: `DOWNTOWN GOTHAM — Carrying banners reading "NO MORE BLACK SITES" and "JUSTICE FOR PARK ROW," hundreds of residents marched across downtown Gotham this morning to demand that state and federal prosecutors freeze all assets belonging to J.K. Holdings and Aethelgard Bio-Logistics.
-
-At Gotham General Hospital, doctors report that Oswald Cobblepot, Assistant District Attorney Harvey Dent, and consultant Edward Nygma remain in stable but guarded condition in the intensive care unit—where childhood friend Bruce Wayne and his mother Martha Wayne have maintained a near-constant bedside vigil.
-
-"They tried to break Park Row by hurting the people who stood up for this neighborhood," former Mayor Jim Gordon told marchers outside City Hall. "Instead, they woke the entire city up."`
-      },
-      {
-        id: 'iss13-investigative',
-        issue: 'Issue 13',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'TRACING THE PIER 14 CARGO: HOW J.K. HOLDINGS SHIPPED UNREFINED ‘VENOM’ DIRECTLY INTO GOTHAM HARBOR',
-        subheadline: 'Seized manifests from last night’s battleground reveal weekly maritime runs between Ark-M’s offshore platform and Pier 14.',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM HARBOR — OCTOBER 8, 2025',
-        summary: 'Shipping containers ruptured during last night’s Pier 14 battle held pressurized canisters of Ark-M’s experimental Venom compound—confirming Jack Grimm’s syndicate was preparing a citywide rollout.',
-        body: `GOTHAM HARBOR — Hazmat teams sifting through the twisted wreckage of Pier 14 this morning uncovered far more than battle debris: inside three ruptured steel shipping containers bearing the crest of Pale Horse Maritime, investigators found dozens of pressurized stainless-steel cylinders filled with luminescent green Venom compound.
-
-According to customs bills of lading recovered from the pier’s harbormaster office, the containers arrived less than six hours before the Batman’s assault aboard a supply tender originating directly from Project Ark-M’s offshore exclusion zone.
-
-Federal biochemists warn that the shipment contained enough concentrated neuro-steroid catalyst to supply an entire private mercenary regiment—suggesting J.K. Holdings principal Jack Grimm was preparing to deploy additional Venom-enhanced operatives across Gotham before last night’s battle crippled the supply line.`
-      },
-      {
-        id: 'iss13-blotter',
-        issue: 'Issue 13',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Pier 14 Declared Federal Crime Scene; Unknown Vigilante in Feline Helmet Spotted Near Mercy Hospital',
-        subheadline: 'Coast Guard harbor closure & overnight Midtown rooftop sighting.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'GOTHAM HARBOR — OCTOBER 8, 2025',
-        summary: 'Coast Guard closes Pier 12 through Pier 16 following structural collapse; Midtown patrols log sighting of agile feline-helmeted intruder near Mercy General Hospital.',
-        body: `The U.S. Coast Guard has closed maritime traffic between Pier 12 and Pier 16 after structural engineers declared Pier 14 unsafe following last night’s waterfront battle. Separately, GCPD units stationed outside Mercy General Hospital reported spotting a slender figure wearing a feline-eared helmet scaling an adjacent rooftop shortly after midnight before disappearing across the Midtown skyline.`
-      },
-
-      // ==================== SPECIAL WIRE II (2025 ANNUAL — OCTOBER 29, 2025) ====================
+      // ==================== SPECIAL WIRE 2 (2025 ANNUAL — OCTOBER 29, 2025) ====================
       {
         id: 'ann25-lead',
-        issue: 'Special Wire II',
+        issue: 'Special Wire 2',
         section: 'Front Page',
         isBanner: true,
         bannerText: 'SLAUGHTER SWAMP MILITIA CRUSHED; CUSTOM BATMOBILE SPOTTED',
@@ -1749,7 +718,7 @@ Moments later, witnesses heard the deafening roar of a twin-turbocharged V8 engi
       },
       {
         id: 'ann25-crime',
-        issue: 'Special Wire II',
+        issue: 'Special Wire 2',
         section: 'Crime & Courts',
         isBanner: false,
         bannerText: '',
@@ -1766,7 +735,7 @@ Instead of an arsenal, the gang walked into an empty gun cabinet and an elderly 
       },
       {
         id: 'ann25-metro',
-        issue: 'Special Wire II',
+        issue: 'Special Wire 2',
         section: 'Metro',
         isBanner: false,
         bannerText: '',
@@ -1783,7 +752,7 @@ Community outreach workers across Park Row and Burnley say Pendelton’s account
       },
       {
         id: 'ann25-investigative',
-        issue: 'Special Wire II',
+        issue: 'Special Wire 2',
         section: 'Investigative',
         isBanner: false,
         bannerText: '',
@@ -1800,7 +769,7 @@ Sheriff’s investigators examining deep mud ruts and a sheared titanium skid-pl
       },
       {
         id: 'ann25-blotter',
-        issue: 'Special Wire II',
+        issue: 'Special Wire 2',
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
@@ -1812,97 +781,10 @@ Sheriff’s investigators examining deep mud ruts and a sheared titanium skid-pl
         body: `State Troopers booked nineteen members of an unregistered extremist militia on aggravated assault and weapons charges early Wednesday after paramedics treated the suspects for severe non-lethal fractures along the Slaughter Swamp access road. Separately, county social services dispatched mobile medical vans and food supplies to assist displaced families sheltering at the encampment.`
       },
 
-      // ==================== ISSUE 14 ("ABOMINATION: CONCLUSION") ====================
-      {
-        id: 'iss14-lead',
-        issue: 'Issue 14',
-        section: 'Front Page',
-        isBanner: true,
-        bannerText: 'THE BATTLE OF GOTHAM ARENA: BATMAN & ALLIES TOPPLE BANE LIVE ON AIR',
-        headline: '‘ALL OF GOTHAM WAS WATCHING’: BATMAN, CATWOMAN & REPTILIAN GIANT TOPPLE ‘BANE’ IN LIVE-BROADCAST ARENA WAR',
-        subheadline: 'Pirate Red Hood drones stream the brutal championship showdown to millions after Mayor Hill’s emergency curfew fails to seal Gotham Arena.',
-        byline: 'By Vicki Vale | Senior Metro Correspondent',
-        dateline: 'GOTHAM CITY — NOVEMBER 26, 2025',
-        summary: 'In a jaw-dropping spectacle streamed across every screen in the five boroughs, The Batman—aided by Catwoman and the mutated Waylon Jones—dismantled the regenerating mercenary giant Bane inside Gotham Arena.',
-        body: `GOTHAM CITY — Millions of Gothamites watched in stunned silence from living rooms, corner diners, and subway platforms last night as the months-long reign of terror waged by the Santa Prisca mercenary giant "Bane" ended beneath the floodlights of Gotham Arena.
-
-Hours after Acting Mayor Hamilton Hill went on television to dismiss rumors of a public challenge and declare an immediate citywide curfew, barricades around the downtown stadium were breached—and dozens of unauthorized "Red Hood" camera drones hijacked municipal broadcast frequencies to livestream the clash across all five boroughs.
-
-Witnesses and broadcast recordings show the towering Bat-vigilante trading catastrophic blows with the regenerating colossus beneath the stadium’s central scoreboard—at one point absorbing Venom surges of his own before being joined in the ring by the agile, feline-helmeted intruder dubbed "Catwoman" and the massive crocodile-scaled escapee from Project Ark-M.
-
-Together, the unlikely coalition overloaded Bane’s spinal Venom regulators and severed his regenerative lifeline, leaving the once-unstoppable mercenary broken in the center of the ring before GCPD tactical units could breach the floor.`
-      },
-      {
-        id: 'iss14-crime',
-        issue: 'Issue 14',
-        section: 'Crime & Courts',
-        isBanner: false,
-        bannerText: '',
-        headline: 'MAYOR HILL ACCUSED OF COLLUDING WITH ‘ARK-M’ OPERATIVES TO SUPPRESS ARENA BROADCAST & SHIELD BANE',
-        subheadline: 'Leaked dispatch transcripts show City Hall ordered GCPD tactical squads to stand down during Bane’s arrival while arresting civilian whistleblowers.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'DOWNTOWN GOTHAM — NOVEMBER 26, 2025',
-        summary: 'Emergency ethics hearings are looming at City Hall after leaked police radio logs revealed Acting Mayor Hamilton Hill worked behind the scenes to cover up Bane’s presence prior to last night’s stadium battle.',
-        body: `DOWNTOWN GOTHAM — Even before the floodlights dimmed inside Gotham Arena last night, a political firestorm was erupting inside City Hall over Acting Mayor Hamilton Hill’s frantic televised press conference attempting to deny the showdown would take place.
-
-Internal GCPD command logs leaked to The Gotham Globe this morning show that Hill’s office bypassed Commissioner Harvey Bullock to issue direct stand-down orders along Bane’s transit route—while simultaneously routing municipal security contracts through Grimm & Associates Actuarial, the offshore shell firm tied to Project Ark-M.
-
-"The Mayor didn't declare that curfew to protect Gotham citizens," Councilwoman Bella Reál charged on the steps of Municipal Plaza at dawn. "He declared it to keep witnesses off the streets while J.K. Holdings’ private executioner finished his job."`
-      },
-      {
-        id: 'iss14-metro',
-        issue: 'Issue 14',
-        section: 'Metro',
-        isBanner: false,
-        bannerText: '',
-        headline: '‘RED HOOD’ DRONE NETWORK & PARK ROW VOLUNTEERS HAILED FOR KEEPING CITY INFORMED DURING CURFEW BLACKOUT',
-        subheadline: 'Decentralized Narrows youth collective bypasses municipal signal jammers as Park Row residents celebrate survival of their neighborhood.',
-        byline: 'By Alexander Knox | Neighborhoods Reporter',
-        dateline: 'PARK ROW — NOVEMBER 26, 2025',
-        summary: 'As municipal emergency channels went dark during last night’s curfew, a grassroots network calling itself the Red Hoods kept live drone feeds running over Gotham Arena—inspiring relief across Park Row.',
-        body: `PARK ROW — When City Hall ordered local television stations to cut live feeds from downtown Gotham at 10:15 PM last night, residents from Crime Alley to Burnley feared the worst. Within minutes, however, crisp aerial feeds streamed by a decentralized collective calling itself the "Red Hoods" bypassed municipal jammers and lit up phones across the city.
-
-Outside Gotham General Hospital this morning—where Park Row friends Oswald Cobblepot, Harvey Dent, and Edward Nygma continue their long recovery from Bane’s September attacks—neighbors embraced and cheered the news of the mercenary’s defeat.
-
-"For months they tried to break this neighborhood by taking our people and hurting our friends," said social worker Martha Wayne outside the Park Row Community Center. "Last night they learned Gotham doesn't kneel."`
-      },
-      {
-        id: 'iss14-investigative',
-        issue: 'Issue 14',
-        section: 'Investigative',
-        isBanner: false,
-        bannerText: '',
-        headline: 'CATASTROPHE IN THE CARIBBEAN: SANTA PRISCA OBLITERATED IN UNEXPLAINED BLAST HOURS AFTER BANE’S CAPTURE',
-        subheadline: 'Pentagon satellites detect massive thermobaric detonation wiping out the island nation—linked to offshore command relays registered to "J.K.R."',
-        byline: 'By Jack Ryder & Vicki Vale | Globe Investigative Desk',
-        dateline: 'GOTHAM CITY — NOVEMBER 26, 2025',
-        summary: 'In a chilling postscript to last night’s arena battle, U.S. naval reconnaissance satellites detected a catastrophic explosion that devastated the island of Santa Prisca—Bane’s homeland—minutes after an encrypted video call from J.K. Holdings.',
-        body: `GOTHAM CITY — Even as Gotham celebrates the downfall of Bane inside Gotham Arena, intelligence sources in Washington tell The Gotham Globe that a far darker power has just demonstrated its reach across the Western Hemisphere.
-
-At 2:14 AM EST—less than two hours after Bane was incapacitated in Gotham—Pentagon early-warning satellites registered a massive, non-nuclear thermobaric detonation across the sovereign Caribbean island of Santa Prisca, destroying its primary port, military garrison, and surrounding civilian settlements in seconds.
-
-According to signals-intelligence analysts familiar with the Janus Sovereign and Ark-M intercepts, the detonation command was triggered via an offshore satellite uplink bearing the corporate identifier "J.K.R."—the exact initials tied to J.K. Holdings principal Jack Grimm, also known in intelligence files as "The Joker."
-
-"Bane fought in Gotham because J.K. Holdings promised him his homeland and family would be spared," one federal intelligence official told The Globe. "The moment he lost, his employer erased the entire island off the map."`
-      },
-      {
-        id: 'iss14-blotter',
-        issue: 'Issue 14',
-        section: 'Police Blotter',
-        isBanner: false,
-        bannerText: '',
-        headline: 'Gotham Arena Sealed for Structural Inspection; Young EMT Dick Grayson Commended for Trauma Response',
-        subheadline: 'Overnight emergency medical citations & Ark-M harbor exclusion update.',
-        byline: 'By GCPD Public Information Wire',
-        dateline: 'DOWNTOWN GOTHAM — NOVEMBER 26, 2025',
-        summary: 'Gotham Arena closed indefinitely following catastrophic structural damage; rookie municipal EMT Dick Grayson commended for evacuating wounded bystanders near the stadium perimeter.',
-        body: `Gotham Arena has been condemned pending structural engineering review after last night’s clash shattered support trusses and ruptured underground utility mains. Separately, Gotham EMS supervisors issued a commendation to rookie emergency medical technician Dick Grayson for his rapid triage and evacuation of injured bystanders outside the arena’s east gate.`
-      },
-
-      // ==================== SPECIAL WIRE III (ISSUES 7–14 THREADS & SEEDS) ====================
+      // ==================== SPECIAL WIRE 3 (ISSUES 7–14 THREADS & SEEDS) ====================
       {
         id: 'wire2-grimm-web',
-        issue: 'Special Wire III',
+        issue: 'Special Wire 3',
         section: 'Front Page',
         isBanner: true,
         bannerText: 'THE ARCHITECT IN THE SHADOWS: JACK GRIMM’S GOTHAM EMPIRE',
@@ -1921,7 +803,7 @@ Even more alarming, municipal procurement filings obtained this week show that w
       },
       {
         id: 'wire2-parkrow-aftermath',
-        issue: 'Special Wire III',
+        issue: 'Special Wire 3',
         section: 'Metro',
         isBanner: false,
         bannerText: '',
@@ -1940,7 +822,7 @@ In the Narrows, former transit consultant Edward Nygma has boarded up his apartm
       },
       {
         id: 'wire2-redhood-grayson',
-        issue: 'Special Wire III',
+        issue: 'Special Wire 3',
         section: 'Metro',
         isBanner: false,
         bannerText: '',
@@ -1957,24 +839,14 @@ Along the stadium perimeter, their improvised civilian rescue lines worked side 
       },
       {
         id: 'wire2-klay-langstrom',
-        issue: 'Special Wire III',
+        issue: 'Special Wire 3',
         section: 'Investigative',
         isBanner: false,
         bannerText: '',
         headline: 'MISSING SCIENTISTS & THE ‘K.L.A.Y.’ BIOME: WHAT ESCAPED ARK-M’S LABS DURING THE HARBOR BREAKOUTS?',
-        subheadline: 'Unsealed biomedical manifests raise alarms over Dr. Kirk Langstrom’s chimeric splicing trials and unstable metamorphic samples missing from the offshore black site.',
-        byline: 'By Jack Ryder | Investigative Crime Desk',
-        dateline: 'GOTHAM HARBOR — DECEMBER 3, 2025',
-        summary: 'While Waylon Jones’s reptilian transformation shocked the city at Gotham Arena, leaked Ark-M inventory logs indicate other experimental subjects and compounds remain unaccounted for.',
-        body: `GOTHAM HARBOR — Now that millions of Gothamites have witnessed the tragic, towering reptilian mutation of former Crime Alley boxing coach Waylon Jones on live television, federal bio-security investigators are urgently revisiting the leaked clinical logs seized from Project Ark-M earlier this summer.
-
-According to internal laboratory transfer sheets reviewed by The Globe, Ark-M’s subterranean biomes housed at least four other high-containment biological projects—several of which registered "containment integrity loss" during the August seawall breach and November’s harbor tremors.
-
-Foremost among federal concerns are missing canisters of the semi-sentient metamorphic compound designated "K.L.A.Y."—a cellular-mimicry resin developed in Hollywood and Gotham labs—as well as the unexplained disappearance of former Gotham University acoustic-genetics researcher Dr. Kirk Langstrom, whose final clinical notes documented successful chiropteran-human gene splicing trials inside Biome 4.`
-      },
-      {
+<!-- ... existing code ...
         id: 'wire2-subterranean-eden',
-        issue: 'Special Wire III',
+        issue: 'Special Wire 3',
         section: 'Investigative',
         isBanner: false,
         bannerText: '',
@@ -1991,7 +863,7 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       },
       {
         id: 'wire2-blotter-arkm-silent',
-        issue: 'Special Wire III',
+        issue: 'Special Wire 3',
         section: 'Police Blotter',
         isBanner: false,
         bannerText: '',
@@ -2018,20 +890,20 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
     const STORY_ARCS = [
       {
         id: 'arc-zoo',
-        label: 'The Zoo Arc (Issues 1–6)',
-        shortLabel: 'THE ZOO ARC',
+        label: 'The Zoo (Issues 1–6)',
+        shortLabel: 'THE ZOO',
         issues: ['Issue 1', 'Issue 2', 'Issue 3', 'Issue 4', 'Issue 5', 'Issue 6']
       },
       {
         id: 'arc-zero',
-        label: 'Absolute Zero Arc (Issues 7–8)',
-        shortLabel: 'ABSOLUTE ZERO ARC',
+        label: 'Absolute Zero (Issues 7–8)',
+        shortLabel: 'ABSOLUTE ZERO',
         issues: ['Issue 7', 'Issue 8']
       },
       {
         id: 'arc-abomination',
-        label: 'Abomination Arc (Issues 9–14)',
-        shortLabel: 'ABOMINATION ARC',
+        label: 'Abomination (Issues 9–14)',
+        shortLabel: 'ABOMINATION',
         issues: ['Issue 9', 'Issue 10', 'Issue 11', 'Issue 12', 'Issue 13', 'Issue 14']
       }
     ];
@@ -2308,9 +1180,9 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       });
       return Array.from(seen).sort((a, b) => {
         const orderScore = (label) => {
-          if (label === 'Special Wire') return 6.5;
-          if (label === 'Special Wire II') return 13.5;
-          if (label === 'Special Wire III') return 14.5;
+          if (label === 'Special Wire' || label === 'Special Wire 1') return 6.5;
+          if (label === 'Special Wire 2' || label === 'Special Wire II') return 13.5;
+          if (label === 'Special Wire 3' || label === 'Special Wire III') return 14.5;
           const n = parseInt(label.replace(/\D+/g, ''), 10);
           return isNaN(n) ? 999 : n;
         };
@@ -2344,7 +1216,7 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         <button
           type="button"
           onclick="selectLatestEdition()"
-          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm cursor-pointer transition ${isLatestSelected ? 'bg-ink text-newsprint' : 'bg-newsprintDark/70 text-ink hover:bg-ink/15'}"
+          class="shrink-0 whitespace-nowrap font-oswald text-xs font-bold uppercase tracking-wider px-2 py-1.5 rounded-sm cursor-pointer transition ${isLatestSelected ? 'bg-ink text-newsprint' : 'bg-newsprintDark/70 text-ink hover:bg-ink/15'}"
         >
           Latest (${escapeHTML(latestEdition)})
         </button>
@@ -2352,7 +1224,7 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         <select
           aria-label="Back Issues"
           onchange="selectBackIssue(this.value)"
-          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedBackIssue ? 'bg-ink text-newsprint border-ink' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
+          class="shrink-0 font-oswald text-xs font-bold uppercase tracking-wider px-2 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedBackIssue ? 'bg-ink text-newsprint border-ink' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
         >
           <option value="">Back Issues (${backIssues.length}) ▾</option>
           ${backIssues.map(iss => `<option value="${escapeAttr(iss)}" ${selectedBackIssue === iss ? 'selected' : ''}>${escapeHTML(iss)}</option>`).join('')}
@@ -2361,25 +1233,25 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         <select
           aria-label="Special Wires"
           onchange="selectSpecialWire(this.value)"
-          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedWire ? 'bg-ink text-newsprint border-ink' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
+          class="shrink-0 font-oswald text-xs font-bold uppercase tracking-wider px-2 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedWire ? 'bg-ink text-newsprint border-ink' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
         >
           <option value="">Special Wires (${specialWires.length}) ▾</option>
           ${specialWires.map(w => `<option value="${escapeAttr(w)}" ${selectedWire === w ? 'selected' : ''}>${escapeHTML(w)}</option>`).join('')}
         </select>
 
         <select
-          aria-label="Story Arcs"
+          aria-label="Stories"
           onchange="selectStoryArc(this.value)"
-          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedArc ? 'bg-crimson text-white border-crimson' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
+          class="shrink-0 font-oswald text-xs font-bold uppercase tracking-wider px-2 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedArc ? 'bg-crimson text-white border-crimson' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
         >
-          <option value="">Story Arcs ▾</option>
+          <option value="">Stories (${STORY_ARCS.length}) ▾</option>
           ${STORY_ARCS.map(arc => `<option value="${escapeAttr(arc.id)}" ${selectedArc === arc.id ? 'selected' : ''}>${escapeHTML(arc.label)}</option>`).join('')}
         </select>
 
         <button
           type="button"
           onclick="selectAllEditions()"
-          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm cursor-pointer transition ${isAllSelected ? 'bg-ink text-newsprint' : 'bg-newsprintDark/70 text-ink hover:bg-ink/15'}"
+          class="shrink-0 whitespace-nowrap font-oswald text-xs font-bold uppercase tracking-wider px-2 py-1.5 rounded-sm cursor-pointer transition ${isAllSelected ? 'bg-ink text-newsprint' : 'bg-newsprintDark/70 text-ink hover:bg-ink/15'}"
         >
           All Archives
         </button>
@@ -2516,9 +1388,13 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       // Separate Blotter items from main editorial stories
       const blotterItems = filtered.filter(a => a.section === 'Police Blotter');
       const editorialItems = filtered.filter(a => a.section !== 'Police Blotter');
+      const isFocusedEditorialSection = activeSection === 'Investigative' || activeSection === 'Opinion';
+      const isPoliceBlotterSection = activeSection === 'Police Blotter';
 
-      // Pick Lead Story (newest when viewing All/Search, or opening lead for a specific Issue/Arc)
-      const leadPool = (isSearching || filterMode === 'all') ? [...editorialItems].reverse() : editorialItems;
+      // Pick Lead Story (newest when viewing All/Search/Focused Sections, or opening lead for a specific Issue/Arc)
+      const leadPool = (isSearching || filterMode === 'all' || isFocusedEditorialSection)
+        ? [...editorialItems].reverse()
+        : (isPoliceBlotterSection ? [...blotterItems].reverse() : editorialItems);
       const leadStory =
         leadPool.find(a => a.isBanner) ||
         leadPool.find(a => a.section === 'Front Page') ||
@@ -2559,18 +1435,32 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         </button>
       `;
 
-      // Remaining editorial items split into Secondary Grid (Metro / Crime & Courts / Front Page) & Sidebar (Investigative / Opinion)
-      const remaining = editorialItems.filter(a => a.id !== leadStory.id);
-      const sidebarStoriesAll = remaining.filter(a => a.section === 'Opinion' || a.section === 'Investigative');
-      const secondaryStoriesAll = remaining.filter(a => a.section !== 'Opinion' && a.section !== 'Investigative');
+      // Route remaining stories:
+      // - When viewing Investigative, Opinion, or Police Blotter directly, keep all matching stories in the main column
+      //   and leave the right sidebar clean above the Police Blotter & Wire box.
+      let sidebarStoriesAll = [];
+      let secondaryStoriesAll = [];
 
-      // Paginate Secondary Stories when viewing multi-edition views (Story Arcs, All Archives, or Search)
+      if (isFocusedEditorialSection) {
+        secondaryStoriesAll = [...editorialItems].reverse().filter(a => a.id !== leadStory.id);
+        sidebarStoriesAll = [];
+      } else if (isPoliceBlotterSection) {
+        secondaryStoriesAll = [...blotterItems].reverse().filter(a => a.id !== leadStory.id);
+        sidebarStoriesAll = [];
+      } else {
+        const remaining = editorialItems.filter(a => a.id !== leadStory.id);
+        sidebarStoriesAll = remaining.filter(a => a.section === 'Opinion' || a.section === 'Investigative');
+        secondaryStoriesAll = remaining.filter(a => a.section !== 'Opinion' && a.section !== 'Investigative');
+      }
+
+      // Paginate Secondary Stories when viewing multi-edition views or focused section archives
+      const shouldPaginate = isMultiEditionView || isFocusedEditorialSection || isPoliceBlotterSection;
       const totalSecondary = secondaryStoriesAll.length;
-      const totalPages = isMultiEditionView ? Math.max(1, Math.ceil(totalSecondary / STORIES_PER_PAGE)) : 1;
+      const totalPages = shouldPaginate ? Math.max(1, Math.ceil(totalSecondary / STORIES_PER_PAGE)) : 1;
       if (currentPage > totalPages) currentPage = totalPages;
 
-      const startIdx = isMultiEditionView ? (currentPage - 1) * STORIES_PER_PAGE : 0;
-      const secondaryStories = isMultiEditionView
+      const startIdx = shouldPaginate ? (currentPage - 1) * STORIES_PER_PAGE : 0;
+      const secondaryStories = shouldPaginate
         ? secondaryStoriesAll.slice(startIdx, startIdx + STORIES_PER_PAGE)
         : secondaryStoriesAll;
 
@@ -2613,7 +1503,7 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       }
 
       // Render Pagination Bar when multi-edition view exceeds one page
-      if (isMultiEditionView && totalPages > 1) {
+      if (shouldPaginate && totalPages > 1) {
         paginationEl.classList.remove('hidden');
         paginationEl.innerHTML = `
           <button
@@ -2640,19 +1530,21 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         paginationEl.classList.add('hidden');
       }
 
-      // Cap sidebar dispatches on multi-edition views so sidebar doesn't outrun main column
-      const sidebarStories = isMultiEditionView ? sidebarStoriesAll.slice(0, 6) : sidebarStoriesAll;
+      // Cap sidebar dispatches on multi-edition or focused section views so sidebar stays proportional
+      const sidebarStories = (isMultiEditionView || isFocusedEditorialSection || isPoliceBlotterSection)
+        ? sidebarStoriesAll.slice(0, 4)
+        : sidebarStoriesAll;
 
-      // Render Sidebar Stories (Investigative & Editorial Opinion)
+      // Render Sidebar Stories (Opinion & Investigative)
       if (sidebarStories.length === 0) {
         sidebarContainer.innerHTML = '';
       } else {
         sidebarContainer.innerHTML = sidebarStories.map(art => `
-          <article class="border-2 border-ink/80 bg-newsprintDark/30 p-4">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-oswald text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 ${art.section === 'Opinion' ? 'bg-crimson text-white' : 'bg-ink text-newsprint'}">
-                ${escapeHTML(art.issue)} • ${escapeHTML(art.section)}
-              </span>
+          <article class="border-b-2 border-ink pb-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="font-oswald text-[11px] font-bold uppercase tracking-widest text-crimson">
+                ${escapeHTML(art.section)} • ${escapeHTML(art.issue)}
+              </div>
               <div>${renderAdminButtonsHTML(art.id)}</div>
             </div>
 
@@ -2666,41 +1558,43 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
 
             ${renderArticlePhotoHTML(art, 'max-h-44')}
 
-            <p class="font-body text-sm leading-relaxed text-ink/90 mb-2.5">
+            <p class="font-body text-sm leading-relaxed text-ink/90 mb-2">
               ${escapeHTML(art.summary)}
             </p>
 
             <button type="button" onclick="openReaderModal('${escapeAttr(art.id)}')" class="font-oswald text-[11px] font-bold uppercase tracking-wider text-crimson hover:text-ink underline cursor-pointer">
-              Read Full Report →
+              Read Full Column →
             </button>
           </article>
         `).join('');
       }
 
-      // Render Police Blotter (capped cleanly to 5 most recent dispatches in multi-edition view)
-      const displayBlotter = blotterItems.length > 0
-        ? (isMultiEditionView ? blotterItems.slice(-5).reverse() : blotterItems)
-        : articles.filter(a => a.section === 'Police Blotter').slice(-4).reverse();
+      // Render Police Blotter Items (fall back to latest edition's blotter if current filter has none)
+      let activeBlotter = blotterItems;
+      if (activeBlotter.length === 0 && !isSearching) {
+        activeBlotter = articles.filter(a => a.section === 'Police Blotter').slice(-3).reverse();
+      }
 
-      blotterList.innerHTML = displayBlotter.map(b => `
-        <li class="pt-2.5 first:pt-0">
-          <div class="flex items-center justify-between gap-1 font-oswald text-[10px] font-bold uppercase tracking-wider text-crimson mb-0.5">
-            <span>${escapeHTML(b.issue)} • ${escapeHTML(b.dateline)}</span>
-            ${unlocked ? renderAdminButtonsHTML(b.id) : ''}
-          </div>
-          <div onclick="openReaderModal('${escapeAttr(b.id)}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-0.5">
-            ${escapeHTML(b.headline)}
-          </div>
-          <p class="text-xs text-inkMuted leading-relaxed">
-            ${escapeHTML(b.body)}
-          </p>
-        </li>
-      `).join('');
+      if (activeBlotter.length === 0) {
+        blotterList.innerHTML = `<li class="font-body text-xs italic text-inkMuted">No police wire dispatches logged for this filter.</li>`;
+      } else {
+        blotterList.innerHTML = activeBlotter.slice(0, 5).map(item => `
+          <li class="pt-2.5 first:pt-0">
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span class="font-oswald text-[10px] font-bold uppercase tracking-wider text-crimson">${escapeHTML(item.issue)}</span>
+              <div>${renderAdminButtonsHTML(item.id)}</div>
+            </div>
+            <p onclick="openReaderModal('${escapeAttr(item.id)}')" class="font-bold text-ink hover:text-crimson cursor-pointer mb-1">
+              ${escapeHTML(item.headline)}
+            </p>
+            <p class="text-xs text-ink/85 leading-relaxed">
+              ${escapeHTML(item.body)}
+            </p>
+          </li>
+        `).join('');
+      }
     }
 
-    // =========================================================================
-    // FILTER, DROPDOWN, PAGINATION & SEARCH HANDLERS
-    // =========================================================================
     function selectLatestEdition() {
       filterMode = 'latest';
       activeIssue = '';
