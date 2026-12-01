@@ -189,19 +189,19 @@
       </div>
 
       <!-- Issue Filter Bar -->
-      <nav aria-label="Comic Issue Editions" class="pt-2.5 pb-2 border-b border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div id="issueFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-          <!-- Populated dynamically -->
+      <nav aria-label="Comic Issue Editions" class="pt-2.5 pb-2.5 border-b border-ink flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div id="issueFilterBar" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically with Latest Edition, Back Issues, Special Wires & Story Arcs dropdowns -->
         </div>
 
         <!-- Search Input -->
-        <div class="w-full sm:w-56 shrink-0">
+        <div class="w-full lg:w-60 shrink-0">
           <input
             type="text"
             id="searchInput"
             oninput="handleSearch(this.value)"
             placeholder="Search headlines & reporters..."
-            class="w-full bg-white/60 border border-ink/50 focus:border-ink px-2.5 py-1.5 sm:py-1 rounded-sm font-sans text-xs placeholder:text-inkMuted focus:outline-none"
+            class="w-full bg-white/65 border border-ink/60 focus:border-ink px-2.5 py-1.5 rounded-sm font-sans text-xs placeholder:text-inkMuted focus:outline-none"
           />
         </div>
       </nav>
@@ -227,6 +227,11 @@
 
         <!-- Secondary Stories Grid -->
         <div id="secondaryStoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Pagination Controls (Shown when browsing multi-issue arcs or All Editions) -->
+        <div id="paginationControls" class="hidden mt-6 pt-4 border-t-2 border-ink flex flex-wrap items-center justify-between gap-3 font-oswald text-xs font-bold uppercase tracking-wider">
           <!-- Rendered via JS -->
         </div>
       </div>
@@ -272,18 +277,28 @@
 
     <!-- Footer with Discrete Staff Controls (Hidden from Public Visitors) -->
     <footer class="mt-10 pt-4 double-rule-top flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[11px] text-inkMuted">
-      <div>© 1888–2026 The Gotham Globe Publishing Co. — An unofficial fan tribute celebrating the world of <em>Absolute Batman</em>. Not affiliated with DC Comics.</div>
-      <div class="flex items-center gap-4">
+      <div>© 1888–2026 The Gotham Globe Publishing Co. — An interactive, vintage broadsheet newspaper chronicling the events, mysteries, and street-level fallout of the <em>Absolute Batman</em> universe—written from the perspective of Gotham City's working press. An unofficial fan tribute; not affiliated with DC Comics.</div>
+      <div class="flex items-center gap-4 shrink-0">
         <button type="button" id="footerRestoreBtn" onclick="restoreDefaultArchive()" class="hidden underline hover:text-ink cursor-pointer">
           Restore Default Archives
         </button>
         <button type="button" id="footerStaffBtn" onclick="openStaffModal()" class="hidden underline hover:text-ink cursor-pointer">
           Newsroom Settings
         </button>
-        <span>Printed in Gotham City, N.J.</span>
       </div>
     </footer>
   </div>
+
+  <!-- Floating Back-to-Top Button for Mobile & Long Reads -->
+  <button
+    type="button"
+    id="backToTopBtn"
+    onclick="scrollToBroadsheetTop()"
+    aria-label="Scroll back to top"
+    class="hidden fixed bottom-5 left-5 z-40 bg-ink text-newsprint hover:bg-crimson border border-newsprint/40 font-oswald text-xs font-bold uppercase tracking-widest px-3.5 py-2 rounded shadow-lg transition cursor-pointer"
+  >
+    ↑ Top
+  </button>
 
   <!-- ===================================================================== -->
   <!-- MODAL 1: FULL ARTICLE READER                                          -->
@@ -1991,10 +2006,35 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
 
     // Application State
     let articles = [];
-    let activeIssue = 'All Editions';
+    let filterMode = 'latest'; // 'latest' | 'issue' | 'arc' | 'all'
+    let activeIssue = '';
+    let activeArc = '';
     let activeSection = 'All Sections';
     let searchQuery = '';
+    let currentPage = 1;
+    const STORIES_PER_PAGE = 8;
     let currentLeadStoryId = null;
+
+    const STORY_ARCS = [
+      {
+        id: 'arc-zoo',
+        label: 'The Zoo Arc (Issues 1–6)',
+        shortLabel: 'THE ZOO ARC',
+        issues: ['Issue 1', 'Issue 2', 'Issue 3', 'Issue 4', 'Issue 5', 'Issue 6']
+      },
+      {
+        id: 'arc-zero',
+        label: 'Absolute Zero Arc (Issues 7–8)',
+        shortLabel: 'ABSOLUTE ZERO ARC',
+        issues: ['Issue 7', 'Issue 8']
+      },
+      {
+        id: 'arc-abomination',
+        label: 'Abomination Arc (Issues 9–14)',
+        shortLabel: 'ABOMINATION ARC',
+        issues: ['Issue 9', 'Issue 10', 'Issue 11', 'Issue 12', 'Issue 13', 'Issue 14']
+      }
+    ];
 
     // Pending image upload state inside Editor modal
     let pendingUploadDataUrl = null;
@@ -2261,13 +2301,12 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
     // =========================================================================
     // BROADSHEET RENDERING ENGINE
     // =========================================================================
-    function getDistinctIssues() {
+    function getChronologicalEditions() {
       const seen = new Set();
       articles.forEach(a => {
         if (a.issue) seen.add(a.issue);
       });
-      const sorted = Array.from(seen).sort((a, b) => {
-        // Chronological order across numbered issues and Special Wires I, II, III
+      return Array.from(seen).sort((a, b) => {
         const orderScore = (label) => {
           if (label === 'Special Wire') return 6.5;
           if (label === 'Special Wire II') return 13.5;
@@ -2280,17 +2319,70 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         if (scoreA !== scoreB) return scoreA - scoreB;
         return a.localeCompare(b);
       });
-      return ['All Editions', ...sorted];
+    }
+
+    function getLatestEditionName() {
+      const editions = getChronologicalEditions();
+      return editions.length > 0 ? editions[editions.length - 1] : 'Issue 1';
     }
 
     function renderFilterBars() {
-      const issues = getDistinctIssues();
+      const allEditions = getChronologicalEditions();
+      const latestEdition = getLatestEditionName();
+      const backIssues = allEditions.filter(ed => !ed.toLowerCase().includes('wire'));
+      const specialWires = allEditions.filter(ed => ed.toLowerCase().includes('wire'));
+
+      const isLatestSelected = filterMode === 'latest' || (filterMode === 'issue' && activeIssue === latestEdition);
+      const isAllSelected = filterMode === 'all';
+      const selectedBackIssue = (filterMode === 'issue' && backIssues.includes(activeIssue)) ? activeIssue : '';
+      const selectedWire = (filterMode === 'issue' && specialWires.includes(activeIssue)) ? activeIssue : '';
+      const selectedArc = filterMode === 'arc' ? activeArc : '';
+
       const issueBar = document.getElementById('issueFilterBar');
-      issueBar.innerHTML = `<span class="font-oswald text-[11px] font-bold uppercase tracking-wider text-inkMuted mr-1 shrink-0">Editions:</span>` +
-        issues.map(iss => {
-          const isActive = activeIssue === iss;
-          return `<button type="button" onclick="setIssueFilter('${escapeAttr(iss)}')" class="shrink-0 font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm cursor-pointer transition ${isActive ? 'bg-ink text-newsprint' : 'bg-newsprintDark/60 text-ink hover:bg-ink/15'}">${escapeHTML(iss)}</button>`;
-        }).join('');
+      issueBar.innerHTML = `
+        <button
+          type="button"
+          onclick="selectLatestEdition()"
+          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm cursor-pointer transition ${isLatestSelected ? 'bg-ink text-newsprint' : 'bg-newsprintDark/70 text-ink hover:bg-ink/15'}"
+        >
+          Latest (${escapeHTML(latestEdition)})
+        </button>
+
+        <select
+          aria-label="Back Issues"
+          onchange="selectBackIssue(this.value)"
+          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedBackIssue ? 'bg-ink text-newsprint border-ink' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
+        >
+          <option value="">Back Issues (${backIssues.length}) ▾</option>
+          ${backIssues.map(iss => `<option value="${escapeAttr(iss)}" ${selectedBackIssue === iss ? 'selected' : ''}>${escapeHTML(iss)}</option>`).join('')}
+        </select>
+
+        <select
+          aria-label="Special Wires"
+          onchange="selectSpecialWire(this.value)"
+          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedWire ? 'bg-ink text-newsprint border-ink' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
+        >
+          <option value="">Special Wires (${specialWires.length}) ▾</option>
+          ${specialWires.map(w => `<option value="${escapeAttr(w)}" ${selectedWire === w ? 'selected' : ''}>${escapeHTML(w)}</option>`).join('')}
+        </select>
+
+        <select
+          aria-label="Story Arcs"
+          onchange="selectStoryArc(this.value)"
+          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm border cursor-pointer transition focus:outline-none ${selectedArc ? 'bg-crimson text-white border-crimson' : 'bg-white/75 text-ink border-ink/50 hover:border-ink'}"
+        >
+          <option value="">Story Arcs ▾</option>
+          ${STORY_ARCS.map(arc => `<option value="${escapeAttr(arc.id)}" ${selectedArc === arc.id ? 'selected' : ''}>${escapeHTML(arc.label)}</option>`).join('')}
+        </select>
+
+        <button
+          type="button"
+          onclick="selectAllEditions()"
+          class="font-oswald text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-sm cursor-pointer transition ${isAllSelected ? 'bg-ink text-newsprint' : 'bg-newsprintDark/70 text-ink hover:bg-ink/15'}"
+        >
+          All Archives
+        </button>
+      `;
 
       const sections = ['All Sections', 'Front Page', 'Crime & Courts', 'Metro', 'Investigative', 'Opinion', 'Police Blotter'];
       const sectionBar = document.getElementById('sectionFilterBar');
@@ -2302,17 +2394,31 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
     }
 
     function getFilteredArticles() {
+      const latestEdition = getLatestEditionName();
+      const q = searchQuery.trim().toLowerCase();
+
       return articles.filter(article => {
-        const matchesIssue = activeIssue === 'All Editions' || article.issue === activeIssue;
+        let matchesEdition = true;
+        // When typing in search while on single-edition view, search across the entire archive automatically
+        if (!q) {
+          if (filterMode === 'latest') {
+            matchesEdition = article.issue === latestEdition;
+          } else if (filterMode === 'issue' && activeIssue) {
+            matchesEdition = article.issue === activeIssue;
+          } else if (filterMode === 'arc' && activeArc) {
+            const arcObj = STORY_ARCS.find(a => a.id === activeArc);
+            matchesEdition = arcObj ? arcObj.issues.includes(article.issue) : true;
+          }
+        }
+
         const matchesSection = activeSection === 'All Sections' || article.section === activeSection;
-        const q = searchQuery.trim().toLowerCase();
         const matchesQuery = !q ||
           (article.headline && article.headline.toLowerCase().includes(q)) ||
           (article.subheadline && article.subheadline.toLowerCase().includes(q)) ||
           (article.byline && article.byline.toLowerCase().includes(q)) ||
           (article.summary && article.summary.toLowerCase().includes(q)) ||
           (article.body && article.body.toLowerCase().includes(q));
-        return matchesIssue && matchesSection && matchesQuery;
+        return matchesEdition && matchesSection && matchesQuery;
       });
     }
 
@@ -2343,17 +2449,32 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       renderFilterBars();
       const filtered = getFilteredArticles();
       const unlocked = isNewsroomUnlocked();
+      const latestEdition = getLatestEditionName();
+      const isSearching = searchQuery.trim().length > 0;
 
       // Update Dateline & Masthead Banner
       const issueTag = document.getElementById('mastheadIssueTag');
       const datelineCount = document.getElementById('datelineCount');
       const bannerEl = document.getElementById('bannerHeadlineText');
 
-      issueTag.textContent = activeIssue === 'All Editions' ? 'COMPLETE ARCHIVE' : activeIssue.toUpperCase();
+      if (isSearching) {
+        issueTag.textContent = 'ARCHIVE SEARCH';
+      } else if (filterMode === 'latest') {
+        issueTag.textContent = latestEdition.toUpperCase();
+      } else if (filterMode === 'issue' && activeIssue) {
+        issueTag.textContent = activeIssue.toUpperCase();
+      } else if (filterMode === 'arc' && activeArc) {
+        const arcObj = STORY_ARCS.find(a => a.id === activeArc);
+        issueTag.textContent = arcObj ? arcObj.shortLabel : 'STORY ARC';
+      } else {
+        issueTag.textContent = 'COMPLETE ARCHIVE';
+      }
+
       datelineCount.textContent = `SHOWING ${filtered.length} ${filtered.length === 1 ? 'REPORT' : 'REPORTS'}`;
 
-      // When viewing All Editions, spotlight the latest issue's banner headline
-      const bannerPool = activeIssue === 'All Editions'
+      // When viewing All Archives or searching, spotlight the newest matching banner headline
+      const isMultiEditionView = isSearching || filterMode === 'all' || filterMode === 'arc';
+      const bannerPool = (isSearching || filterMode === 'all')
         ? [...filtered].reverse()
         : filtered;
 
@@ -2374,17 +2495,19 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       const secondaryGrid = document.getElementById('secondaryStoriesGrid');
       const sidebarContainer = document.getElementById('sidebarStoriesContainer');
       const blotterList = document.getElementById('blotterList');
+      const paginationEl = document.getElementById('paginationControls');
 
       if (filtered.length === 0) {
         leadContainer.innerHTML = `
           <div class="py-10 text-center">
             <h3 class="font-headline font-bold text-2xl mb-2">No Dispatches Found</h3>
-            <p class="font-body text-sm text-inkMuted mb-4">No articles match your current edition, section, or search filter.</p>
-            <button type="button" onclick="resetFilters()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-4 py-2 rounded cursor-pointer">Reset Filters</button>
+            <p class="font-body text-sm text-inkMuted mb-4">No articles match your current edition, story arc, section, or search filter.</p>
+            <button type="button" onclick="resetFilters()" class="font-sans text-xs font-bold uppercase bg-ink text-newsprint px-4 py-2 rounded cursor-pointer">Return to Latest Edition</button>
           </div>
         `;
         secondaryGrid.innerHTML = '';
         sidebarContainer.innerHTML = '';
+        paginationEl.classList.add('hidden');
         blotterList.innerHTML = `<li class="font-body text-xs italic text-inkMuted">No police wire dispatches in this filter.</li>`;
         return;
       }
@@ -2393,8 +2516,8 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
       const blotterItems = filtered.filter(a => a.section === 'Police Blotter');
       const editorialItems = filtered.filter(a => a.section !== 'Police Blotter');
 
-      // Pick Lead Story (latest banner when viewing All Editions, or that edition's banner)
-      const leadPool = activeIssue === 'All Editions' ? [...editorialItems].reverse() : editorialItems;
+      // Pick Lead Story (newest when viewing All/Search, or opening lead for a specific Issue/Arc)
+      const leadPool = (isSearching || filterMode === 'all') ? [...editorialItems].reverse() : editorialItems;
       const leadStory =
         leadPool.find(a => a.isBanner) ||
         leadPool.find(a => a.section === 'Front Page') ||
@@ -2437,8 +2560,18 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
 
       // Remaining editorial items split into Secondary Grid (Metro / Crime & Courts / Front Page) & Sidebar (Investigative / Opinion)
       const remaining = editorialItems.filter(a => a.id !== leadStory.id);
-      const sidebarStories = remaining.filter(a => a.section === 'Opinion' || a.section === 'Investigative');
-      const secondaryStories = remaining.filter(a => a.section !== 'Opinion' && a.section !== 'Investigative');
+      const sidebarStoriesAll = remaining.filter(a => a.section === 'Opinion' || a.section === 'Investigative');
+      const secondaryStoriesAll = remaining.filter(a => a.section !== 'Opinion' && a.section !== 'Investigative');
+
+      // Paginate Secondary Stories when viewing multi-edition views (Story Arcs, All Archives, or Search)
+      const totalSecondary = secondaryStoriesAll.length;
+      const totalPages = isMultiEditionView ? Math.max(1, Math.ceil(totalSecondary / STORIES_PER_PAGE)) : 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = isMultiEditionView ? (currentPage - 1) * STORIES_PER_PAGE : 0;
+      const secondaryStories = isMultiEditionView
+        ? secondaryStoriesAll.slice(startIdx, startIdx + STORIES_PER_PAGE)
+        : secondaryStoriesAll;
 
       // Render Secondary Stories
       if (secondaryStories.length === 0) {
@@ -2478,6 +2611,37 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         `).join('');
       }
 
+      // Render Pagination Bar when multi-edition view exceeds one page
+      if (isMultiEditionView && totalPages > 1) {
+        paginationEl.classList.remove('hidden');
+        paginationEl.innerHTML = `
+          <button
+            type="button"
+            onclick="changePage(${currentPage - 1})"
+            ${currentPage <= 1 ? 'disabled' : ''}
+            class="px-3 py-1.5 border border-ink rounded-sm transition ${currentPage <= 1 ? 'opacity-40 cursor-not-allowed' : 'bg-newsprintDark hover:bg-ink hover:text-newsprint cursor-pointer'}"
+          >
+            ← Previous Page
+          </button>
+          <span class="text-inkMuted">
+            Page ${currentPage} of ${totalPages} • ${totalSecondary} Dispatches
+          </span>
+          <button
+            type="button"
+            onclick="changePage(${currentPage + 1})"
+            ${currentPage >= totalPages ? 'disabled' : ''}
+            class="px-3 py-1.5 border border-ink rounded-sm transition ${currentPage >= totalPages ? 'opacity-40 cursor-not-allowed' : 'bg-newsprintDark hover:bg-ink hover:text-newsprint cursor-pointer'}"
+          >
+            Next Page →
+          </button>
+        `;
+      } else {
+        paginationEl.classList.add('hidden');
+      }
+
+      // Cap sidebar dispatches on multi-edition views so sidebar doesn't outrun main column
+      const sidebarStories = isMultiEditionView ? sidebarStoriesAll.slice(0, 6) : sidebarStoriesAll;
+
       // Render Sidebar Stories (Investigative & Editorial Opinion)
       if (sidebarStories.length === 0) {
         sidebarContainer.innerHTML = '';
@@ -2512,9 +2676,9 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         `).join('');
       }
 
-      // Render Police Blotter
+      // Render Police Blotter (capped cleanly to 5 most recent dispatches in multi-edition view)
       const displayBlotter = blotterItems.length > 0
-        ? blotterItems
+        ? (isMultiEditionView ? blotterItems.slice(-5).reverse() : blotterItems)
         : articles.filter(a => a.section === 'Police Blotter').slice(-4).reverse();
 
       blotterList.innerHTML = displayBlotter.map(b => `
@@ -2534,28 +2698,84 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
     }
 
     // =========================================================================
-    // FILTER & SEARCH HANDLERS
+    // FILTER, DROPDOWN, PAGINATION & SEARCH HANDLERS
     // =========================================================================
-    function setIssueFilter(issue) {
+    function selectLatestEdition() {
+      filterMode = 'latest';
+      activeIssue = '';
+      activeArc = '';
+      currentPage = 1;
+      renderAll();
+    }
+
+    function selectBackIssue(issue) {
+      if (!issue) return;
+      filterMode = 'issue';
       activeIssue = issue;
+      activeArc = '';
+      currentPage = 1;
+      renderAll();
+    }
+
+    function selectSpecialWire(wire) {
+      if (!wire) return;
+      filterMode = 'issue';
+      activeIssue = wire;
+      activeArc = '';
+      currentPage = 1;
+      renderAll();
+    }
+
+    function selectStoryArc(arcId) {
+      if (!arcId) return;
+      filterMode = 'arc';
+      activeArc = arcId;
+      activeIssue = '';
+      currentPage = 1;
+      renderAll();
+    }
+
+    function selectAllEditions() {
+      filterMode = 'all';
+      activeIssue = '';
+      activeArc = '';
+      currentPage = 1;
       renderAll();
     }
 
     function setSectionFilter(section) {
       activeSection = section;
+      currentPage = 1;
       renderAll();
+    }
+
+    function changePage(pageNum) {
+      currentPage = Math.max(1, pageNum);
+      renderAll();
+      const grid = document.getElementById('secondaryStoriesGrid');
+      if (grid) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToBroadsheetTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function handleSearch(val) {
       searchQuery = val || '';
+      currentPage = 1;
       renderAll();
     }
 
     function resetFilters(event) {
       if (event) event.preventDefault();
-      activeIssue = 'All Editions';
+      filterMode = 'latest';
+      activeIssue = '';
+      activeArc = '';
       activeSection = 'All Sections';
       searchQuery = '';
+      currentPage = 1;
       const searchInput = document.getElementById('searchInput');
       if (searchInput) searchInput.value = '';
       renderAll();
@@ -2757,7 +2977,7 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         deleteBtn.classList.remove('hidden');
       } else {
         modalTitle.textContent = 'Post New Article';
-        const defaultIssue = activeIssue !== 'All Editions' ? activeIssue : 'Issue 15';
+        const defaultIssue = (filterMode === 'issue' && activeIssue) ? activeIssue : 'Issue 15';
         const mappedDate = ISSUE_RELEASE_DATES[defaultIssue] || 'DECEMBER 17, 2025';
         document.getElementById('formIssue').value = defaultIssue;
         document.getElementById('formByline').value = 'By Vicki Vale | Senior Metro Correspondent';
@@ -2982,6 +3202,17 @@ According to Gotham Botanical Gardens researchers, the aggressive flora matches 
         closeStaffModal();
       }
     });
+
+    // Show floating Back-to-Top button when scrolled down
+    window.addEventListener('scroll', () => {
+      const topBtn = document.getElementById('backToTopBtn');
+      if (!topBtn) return;
+      if (window.scrollY > 450) {
+        topBtn.classList.remove('hidden');
+      } else {
+        topBtn.classList.add('hidden');
+      }
+    }, { passive: true });
 
     // Bootstrap application on load
     window.addEventListener('DOMContentLoaded', async () => {
